@@ -1,0 +1,334 @@
+<div class="container-fluid">
+  <div class="clearfix pt-3 pb-3">
+    <div class="row">
+      <div class="col-sm-9">
+        <div class="row">
+          <div class="col-sm-2 pr-0">
+            <div class="form-group">
+              <label class="font-weight-bold mb-0">M Series Number:</label>
+              <input
+                type="text"
+                min="1"
+                placeholder="M Series Number"
+                class="form-control"
+                maxlength="30"
+                [(ngModel)]="searchText"
+                />
+            </div>
+          </div>
+          <div class="col-sm-2 pr-0">
+            <div class="form-group">
+              <!-- <app-dropdown
+              [optionConfig]="appConstant.CountyConfig"
+              [(ngModel)]="selectedCounty"
+            ></app-dropdown> -->
+            <label class="font-weight-bold mb-0">County:</label>
+            <select class="form-control" [(ngModel)]="selectedCounty">
+              <option [value]="-1">Please Select</option>
+              @for (item of countyOptions; track item) {
+                <option [value]="item.id">{{
+                  item.displayName
+                }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="col-sm-2 pr-0">
+          <div class="form-group">
+            <label class="font-weight-bold mb-0">
+              Delivery Date From:
+            </label>
+            <my-date-picker
+              (dateChanged)="onStartDate($event)"
+              [options]="appConstant.globaldatePickerConfig"
+              [(ngModel)]="startDateModel"
+              [title]="appConstant.dateFormatTip"
+              style="width: 100%; height: 32px;"
+            ></my-date-picker>
+          </div>
+        </div>
+        <div class="col-sm-2 pr-0">
+          <div class="form-group">
+            <label class="font-weight-bold mb-0">
+              Delivery Date To:
+            </label>
+            <my-date-picker
+              (dateChanged)="onEndDate($event)"
+              [options]="appConstant.globaldatePickerConfig"
+              [(ngModel)]="endDateModel"
+              [title]="appConstant.dateFormatTip"
+              style="width: 100%; height: 32px;"
+            ></my-date-picker>
+          </div>
+        </div>
+        <div class="col-sm-2 pr-0">
+          <div class="form-group">
+            <label class="font-weight-bold mb-0" style="width: 120px;">
+              Specimen Type:
+            </label>
+            <div class="input-group">
+              <select class="form-control" [(ngModel)]="specimenTypeSelect">
+                <option selected="" value="">Please Select</option>
+                @for (item of SpecimenTypelist; track item) {
+                  <option
+                    [ngValue]="item.id"
+                    >
+                    {{ item.displayName }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-3 text-right">
+      <div class="form-group pt-3">
+        <button
+          class="btn btn-sm btn-primary mr-2"
+          data-toggle="modal"
+          data-dismiss="modal"
+          aria-label="Close"
+          data-target="#okcancelMOkConfirmModal"
+          data-keyboard="false"
+          >
+          Export to Excel
+        </button>
+        <button class="btn btn-sm btn-primary" (click)="getPDF()">
+          Export to PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-8">
+      <div style="display: flex; align-items: center;">
+        <div>
+          <button class="btn btn-sm btn-primary" (click)="applyFilter()">
+            Filter
+          </button>
+        </div>
+        <div style="padding-left: 20px;">
+          <button class="btn btn-sm btn-primary mr-2" (click)="ClearFilter()">
+            Clear
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      class="col-sm-4"
+      style="display: flex; align-items: center; justify-content: flex-end;"
+      >
+      <div class="clearfix">
+        @if (canAdd) {
+          <button
+            class="btn btn-primary btn-sm float-right"
+            data-toggle="modal"
+            data-id="mSeries"
+            data-backdrop="static"
+            data-keyboard="false"
+            (click)="handleNewDeliveryClick()"
+            >
+            Add New Delivery
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+@if (documentlist) {
+  <div class="table-response">
+    <table class="table table-striped table-bordered">
+      <thead>
+        <tr>
+          <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'delivery' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'delivery' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'delivery';
+              getdocumentprocessinglog()
+            "
+            >
+            Delivery
+          </th>
+          <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'sampleId' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'sampleId' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'county';
+              getdocumentprocessinglog()
+            "
+            >
+            Sample ID
+          </th>
+          <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'locationInfo' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'locationInfo' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'locationInfo';
+              getdocumentprocessinglog()
+            "
+            >
+            State / County
+          </th>
+          <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'designation' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'designation' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'designation';
+              getdocumentprocessinglog()
+            "
+            >
+            M Series Number
+          </th>
+          <th
+            class="table-th {{
+              'sort-' +
+                (orderByItem == 'specimentTypeLongName' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'specimentTypeLongName' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'specimentTypeLongName';
+              getdocumentprocessinglog()
+            "
+            >
+            Specimen Type
+          </th>
+          <th
+            class="table-th {{
+              'sort-' + (orderByItem == 'comments' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'comments' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'comments';
+              getdocumentprocessinglog()
+            "
+            >
+            Comments
+          </th>
+          <!--<th
+            class="table-th {{
+              'sort-' + (orderByItem == 'NoOfsamples' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'NoOfsamples' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'NoOfsamples';
+              getdocumentprocessinglog()
+            "
+          >
+          No. of Samples
+        </th>-->
+        <th class="table-th" style="display:none;">
+          verifiedMsIndexKey
+        </th>
+        <th class="table-th">Action(s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (documentlist.contents.length) {
+        @for (objdocumentlist of documentlist.contents; track objdocumentlist) {
+          <tr>
+            <td>{{ objdocumentlist.delivery }}</td>
+            <td>{{ objdocumentlist.sampleId }}</td>
+            <td>{{ objdocumentlist.locationInfo }}</td>
+            <td>{{ objdocumentlist.designation }}</td>
+            <td>{{ objdocumentlist.specimentTypeLongName }}</td>
+            <td>{{ objdocumentlist.comments }}</td>
+            <!-- <td>{{ objdocumentlist.NoOfsamples }}</td>-->
+            <td style="display:none;">
+              {{ objdocumentlist.verifiedMsIndexKey }}
+            </td>
+            <td>
+              <button
+                [routerLink]="[
+                  '/MSeriesSampleProcessingSummary',
+                  objdocumentlist.verifiedMsIndexKey
+                ]"
+                class="btn btn-sm btn-default bg-transparent"
+                tooltip="View M-Series Sample Information"
+                >
+                <i class="fa fa-file-text-o"></i>
+              </button>
+            </td>
+          </tr>
+        }
+      } @else {
+        <tr>
+          <td class="text-center" colspan="9">
+            {{ appConstant.NoDataFoundMsg }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <div class="row">
+    <div class="col-md-12 col-sm-12 pr-5 mr-5">
+      <span class="float-right font-weight-bold">
+        Total Records: {{ totalItems }}
+      </span>
+    </div>
+  </div>
+  <pagination
+    [totalItems]="totalItems"
+    pageBtnClass="btn btn-link"
+    [itemsPerPage]="appConstant.recordsPerPage"
+    [(ngModel)]="currentPage"
+    (pageChanged)="pageChanged($event)"
+    [maxSize]="10"
+    [boundaryLinks]="true"
+    previousText="&lsaquo;"
+    nextText="&rsaquo;"
+    firstText="&laquo;"
+    lastText="&raquo;"
+  ></pagination>
+  <div class="clearfix mb-2">
+    @if (canAdd) {
+      <button
+        class="btn btn-primary btn-sm float-right"
+        data-toggle="modal"
+        data-id="mSeries"
+        data-backdrop="static"
+        data-keyboard="false"
+        (click)="handleNewDeliveryClick()"
+        >
+        Add New Delivery
+      </button>
+    }
+  </div>
+</div>
+}
+</div>
+<div>
+  <app-ok-confirm-modal
+    [ID]="'okcancelM'"
+    [message]="'Are you sure you want to save this file?'"
+    (onOkEvent)="getExcel()"
+  ></app-ok-confirm-modal>
+</div>
+<app-verify-mseries-designation-modal
+  [Id]="'mseriesVerifyDesignationModal'"
+></app-verify-mseries-designation-modal>

@@ -1,0 +1,1139 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12 col-sm-12 p-0">
+      <div class="card">
+        <div class="card-body">
+          @if (boreholeSummary) {
+            <fieldset class="scheduler-border">
+              @if (screenName) {
+                <legend
+                  class="scheduler-border font-weight-bold"
+                  >
+                  @if (screenName === 'AdditionalWell') {
+                    <span
+                      >
+                      wgi Number: {{ boreholeNbr ? boreholeNbr : '' }}
+                    </span>
+                  } @else {
+                    W Number: {{ boreholeNbr ? boreholeNbr : '' }}
+                  }
+                </legend>
+              }
+              <div class="control-group">
+                <div class="clearfix">
+                  @if (screenName === 'AdditionalWell') {
+                    <h4
+                      class="float-left mr-3"
+                      >
+                      Borehole Document Summary Information
+                    </h4>
+                  }
+                  @if (screenName !== 'AdditionalWell') {
+                    <h4
+                      class="float-left mr-3"
+                      >
+                      Borehole Summary Information
+                    </h4>
+                  }
+                  <div class="float-left text-muted pt-2">
+                    (Verified By:
+                    {{ boreholeSummary.boreholeSummary.verifiedBy }} on
+                    {{
+                    boreholeSummary.boreholeSummary.verifiedOn
+                    | date: appConstant.globalDateFormatText
+                    }})
+                  </div>
+                  <div class="float-right">
+                    <button class="btn btn-primary btn-sm" routerLink="/">
+                      Back
+                    </button>
+                    <button
+                      class="btn btn-primary btn-sm"
+                      (click)="openSummaryReport()"
+                      >
+                      Export to PDF
+                    </button>
+                    @if (loggedInStatus) {
+                      @if (canEdit) {
+                        <button
+                          class="btn btn-primary btn-sm"
+                      routerLink="/BoreholeInformation/{{ screenName }}/{{
+                        wellTypeId
+                      }}"
+                          >
+                          Edit
+                        </button>
+                      }
+                    }
+                  </div>
+                </div>
+                <div class="row mt-3">
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Well Name:
+                    </div>
+                    <div class="col-sm-12 col-md-12 text-blue font-weight-bold">
+                      {{ boreholeSummary.boreholeSummary.wellName }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      County:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.county }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      USGS 24K Quad:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.usgsQuadrangle }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Total Depth (ft):
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.totalDepth }}
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-3">
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Latitude:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.latitude }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Longitude:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.longitude }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Horizontal Datum:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.horizontalDatum }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Vertical Datum:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.verticalDatum }}
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-3">
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Elevation:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.elevation }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Legal Description:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ legalDescription
+                      }}{{ boreholeSummary.boreholeSummary.legalDescripation }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Accuracy Statement:
+                    </div>
+                    @if (
+                      boreholeSummary.boreholeSummary.verifiedOn != '' &&
+                      boreholeSummary.boreholeSummary.verifiedOn != null &&
+                      boreholeSummary.boreholeSummary.locationAccuracy != '' &&
+                      boreholeSummary.boreholeSummary.locationAccuracy != null
+                      ) {
+                      <div
+                        class="col-sm-12 col-md-12"
+                        >
+                        Location last verified on
+                        {{ boreholeSummary.boreholeSummary.verifiedOn }} with
+                        confidence that it is
+                        {{ boreholeSummary.boreholeSummary.locationAccuracy }}
+                      </div>
+                    }
+                    @if (
+                      boreholeSummary.boreholeSummary.verifiedOn === null &&
+                      boreholeSummary.boreholeSummary.locationAccuracy === null
+                      ) {
+                      <div
+                        class="col-sm-12 col-md-12"
+                        >
+                        Not yet verified
+                      </div>
+                    }
+                    @if (boreholeSummary.boreholeSummary.verifiedOn === null) {
+                      <div
+                        class="col-sm-12 col-md-12"
+                        >
+                        "Verified on" is missing
+                      </div>
+                    }
+                    @if (
+                      boreholeSummary.boreholeSummary.locationAccuracy == null
+                      ) {
+                      <div
+                        class="col-sm-12 col-md-12"
+                        >
+                        "Location Accuracy" is missing
+                      </div>
+                    }
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Location Description:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.locationDescription }}
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-3">
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Initial Purpose/Project:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.initialPurpose }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Publications:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.publications }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Drill Completion Date:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{
+                      boreholeSummary.boreholeSummary.drillCompletionDate
+                      | date: appConstant.globalDateFormatText
+                      }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Casing:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.casing }}
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-3">
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Location Source:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.locationSource }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Well Owner:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.wellOwner }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Driller:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.driller }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Water Management District:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.wmd }}
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-3">
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      WMD ID:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.wmdId }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Well Type and Status:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.wellType }} for
+                      {{ boreholeSummary.boreholeSummary.wellUse }} (Current
+                      Status:
+                      {{
+                      boreholeSummary.boreholeSummary.wellStatus
+                      ? boreholeSummary.boreholeSummary.wellStatus
+                      : 'Unknown'
+                      }})
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      STATE ID:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.fluwidId }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Comments:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.commentText }}
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-3">
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      USGS Site:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.usgsSiteNbr }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      API NO:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.oilAndGasApiNbr }}
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      WACS Facility ID:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      {{ boreholeSummary.boreholeSummary.wacsFacilityId }}
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-4">
+                  <div class="card w-100">
+                    <div
+                      class="card-header border-0 bg-white cursor-pointer"
+                      id="conflictsHeader"
+                      data-toggle="collapse"
+                      data-target="#conflicts"
+                      aria-expanded="true"
+                      aria-controls="conflicts"
+                    (click)="
+                      conflictsStatus = !conflictsStatus; fetchConflicts()
+                    "
+                      >
+                      <h6 class="mb-0 font-weight-bold collapse-icon">
+                        Conflicts
+                      </h6>
+                    </div>
+                    <span
+                      id="conflicts"
+                      class="collapse show"
+                      aria-labelledby="conflicts"
+                      >
+                      <div class="card-body pt-0 pb-1">
+                        <div class="table-responsive">
+                          <table class="table table-striped table-bordered">
+                            <thead>
+                              <tr>
+                                <th
+                                class="{{
+                                  'sort-' +
+                                    (conflictsOrderByItem == 'type'
+                                      ? conflictsOrderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  conflictsOrderBy =
+                                    conflictsOrderByItem == 'type' &&
+                                    conflictsOrderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  conflictsOrderByItem = 'type';
+                                  fetchConflicts()
+                                "
+                                  >
+                                  Type
+                                </th>
+                                <th
+                                class="{{
+                                  'sort-' +
+                                    (conflictsOrderByItem == 'reportedBy'
+                                      ? conflictsOrderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  conflictsOrderBy =
+                                    conflictsOrderByItem == 'reportedBy' &&
+                                    conflictsOrderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  conflictsOrderByItem = 'reportedBy';
+                                  fetchConflicts()
+                                "
+                                  >
+                                  Reported
+                                </th>
+                                <th>Remarks</th>
+                                <th
+                                class="{{
+                                  'sort-' +
+                                    (conflictsOrderByItem == 'resolvedBy'
+                                      ? conflictsOrderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  conflictsOrderBy =
+                                    conflictsOrderByItem == 'resolvedBy' &&
+                                    conflictsOrderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  conflictsOrderByItem = 'resolvedBy';
+                                  fetchConflicts()
+                                "
+                                  >
+                                  Resolved
+                                </th>
+                                <th>Resolution</th>
+                                <th
+                                class="{{
+                                  'sort-' +
+                                    (conflictsOrderByItem == 'date'
+                                      ? conflictsOrderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  conflictsOrderBy =
+                                    conflictsOrderByItem == 'date' &&
+                                    conflictsOrderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  conflictsOrderByItem = 'date';
+                                  fetchConflicts()
+                                "
+                                  >
+                                  Date
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              @if (
+                                boreholeSummary.conflicts &&
+                                boreholeSummary.conflicts.length) {
+                                @for (
+                                  item of boreholeSummary.conflicts; track
+                                  item; let i = $index) {
+                                  <tr
+                                    >
+                                    <td>{{ item.type }}</td>
+                                    <td>{{ item.reportedBy }}</td>
+                                    <td>{{ item.remarks }}</td>
+                                    <td>{{ item.resolvedBy }}</td>
+                                    <td>{{ item.resolutionText }}</td>
+                                    <td>
+                                      {{
+                                      item.date
+                                      | date: appConstant.globalDateFormatText
+                                      }}
+                                    </td>
+                                  </tr>
+                                }
+                              } @else {
+                                <tr>
+                                  <td class="text-center" colspan="6">
+                                    {{ appConstant.NoDataFoundMsg }}
+                                  </td>
+                                </tr>
+                              }
+                            </tbody>
+                          </table>
+                          @if (
+                            conflictsTotalItems > appConstant.minRecordsPerPage
+                            ) {
+                            <pagination
+                              [totalItems]="conflictsTotalItems"
+                              [itemsPerPage]="appConstant.minRecordsPerPage"
+                          (pageChanged)="
+                            conflictsPageNumber = $event.page; fetchConflicts()
+                          "
+                              [boundaryLinks]="true"
+                              previousText="&lsaquo;"
+                              nextText="&rsaquo;"
+                              firstText="&laquo;"
+                              lastText="&raquo;"
+                            ></pagination>
+                          }
+                        </div>
+                      </div>
+                    </span>
+                  </div>
+                  @if (screenName == 'InventoryWell') {
+                    <div class="card w-100">
+                      <div
+                        class="card-header border-0 bg-white cursor-pointer"
+                        id="initialSampleRecoveryHeader"
+                        data-toggle="collapse"
+                        data-target="#initialSampleRecovery"
+                        aria-expanded="true"
+                        aria-controls="initialSampleRecovery"
+                    (click)="
+                      initialSampleRecoveryStatus = !initialSampleRecoveryStatus;
+                      fetchInitialSampleRecovery()
+                    "
+                        >
+                        <h6 class="mb-0 font-weight-bold collapse-icon">
+                          Initial Sample Recovery
+                        </h6>
+                      </div>
+                      <div
+                        id="initialSampleRecovery"
+                        class="collapse show"
+                        aria-labelledby="initialSampleRecoveryHeader"
+                        >
+                        <div class="card-body pt-0 pb-1">
+                          <div class="table-responsive">
+                            <table class="table table-striped table-bordered">
+                              <thead>
+                                <tr>
+                                  <th>Sample Type</th>
+                                  <th
+                                class="{{
+                                  'sort-' +
+                                    (initialSampleOrderByItem == 'depth'
+                                      ? initialSampleOrderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  initialSampleOrderBy =
+                                    initialSampleOrderByItem == 'depth' &&
+                                    initialSampleOrderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  initialSampleOrderByItem = 'depth';
+                                  fetchInitialSampleRecovery()
+                                "
+                                    >
+                                    Depth Range (ft)
+                                  </th>
+                                  <th># of Samples</th>
+                                  <th># of Boxes</th>
+                                  <!-- <th class="{{'sort-'+((initialSampleOrderByItem=='received')? initialSampleOrderBy :'both')}}" (click)="initialSampleOrderBy = initialSampleOrderByItem=='received' && initialSampleOrderBy == 'asc' ? 'desc' : 'asc'; initialSampleOrderByItem='received'; fetchInitialSampleRecovery()">Received</th> -->
+                                </tr>
+                              </thead>
+                              <tbody>
+                                @if (
+                                  boreholeSummary.initialSampleRecovery &&
+                                  boreholeSummary.initialSampleRecovery.length) {
+                                  @for (
+                                    item of boreholeSummary.initialSampleRecovery; track
+                                    item; let i = $index) {
+                                    <tr
+                                      >
+                                      <td>{{ item.sampleType }}</td>
+                                      <td>{{ item.depth }}</td>
+                                      <td>{{ item.samples }}</td>
+                                      <td>{{ item.boxes }}</td>
+                                      <!-- <td>{{item.received | date: appConstant.globalDateFormatText}}</td> -->
+                                    </tr>
+                                  }
+                                } @else {
+                                  <tr>
+                                    <td class="text-center" colspan="5">
+                                      {{ appConstant.NoDataFoundMsg }}
+                                    </td>
+                                  </tr>
+                                }
+                              </tbody>
+                            </table>
+                            @if (
+                              initialSampleTotalItems >
+                              appConstant.minRecordsPerPage
+                              ) {
+                              <pagination
+                                [totalItems]="initialSampleTotalItems"
+                                [itemsPerPage]="appConstant.minRecordsPerPage"
+                          (pageChanged)="
+                            initialSamplePageNumber = $event.page;
+                            fetchInitialSampleRecovery()
+                          "
+                                [boundaryLinks]="true"
+                                previousText="&lsaquo;"
+                                nextText="&rsaquo;"
+                                firstText="&laquo;"
+                                lastText="&raquo;"
+                              ></pagination>
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                  @if (screenName == 'InventoryWell') {
+                    <div class="card w-100">
+                      <div
+                        class="card-header border-0 bg-white cursor-pointer"
+                        id="secondarySampleRecoveryHeader"
+                        data-toggle="collapse"
+                        data-target="#secondarySampleRecovery"
+                        aria-expanded="true"
+                        aria-controls="secondarySampleRecovery"
+                    (click)="
+                      secondarySampleRecoveryStatus = !secondarySampleRecoveryStatus;
+                      fetchSecondarySampleRecovery()
+                    "
+                        >
+                        <h6 class="mb-0 font-weight-bold collapse-icon">
+                          Secondary Sample Analysis
+                        </h6>
+                      </div>
+                      <div
+                        id="secondarySampleRecovery"
+                        class="collapse show"
+                        aria-labelledby="secondarySampleRecoveryHeader"
+                        >
+                        <div class="card-body pt-0 pb-1">
+                          <div class="table-responsive">
+                            <table class="table table-striped table-bordered">
+                              <thead>
+                                <tr>
+                                  <th>Sample Type</th>
+                                  <th
+                                class="{{
+                                  'sort-' +
+                                    (secondarySampleOrderByItem == 'depth'
+                                      ? secondarySampleOrderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  secondarySampleOrderBy =
+                                    secondarySampleOrderByItem == 'depth' &&
+                                    secondarySampleOrderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  secondarySampleOrderByItem = 'depth';
+                                  fetchSecondarySampleRecovery()
+                                "
+                                    >
+                                    Depth Range (ft)
+                                  </th>
+                                  <th>Sampled On</th>
+                                  <th>Analysis</th>
+                                  <th
+                                class="{{
+                                  'sort-' +
+                                    (secondarySampleOrderByItem == 'ananlyzed'
+                                      ? secondarySampleOrderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  secondarySampleOrderBy =
+                                    secondarySampleOrderByItem == 'ananlyzed' &&
+                                    secondarySampleOrderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  secondarySampleOrderByItem = 'ananlyzed';
+                                  fetchSecondarySampleRecovery()
+                                "
+                                    >
+                                    Analyzed On
+                                  </th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                @if (
+                                  boreholeSummary.secondarySampleRecovery &&
+                                  boreholeSummary.secondarySampleRecovery
+                                  .length) {
+                                  @for (
+                                    item of boreholeSummary.secondarySampleRecovery; track
+                                    item; let i = $index) {
+                                    <tr
+                                      >
+                                      <td>{{ item.sampleType }}</td>
+                                      <td>{{ item.depth }}</td>
+                                      <td>{{ item.sampled }}</td>
+                                      <td>{{ item.analysis }}</td>
+                                      <td>
+                                        {{
+                                        item.ananlyzed
+                                        | date: appConstant.globalDateFormatText
+                                        }}
+                                      </td>
+                                    </tr>
+                                  }
+                                } @else {
+                                  <tr>
+                                    <td class="text-center" colspan="5">
+                                      {{ appConstant.NoDataFoundMsg }}
+                                    </td>
+                                  </tr>
+                                }
+                              </tbody>
+                            </table>
+                            @if (
+                              secondarySampleTotalItems >
+                              appConstant.minRecordsPerPage
+                              ) {
+                              <pagination
+                                [totalItems]="secondarySampleTotalItems"
+                                [itemsPerPage]="appConstant.minRecordsPerPage"
+                          (pageChanged)="
+                            secondarySamplePageNumber = $event.page;
+                            fetchSecondarySampleRecovery()
+                          "
+                                [boundaryLinks]="true"
+                                previousText="&lsaquo;"
+                                nextText="&rsaquo;"
+                                firstText="&laquo;"
+                                lastText="&raquo;"
+                              ></pagination>
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                  <div class="card w-100">
+                    <div
+                      class="card-header border-0 bg-white cursor-pointer"
+                      id="lithologicDescriptionHeader"
+                      data-toggle="collapse"
+                      data-target="#lithologicDescription"
+                      aria-expanded="true"
+                      aria-controls="lithologicDescription"
+                    (click)="
+                      lithologicDescriptionStatus = !lithologicDescriptionStatus;
+                      fetchLithologicDescription()
+                    "
+                      >
+                      <h6 class="mb-0 font-weight-bold collapse-icon">
+                        Lithologic Description Entries
+                      </h6>
+                    </div>
+                    <div
+                      id="lithologicDescription"
+                      class="collapse show"
+                      aria-labelledby="lithologicDescriptionHeader"
+                      >
+                      <div class="card-body pt-0 pb-1">
+                        <div class="table-responsive">
+                          <table class="table table-striped table-bordered ">
+                            <thead>
+                              <tr>
+                                <th
+                                class="{{
+                                  'sort-' +
+                                    (lithologicDescriptionOrderByItem == 'year'
+                                      ? lithologicDescriptionOrderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  lithologicDescriptionOrderBy =
+                                    lithologicDescriptionOrderByItem ==
+                                      'year' &&
+                                    lithologicDescriptionOrderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  lithologicDescriptionOrderByItem = 'year';
+                                  fetchLithologicDescription()
+                                "
+                                  >
+                                  Year
+                                </th>
+                                <th
+                                class="{{
+                                  'sort-' +
+                                    (lithologicDescriptionOrderByItem ==
+                                    'depthWorked'
+                                      ? lithologicDescriptionOrderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  lithologicDescriptionOrderBy =
+                                    lithologicDescriptionOrderByItem ==
+                                      'depthWorked' &&
+                                    lithologicDescriptionOrderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  lithologicDescriptionOrderByItem =
+                                    'depthWorked';
+                                  fetchLithologicDescription()
+                                "
+                                  >
+                                  Depth Worked (ft)
+                                </th>
+                                <th
+                                class="{{
+                                  'sort-' +
+                                    (lithologicDescriptionOrderByItem ==
+                                    'geologist'
+                                      ? lithologicDescriptionOrderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  lithologicDescriptionOrderBy =
+                                    lithologicDescriptionOrderByItem ==
+                                      'geologist' &&
+                                    lithologicDescriptionOrderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  lithologicDescriptionOrderByItem =
+                                    'geologist';
+                                  fetchLithologicDescription()
+                                "
+                                  >
+                                  Geologist
+                                </th>
+                                <th>Comments</th>
+                                <th>Action(s)</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              @if (
+                                boreholeSummary.lithologicDescription &&
+                                boreholeSummary.lithologicDescription.length) {
+                                @for (
+                                  item of boreholeSummary.lithologicDescription; track
+                                  item; let i = $index) {
+                                  <tr
+                                    >
+                                    <td>{{ item.year }}</td>
+                                    <td>{{ item.depthWorked }}</td>
+                                    <td>{{ item.geologist }}</td>
+                                    <td
+                                      style="word-wrap: break-word;min-width: 160px;max-width: 160px;"
+                                      >
+                                      {{ item.comments }}
+                                    </td>
+                                    <td class="no-wrap">
+                                      <button
+                                        class="btn p-0 bg-transparent"
+                                        tooltip="Export to PDF"
+                                        (click)="getLithoPDF(item)"
+                                        >
+                                        <i class="fa fa-file-pdf-o text-red"></i>
+                                      </button>
+                                      @if (loggedInStatus) {
+                                        @if (canEdit) {
+                                          <button
+                                            class="btn p-0 bg-transparent"
+                                      routerLink="/BoreholeDescriptionEntryInformation/{{
+                                        screenName
+                                      }}/{{ wellTypeId }}/{{
+                                        item.bhDirectoryKey
+                                      }}/{{ boreholeNbr }}"
+                                            tooltip="View/Edit Well and core Description Entries"
+                                            >
+                                            <i class="fa fa-edit"></i>
+                                          </button>
+                                        }
+                                        @if (canEdit) {
+                                          <button
+                                            class="btn p-0 btn-default bg-transparent"
+                                            tooltip="Delete Descriptions"
+                                            data-toggle="modal"
+                                            data-target="#lithologicalentriesIdConfirmModal"
+                                            data-backdrop="static"
+                                            data-keyboard="false"
+                                      (click)="
+                                        setKeyToDelete(item.bhDirectoryKey)
+                                      "
+                                            >
+                                            <i class="fa fa-trash"></i>
+                                          </button>
+                                        }
+                                      }
+                                    </td>
+                                  </tr>
+                                }
+                              } @else {
+                                <tr>
+                                  <td class="text-center" colspan="5">
+                                    {{ appConstant.NoDataFoundMsg }}
+                                  </td>
+                                </tr>
+                              }
+                            </tbody>
+                          </table>
+                          <pagination
+                            [totalItems]="lithologicDescriptionTotalItems"
+                            [itemsPerPage]="appConstant.minRecordsPerPage"
+                          (pageChanged)="
+                            lithologicDescriptionPageNumber = $event.page;
+                            fetchLithologicDescription()
+                          "
+                            [boundaryLinks]="true"
+                            previousText="&lsaquo;"
+                            nextText="&rsaquo;"
+                            firstText="&laquo;"
+                            lastText="&raquo;"
+                          ></pagination>
+                        </div>
+                        <div
+                          class="clearfix mb-2"
+                        *disableControl="
+                          UserRoleEnum.BHSummaryWellandCoreDescriptionEntriesAddDecEntryBTN
+                        "
+                          >
+                          @if (loggedInStatus && canEdit) {
+                            <button
+                              class="btn btn-primary btn-sm float-right"
+                            routerLink="/BoreholeDescriptionEntryInformation/{{
+                              screenName
+                            }}/{{ wellTypeId }}/0/{{ boreholeNbr }}"
+                              >
+                              Add Description Entry
+                            </button>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card w-100">
+                    <div
+                      class="card-header border-0 bg-white cursor-pointer"
+                      id="geoPhysicalLogsHeader"
+                      data-toggle="collapse"
+                      data-target="#geoPhysicalLogs"
+                      aria-expanded="true"
+                      aria-controls="geoPhysicalLogs"
+                    (click)="
+                      geophysicalLogsStatus = !geophysicalLogsStatus;
+                      fetchGeophysicalLogs()
+                    "
+                      >
+                      <h6 class="mb-0 font-weight-bold collapse-icon">
+                        Geophysical Logs and Additional Analysis
+                      </h6>
+                    </div>
+                    <div
+                      id="geoPhysicalLogs"
+                      class="collapse show"
+                      aria-labelledby="geoPhysicalLogsHeader"
+                      >
+                      <div class="card-body pt-0 pb-1">
+                        <div class="table-responsive">
+                          <table class="table table-striped table-bordered">
+                            <thead>
+                              <tr>
+                                <th
+                                class="{{
+                                  'sort-' +
+                                    (geophysicalLogsOrderByItem == 'gplNumber'
+                                      ? geophysicalLogsOrderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  geophysicalLogsOrderBy =
+                                    geophysicalLogsOrderByItem == 'gplNumber' &&
+                                    geophysicalLogsOrderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  geophysicalLogsOrderByItem = 'gplNumber';
+                                  fetchGeophysicalLogs()
+                                "
+                                  >
+                                  GPL
+                                </th>
+                                <th>Description</th>
+                                <th>Total Depth</th>
+                                <th
+                                class="{{
+                                  'sort-' +
+                                    (geophysicalLogsOrderByItem == 'date'
+                                      ? geophysicalLogsOrderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  geophysicalLogsOrderBy =
+                                    geophysicalLogsOrderByItem == 'date' &&
+                                    geophysicalLogsOrderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  geophysicalLogsOrderByItem = 'date';
+                                  fetchGeophysicalLogs()
+                                "
+                                  >
+                                  Date
+                                </th>
+                                <th>Action</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              @if (
+                                boreholeSummary.geophysicalLogs &&
+                                boreholeSummary.geophysicalLogs.length) {
+                                @for (
+                                  item of boreholeSummary.geophysicalLogs; track
+                                  item; let i = $index) {
+                                  <tr
+                                    >
+                                    <td>{{ item.gplNumber }}</td>
+                                    <td>{{ item.abbreviatedDsc }}</td>
+                                    <td>{{ item.depth }}</td>
+                                    <td>
+                                      {{
+                                      item.date
+                                      | date: appConstant.globalDateFormatText
+                                      }}
+                                    </td>
+                                    <td>
+                                      <!--<button class="btn p-0 bg-transparent" tooltip="Download" (click)="downLoadReport()">
+                                      <i class="fa fa-download"></i>
+                                    </button>-->
+                                    <button
+                                      class="btn btn-sm p-0 mr-2 bg-transparent"
+                                      data-toggle="modal"
+                                      data-target="#geoPhysicalLogsDownloadModal"
+                                      data-backdrop="static"
+                                      data-keyboard="false"
+                                    (click)="
+                                      downloadReport(
+                                        item.networkFilePath,
+                                        item.webPathFilePath
+                                      )
+                                    "
+                                      >
+                                      <i class="fa fa-download"></i>
+                                    </button>
+                                  </td>
+                                </tr>
+                              }
+                            } @else {
+                              <tr>
+                                <td class="text-center" colspan="6">
+                                  {{ appConstant.NoDataFoundMsg }}
+                                </td>
+                              </tr>
+                            }
+                          </tbody>
+                        </table>
+                        @if (
+                          geophysicalLogsTotalItems >
+                          appConstant.minRecordsPerPage
+                          ) {
+                          <pagination
+                            [totalItems]="geophysicalLogsTotalItems"
+                            [itemsPerPage]="appConstant.minRecordsPerPage"
+                          (pageChanged)="
+                            geophysicalLogsPageNumber = $event.page;
+                            fetchGeophysicalLogs()
+                          "
+                            [boundaryLinks]="true"
+                            previousText="&lsaquo;"
+                            nextText="&rsaquo;"
+                            firstText="&laquo;"
+                            lastText="&raquo;"
+                          ></pagination>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<app-confirmation-yes-no
+  [ID]="'lithologicalentriesId'"
+  [message]="'Do you want to delete this record?'"
+  (onYes)="deletelithologicalentries()"
+></app-confirmation-yes-no>
+
+@if (visible) {
+  <div
+    class="modal bd-example-modal-lg fade"
+    id="downloadBoreHoleSummary"
+    tabindex="-1"
+    role="dialog"
+    >
+    <div class="modal-dialog " role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="hyperlinkCDocModalLabel">Download</h5>
+          <button
+            type="button"
+            class="close"
+            data-dismiss="modal"
+            aria-label="Close"
+            #downloadModal
+            >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="col-md-12 col-sm-12">
+            <div class="row mt-2">
+              <div class="col-md-12 col-sm-12">
+                <a>Download Link</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between pt-1">
+          <div>
+            <!--<button aria-label="Close" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="saveRecord()" type="button">
+            Save record
+          </button>-->
+          <button
+            aria-label="Close"
+            class="btn btn-sm btn-default"
+            type="button"
+            data-dismiss="modal"
+            >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}
+
+<app-geophysical-document-download-modal
+  [networkFilePath]="networkFilePath"
+  [webPathFilePath]="webPathFilePath"
+></app-geophysical-document-download-modal>

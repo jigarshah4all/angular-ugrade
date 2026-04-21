@@ -1,0 +1,359 @@
+<div
+  class="modal fade"
+  id="conflictsDetailsModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="conflictsDetailsModalLabel"
+  aria-hidden="true"
+  >
+  <!--  [ngClass]="{'show' : showModalStatus == true,'backdrop': showModalStatus}" [style.display]="showModalStatus ? 'block' : 'none'" [style.padding-right.px]="showModalStatus ? 17 : 0" -->
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="conflictsDetailsModalLabel">
+          Borehole Conflict Reporting Details
+        </h5>
+        <div class="clearfix">
+          <div>
+            <button
+              aria-label="Close"
+              class="close"
+              (click)="resetDefaultValue()"
+              data-dismiss="modal"
+              type="button"
+              #closeAddExpenseModal
+              >
+              <span aria-hidden="true">×</span>
+            </button>
+            @if (screenName != 'AdditionalWell') {
+              <h5
+                id="wellNumber"
+                style="float: right;"
+                >
+                W-{{ wellNumber }}
+              </h5>
+            }
+            @if (screenName == 'AdditionalWell') {
+              <h5
+                id="wellNumber"
+                style="float: right;"
+                >
+                wgi-{{ wellNumber }}
+              </h5>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="row pl-2">
+          <div class="col-sm-12">
+            <div class="font-weight-bold mb-2">
+              Please select a type and explain the conflict:
+            </div>
+          </div>
+          @if (conflictDetails.inventoryQaKey == 0) {
+            <div class="col-sm-6">
+              <app-dropdown
+                [optionConfig]="appConstant.ConflictConfig"
+                [(ngModel)]="conflictDetails.inventoryQaTypeCodeKey"
+                (selectedText)="getConflictTypeName($event)"
+                (change)="handleConflictTypeChange()"
+              ></app-dropdown>
+              @if (
+                conflictDetails.inventoryQaTypeCodeKey == '' &&
+                formSubmitStatus
+                ) {
+                <div
+                  class="text-danger"
+                  >
+                  *Conflict Type {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+            <div class="col-sm-6">
+              <span><b>Alternate Well ID</b></span>
+              <input
+                class="form-control"
+                type="text"
+                [(ngModel)]="conflictDetails.dualConflictAltIdNbr"
+                disabled
+                />
+            </div>
+          } @else {
+            <div class="col-sm-6">
+              <span
+                ><b>Conflict Type:<span class="req">*</span></b></span
+                >
+                <input
+                  class="form-control"
+                  type="text"
+                  [(ngModel)]="conflictDetails.inventoryQaTypeName"
+                  readonly
+                  />
+              </div>
+              <div class="col-sm-6">
+                <span><b>Alternate Well ID</b></span>
+                <input
+                  class="form-control"
+                  type="text"
+                  [(ngModel)]="conflictDetails.dualConflictAltIdNbr"
+                  disabled
+                  />
+              </div>
+            }
+
+            <div class="row">
+            </div>
+          </div>
+
+          <div class="row mt-4 pl-2">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Remarks:<span class="req">*</span>
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <textarea
+                class="form-control"
+                rows="2"
+                [(ngModel)]="conflictDetails.remarkText"
+              ></textarea>
+            </div>
+            <div class="col-md-12 col-sm-12">
+              @if (conflictDetails.remarkText == '' && formSubmitStatus) {
+                <div
+                  class="text-danger"
+                  >
+                  *Remarks {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="row mt-4 pl-2">
+            <div class="col-md-6 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Reported By:<span class="req">*</span>
+              </div>
+              <div class="col-md-12 col-sm-12 input-group">
+              <!-- [disabled]="conflictDetails.inventoryQaKey!=0 -->
+              <input
+                class="form-control"
+                  type="text"
+                  [(ngModel)]="conflictDetails.foundBy"
+                  disabled
+                  />
+              </div>
+              <div class="col-md-12 col-sm-12 ">
+                @if (conflictDetails.foundBy == '' && formSubmitStatus) {
+                  <div
+                    class="text-danger"
+                    >
+                    *Reported By {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+            </div>
+            <div class="col-md-6 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Reported On:<span class="req">*</span>
+              </div>
+              <div class="col-md-12 col-sm-12">
+                <my-date-picker
+                  [options]="appConstant.GobalDatePickerConfig"
+                  [(ngModel)]="conflictDetails.conflictFoundDate"
+                  [disabled]="conflictDetails.inventoryQaKey != 0"
+                  [title]="appConstant.dateFormatTip"
+                  (inputFieldChanged)="validateReportedDate($event)"
+                ></my-date-picker>
+              </div>
+              <div class="col-md-12 col-sm-12 text-danger">
+                {{ reportedInvalidDateMsg }}
+              </div>
+              <div class="col-md-12 col-sm-12">
+                @if (
+                  !conflictDetails.conflictFoundDate &&
+                  formSubmitStatus &&
+                  reportedInvalidDateMsg == ''
+                  ) {
+                  <div
+                    class="text-danger"
+                    >
+                    *Reported On {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+          <!--<ng-container *ngIf="conflictDetails.inventoryQaKey!=0">-->
+          <div class="row mt-4 pl-2">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Resolution:
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <textarea
+                class="form-control form-control-sm"
+                rows="2"
+                [(ngModel)]="conflictDetails.resolutionText"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="row mt-4 mb-4 pl-2">
+            <div class="col-md-6 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">Resolved By:</div>
+              <div class="col-md-12 col-sm-12 ">
+                <input
+                  class="form-control"
+                  type="text"
+                  [(ngModel)]="conflictDetails.resolvedBy"
+                  />
+              </div>
+
+              <!--<div class="text-danger pl-3" *ngIf="conflictDetails.inventoryQaKey>0 && conflictDetails.resolutionText!=''&&conflictDetails.resolvedBy==''&& formSubmitStatus ">-->
+              @if (
+                conflictDetails.resolutionText != '' &&
+                conflictDetails.resolvedBy == '' &&
+                formSubmitStatus
+                ) {
+                <div
+                  class="text-danger pl-3"
+                  >
+                  *Resolved By {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+            <div class="col-md-6 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">Resolved On:</div>
+              <div class="col-md-12 col-sm-12">
+                <my-date-picker
+                  [options]="appConstant.GobalDatePickerConfig"
+                  [(ngModel)]="conflictDetails.resolvedDate"
+                  (inputFieldChanged)="validateResolvedDate($event)"
+                  [title]="appConstant.dateFormatTip"
+                ></my-date-picker>
+                <div class="col-md-12 col-sm-12 text-danger">
+                  {{ resolvedInvalidDateMsg }}
+                </div>
+                @if (
+                  conflictDetails.resolutionText != '' &&
+                  !conflictDetails.resolvedDate &&
+                  formSubmitStatus
+                  ) {
+                  <div
+                    class="text-danger"
+                    >
+                    *Resolved On {{ appConstant.requiredFieldErrorMsg }}
+                    {{ appConstant.isInvalidDate }}
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        <!--</ng-container>-->
+      </div>
+      <!--<div class="modal-footer">
+      <button class="btn btn-sm btn-primary" type="button" appDebounceClick (debounceClick)="saveConflictData()" [debounceTime]="700"
+        data-toggle="modal"
+        [attr.data-target]="DUWNOFlag==='DUWNO'? '#conflictResolvingPromptModal': conflictDetails.inventoryQaKey>0 ? '#ConflictConfirmModal':''"
+        data-backdrop="static"
+      data-keyboard="false">Save</button>
+
+      <button class="btn btn-sm  btn-default" data-dismiss="modal" (click)="resetDefaultValue()" type="button">Cancel</button>
+    </div>-->
+    <div class="modal-footer">
+      <!--<button class="btn btn-sm btn-primary" type="button" (click)="saveConflictData()" [disabled]="isBtnDisable" data-toggle="modal"
+    [attr.data-target]="DUWNOFlag=='DUWNO'? '#conflictResolvingPromptModal': conflictDetails.inventoryQaKey>0 ? '#ConflictConfirmModal':''" data-backdrop="static" data-keyboard="false">Save</button>-->
+
+    <!-- this block was being used before Mo changed it -->
+    <!-- <button
+    class="btn btn-sm btn-primary"
+    type="button"
+    (click)="saveConflictData()"
+    [disabled]="isBtnDisable"
+    data-toggle="modal"
+          [attr.data-target]="
+            DUWNOFlag == 'DUWNO'
+              ? '#conflictResolvingPromptModal'
+              : conflictDetails.inventoryQaKey > 0
+              ? conflictDetails.resolutionText != ''
+                ? conflictDetails.resolvedBy == '' ||
+                  !conflictDetails.resolvedDate
+                  ? ''
+                  : '#ConflictConfirmModal'
+                : '#ConflictConfirmModal'
+              : ''
+          "
+    data-backdrop="static"
+    data-keyboard="false"
+    >
+    Save
+  </button> -->
+  <!-- end block was being used -->
+
+  <!-- <button
+  class="btn btn-sm btn-primary"
+  type="button"
+  (click)="saveConflictData()"
+  [disabled]="isBtnDisable"
+  data-toggle="modal"
+  data-backdrop="static"
+  data-keyboard="false"
+  >
+  Save
+</button> -->
+<button
+  class="btn btn-sm btn-primary"
+  type="button"
+  (click)="doSave()"
+  data-toggle="modal"
+  data-backdrop="static"
+  data-keyboard="false"
+  >
+  Save
+</button>
+
+<button
+  class="d-none"
+  data-backdrop="static"
+  data-keyboard="false"
+  data-toggle="modal"
+  data-target="#conflictResolvingPromptModal"
+  #openModal
+  >
+  Open Modal
+</button>
+
+<!-- <button
+class="btn btn-sm btn-primary"
+type="button"
+(click)="saveConflictData()"
+[disabled]="isBtnDisable"
+data-toggle="modal"
+          data-target="
+          #conflictResolvingPromptModal
+          "
+data-backdrop="static"
+data-keyboard="false"
+>
+Save
+</button> -->
+
+<button
+  class="btn btn-sm  btn-default"
+  data-dismiss="modal"
+  (click)="resetDefaultValue()"
+  type="button"
+  >
+  Cancel
+</button>
+</div>
+</div>
+</div>
+</div>
+<app-conflict-resolving-prompt-modal
+  (altWellId)="getAltWellId($event)"
+></app-conflict-resolving-prompt-modal>
+<app-confirmation-yes-no
+  [ID]="'Conflict'"
+  [message]="'Are you resolving the conflict?'"
+  (onYes)="saveConflictData('save')"
+></app-confirmation-yes-no>

@@ -1,0 +1,285 @@
+<div
+  class="modal bd-example-modal-lg fade"
+  [id]="ID + 'mseriesProcessingModal'"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="okConfirmLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="okConfirmLabel">{{ header }}</h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form novalidate [formGroup]="MseriesPickdetailsForm">
+          <div class="row mt-2">
+            <div class="form-group col-sm-5">
+              <label class="font-weight-bold mb-0">
+                M Number: {{ mSeriesNbr }}
+              </label>
+            </div>
+            <div class="form-group col-sm-5">
+              <label class="font-weight-bold mb-0">
+                Sample ID: {{ projectSampleId }}
+              </label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-sm-5">
+              <label class="font-weight-bold mb-0">
+                Elevation:@if (
+                MseriesPickdetailsForm.controls[
+                'topDepthStartNbr'
+                ].hasError('required')
+                ) {
+                <span
+                  style="color:red"
+                  >*</span
+                  >
+                }
+              </label>
+              <input
+                type="number"
+                formControlName="topDepthStartNbr"
+                id="fromDepthNbr"
+                min="1"
+                placeholder="Elevation"
+                class="form-control mr-2"
+                maxlength="30"                
+                [appNumberGreterThanZeroWithDecimal]
+                />
+            </div>
+            <div class="form-group col-sm-5" style="display:none">
+              <label class="font-weight-bold mb-0"> Depth To (ft): </label>
+              <input
+                type="number"
+                formControlName="bottomDepthEndNbr"
+                id="toDepthNbr"
+                min="1"
+                placeholder="To Depth"
+                class="form-control mr-2"
+                maxlength="30"                
+                [appNumberGreterThanZeroWithDecimal]
+                />
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-sm-10">
+              <label class="font-weight-bold mb-0"
+                >1. Select a Formation or "group"(filterable by geologic time)
+              </label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-sm-5">
+              <label class="font-weight-bold mb-0">
+                Geologic Time Filter (Optional):
+              </label>
+              <app-dropdown
+                [optionConfig]="appConstant.GeologicTimeConfig"
+                (change)="
+                  GeologicOnChanges(
+                    MseriesPickdetailsForm.get('geologictimeunit').value
+                  )
+                "
+                name="geologictimeunit"
+                formControlName="geologictimeunit"
+              ></app-dropdown>
+            </div>
+            <div class="form-group col-sm-5">
+              <label class="font-weight-bold mb-0">
+                Formation or "Group":
+              </label>
+              <select
+                class="form-control"
+                name="getFormationGroup"
+                formControlName="formationgroupunit"
+                (change)="
+                  formationGroupChange(
+                    MseriesPickdetailsForm.get('formationgroupunit').value
+                  )
+                "
+                >
+                <option value="">Please Select</option>
+                @for (item of getFormationGroupList; track item) {
+                  <option
+                    value="{{ item.formationKey }}"
+                    >
+                    {{ item.formationDsc }}</option
+                    >
+                  }
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group col-sm-10">
+                <label class="font-weight-bold mb-0">
+                  2. Select a member or Geomorphological Unit.
+                  <!--<span *ngIf="MseriesPickdetailsForm.controls['formationUnitCode'].hasError('required') || MseriesPickdetailsForm.controls['formationUnitCode'].value == 0 "
+                  style="color:red">
+                  *
+                </span>-->
+              </label>
+              <select
+                formControlName="formationUnitCode"
+                class="form-control pr-0"
+                (change)="geomorphologicalChange()"
+                >
+                <option selected="" value="0">Please Select</option>
+                @for (item of geomorphologicalData; track item) {
+                  <option
+                    value="{{ item.id }}"
+                    >
+                    {{ item.displayName }}</option
+                    >
+                  }
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group col-sm-5">
+                <label class="font-weight-bold mb-0">
+                  Final Frmn Code:
+                </label>
+                <input
+                  type="text"
+                  [value]="frmnUnitCode"
+                  min="1"
+                  placeholder="Final Frmn Code"
+                  class="form-control mr-2"
+                  maxlength="30"
+                  disabled
+                  />
+              </div>
+              <div class="form-group col-sm-5">
+                <label class="font-weight-bold mb-0">
+                  Map Label:
+                </label>
+                <input
+                  type="text"
+                  id="topDepthStartNbr"
+                  [value]="mapLabel"
+                  min="1"
+                  placeholder="Map Label"
+                  class="form-control mr-2"
+                  maxlength="30"
+                  disabled
+                  />
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group col-sm-5">
+                <label class="font-weight-bold mb-0">
+                  Geologist:
+                  <!--<span *ngIf="MseriesPickdetailsForm.controls['geologistKey'].hasError('required') || geologistKey == 0 " style="color:red">
+                  *
+                </span>-->
+              </label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  name="selectedGeologistData"
+                  formControlName="geologistProperName"
+                  [value]="geologistProperName"
+                  disabled
+                  />
+                <div class="input-group-btn p-0">
+                  <button
+                    class="btn btn-secondary btn-sm"
+                    data-toggle="modal"
+                    data-target="#geologistListModal"
+                    data-backdrop="static"
+                    data-keyboard="false"
+                    >
+                    <i class="fa fa-table"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-5">
+              <label class="font-weight-bold mb-0">
+                Pick Made On:
+              </label>
+              <!-- <my-date-picker
+                [options]="myDatePickerOptions"
+                formControlName="pickDate"
+                [title]="appConstant.dateFormatTip"
+              ></my-date-picker> -->
+              <input
+                type="date"
+                class="form-control"
+                formControlName="pickDate"
+              />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="form-group col-sm-5">
+              <label class="font-weight-bold mb-0">
+                Uploaded By:
+              </label>
+              <input
+                type="text"
+                [value]="uploadedBy"
+                placeholder="Uploaded By"
+                class="form-control mr-2"
+                formControlName="uploadedBy"
+                maxlength="30"
+                />
+            </div>
+            <div class="form-group col-sm-5">
+              <label class="font-weight-bold mb-0">
+                Uploaded On:
+              </label>
+              <input
+                type="text"
+                id="uploadedOnLabel"
+                [value]="uploadedOn"
+                placeholder="Uploaded On"
+                class="form-control mr-2"
+                formControlName="uploadedOn"
+                maxlength="30"
+                />
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="!MseriesPickdetailsForm.valid"
+          appDebounceClick
+          (debounceClick)="savePickDetail()"
+          [debounceTime]="0"
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          Save
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-dismiss="modal"
+          aria-label="Close"
+          #closeModal
+          >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<app-geologist-list-modal
+  (GeologistData)="onSelectedGeologistData($event)"
+></app-geologist-list-modal>

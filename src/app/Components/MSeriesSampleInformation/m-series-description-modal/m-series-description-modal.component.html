@@ -1,0 +1,1607 @@
+<div
+  class="modal fade bd-example-modal-lg"
+  id="{{ ID }}mseriesdescriptionProModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="okConfirmLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg bd-modal" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="okConfirmLabel">{{ header }}</h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          #closeAddExpenseModal
+          (click)="resetData()"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-12 col-sm-12">
+            <div>
+              <span class="font-weight-bold"> M Number: {{ mSeriesNbr }} </span>
+              <span class="pl-2 font-weight-bold">
+                Sample ID: {{ service.ProjectSampleIDText }}
+              </span>
+            </div>
+
+            <!-- <div class="text-danger" *ngIf="btnSaveClick">
+            <div *ngIf="errorMessages.iMseriesDescriptionModel.length > 0">
+              M Series Description Entry:
+            </div>
+            <div
+              style="padding-left: 15px;"
+              *ngFor="let message of errorMessages.iMseriesDescriptionModel"
+              >
+              {{ message }}
+            </div>
+            <div *ngIf="errorMessages.limestoneTab.length > 0">
+              Limestone Tab
+            </div>
+            <div
+              style="padding-left: 15px;"
+              *ngFor="let message of errorMessages.limestoneTab"
+              >
+              {{ message }}
+            </div>
+            <div *ngIf="errorMessages.sedimentaryStructure.length > 0">
+              Sedimentary Structure:
+            </div>
+            <div
+              style="padding-left: 15px;"
+              *ngFor="let message of errorMessages.sedimentaryStructure"
+              >
+              {{ message }}
+            </div>
+            <div *ngIf="errorMessages.accessoryMinerals.length > 0">
+              Accessory Minerals:
+            </div>
+            <div
+              style="padding-left: 15px;"
+              *ngFor="let message of errorMessages.accessoryMinerals"
+              >
+              {{ message }}
+            </div>
+            <div *ngIf="errorMessages.selectedOtherFeatures.length > 0">
+              Selected Other Features:
+            </div>
+            <div
+              style="padding-left: 15px;"
+              *ngFor="let message of errorMessages.selectedOtherFeatures"
+              >
+              {{ message }}
+            </div>
+            <div *ngIf="errorMessages.SelectedgeneralFossils.length > 0">
+              Selected General Fossils:
+            </div>
+            <div
+              style="padding-left: 15px;"
+              *ngFor="let message of errorMessages.SelectedgeneralFossils"
+              >
+              {{ message }}
+            </div>
+            <div *ngIf="errorMessages.indexFossils.length > 0">
+              Index Fossils:
+            </div>
+            <div
+              style="padding-left: 15px;"
+              *ngFor="let message of errorMessages.indexFossils"
+              >
+              {{ message }}
+            </div>
+          </div> -->
+
+          @if (recentMSeriesList) {
+            <div>
+              @if (recentMSeriesList.length > 0) {
+                <h6 class="pt-3">
+                  Recent MSeries Description Entries
+                </h6>
+              }
+              @if (recentMSeriesList.length > 0) {
+                <div class="table-response">
+                  <table class="table table-striped table-bordered">
+                    <thead>
+                      <tr>
+                        <th
+                        class="table-th {{
+                          'sort-' +
+                            (orderByItem == 'interval' ? orderBy : 'both')
+                        }}"
+                        (click)="
+                          orderBy =
+                            orderByItem == 'interval' && orderBy == 'asc'
+                              ? 'desc'
+                              : 'asc';
+                          orderByItem = 'interval';
+                          recentMseriesDescriptionEntry()
+                        "
+                          >
+                          Interval (ft)
+                        </th>
+                        <th class="table-th">Rock Type</th>
+                        <th class="table-th">Porosity Type</th>
+                        <th class="table-th">Limestone Type</th>
+                        <th class="table-th">Grain Size</th>
+                        <th class="table-th">Accessory Minerals</th>
+                        <th class="table-th">Features</th>
+                        <th class="table-th">Action(s)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (objrecentMSeriesList of recentMSeriesList; track objrecentMSeriesList) {
+                        <tr>
+                          <td>{{ objrecentMSeriesList.interval }}</td>
+                          <!--field missing in API-->
+                          <td>{{ objrecentMSeriesList.type }}</td>
+                          <td>{{ objrecentMSeriesList.porosity }}</td>
+                          <td>{{ objrecentMSeriesList.limestoneType }}</td>
+                          <td>{{ objrecentMSeriesList.grainSize }}</td>
+                          <td>{{ objrecentMSeriesList.accessoryMinerals }}</td>
+                          <td>{{ objrecentMSeriesList.features }}</td>
+                          <td>
+                            <button
+                              class="btn p-0 bg-transparent"
+                              tooltip="Copy data to New Interval"
+                          (click)="
+                            copyIntervalData(
+                              objrecentMSeriesList.verifiedMsDescripKey
+                            )
+                          "
+                              >
+                              <i class="fa fa-files-o"></i>
+                            </button>
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                  <pagination
+                    [totalItems]="totalItems"
+                    pageBtnClass="btn btn-link"
+                    [itemsPerPage]="10"
+                    [(ngModel)]="currentPage"
+                    (pageChanged)="pageChanged($event)"
+                    [maxSize]="10"
+                    [boundaryLinks]="true"
+                    previousText="&lsaquo;"
+                    nextText="&rsaquo;"
+                    firstText="&laquo;"
+                    lastText="&raquo;"
+                  ></pagination>
+                </div>
+              }
+            </div>
+          }
+          <div class="row pt-2">
+            <div class="col-md-12 col-sm-12">
+              <div class="row">
+                <div class="col-md-3 col-sm-3">
+                  <span class="font-weight-bold">
+                    Uploaded By: {{ iMseriesDescriptionModel.uploadBy }}
+                  </span>
+                </div>
+                <div class="col-md-3 col-sm-3">
+                  <span class="font-weight-bold">
+                    Uploaded On: {{ iMseriesDescriptionModel.uploadOn }} EST
+                  </span>
+                </div>
+                <div class="col-md-3 col-sm-3">
+                  <span class="font-weight-bold">
+                    Verified By: {{ iMseriesDescriptionModel.verifiedBy }}
+                  </span>
+                </div>
+                <div class="col-md-3 col-sm-3">
+                  <span class="font-weight-bold">
+                    Verified On: {{ iMseriesDescriptionModel.verifiedOn }}
+                  </span>
+                </div>
+              </div>
+              <div class="row mt-3">
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                    Geologist:
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    <app-dropdown
+                      [optionConfig]="appConstant.GetgeologistConfig"
+                      name="geologistConfig"
+                      [(ngModel)]="iMseriesDescriptionModel.geologist"
+                    ></app-dropdown>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                    Described On:<span class="text-danger">*</span>
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    <!-- <my-date-picker
+                      [options]="DatePickerOptions"
+                      [(ngModel)]="iMseriesDescriptionModel.descriptionDate"
+                      [title]="appConstant.dateFormatTip"
+                    ></my-date-picker> -->
+                    <input
+                      type="date"
+                      class="form-control"
+                      [(ngModel)]="iMseriesDescriptionModel.descriptionDate"
+                    />
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    @if (
+                      btnSaveClick &&
+                      (iMseriesDescriptionModel.descriptionDate ===
+                      '' ||
+                      iMseriesDescriptionModel.descriptionDate ===
+                      null ||
+                      iMseriesDescriptionModel.descriptionDate ===
+                      undefined)
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        * Described On
+                        {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+              <div class="row mt-3">
+
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                    Depth From:<span class="text-danger">*</span>
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    <input
+                      class="form-control form-control-sm"
+                      type="number"
+                        [(ngModel)]="
+                          iMseriesDescriptionModel.selectedStartInterval
+                        "
+                      [appNumberGreterThanZeroWithDecimal]
+                      />
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    @if (
+                      btnSaveClick &&
+                      (iMseriesDescriptionModel.selectedStartInterval ===
+                      '' ||
+                      iMseriesDescriptionModel.selectedStartInterval ===
+                      null ||
+                      iMseriesDescriptionModel.selectedStartInterval ===
+                      undefined)
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        * Depth From
+                        {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Depth To:<span class="text-danger">*</span>
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <input
+                      class="form-control form-control-sm"
+                      type="number"
+                        [(ngModel)]="
+                          iMseriesDescriptionModel.selectedEndInterval
+                        "
+                      [appNumberGreterThanZeroWithDecimal]
+                      />
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    @if (
+                      btnSaveClick &&
+                      (iMseriesDescriptionModel.selectedEndInterval ===
+                      '' ||
+                      iMseriesDescriptionModel.selectedEndInterval ===
+                      null ||
+                      iMseriesDescriptionModel.selectedEndInterval ===
+                      undefined)
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        * Depth To
+                        {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                    @if (
+                      btnSaveClick &&
+                      iMseriesDescriptionModel.selectedEndInterval &&
+                      iMseriesDescriptionModel.selectedStartInterval &&
+                      iMseriesDescriptionModel.selectedEndInterval <
+                      iMseriesDescriptionModel.selectedStartInterval
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        *Depth To should be greater than Depth From
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12">
+                    <app-dropdown
+                      [optionConfig]="appConstant.RockTypeConfig2"
+                      name="selectedRockTypes"
+                      [(ngModel)]="iMseriesDescriptionModel.selectedRockTypes"
+                      (ngModelChange)="maketabreadonly($event)"
+                    ></app-dropdown>
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    @if (
+                      btnSaveClick &&
+                      !iMseriesDescriptionModel.selectedRockTypes
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        * Rock Type
+                        {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    USCS (optional):
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <input
+                      class="form-control form-control-sm"
+                      type="text"
+                      name="UscsText"
+                      [(ngModel)]="iMseriesDescriptionModel.UscsText"
+                      />
+                  </div>
+                </div>
+              </div>
+              <div class="row pt-4">
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Color Range From:
+                  </div>
+                  <div class="col-sm-12 col-md-12 input-group">
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="selectedColorRangeFrom"
+                        [(ngModel)]="
+                          iMseriesDescriptionModel.selectedColorRangeFromDisplay
+                        "
+                      (keydown.Tab)="getColorCodeFrom()"
+                      />
+                    <div class="input-group-btn">
+                      <button
+                        class="btn btn-secondary btn-sm"
+                        data-toggle="modal"
+                        data-target="#colorRangeModal"
+                        data-backdrop="static"
+                        data-keyboard="false"
+                        (click)="pickcolorButtonCode('ColorRangeFrom')"
+                        >
+                        <i class="fa fa-table"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <span class="text-danger">
+                      {{ colorFromError }}
+                    </span>
+                  </div>
+                  <!-- <div class="col-md-12 col-sm-12">
+                  <div
+                    class="text-danger"
+                        *ngIf="
+                          btnSaveClick &&
+                          !iMseriesDescriptionModel.selectedColorRangeFrom
+                        "
+                    >
+                    * Color Range From
+                    {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                </div> -->
+              </div>
+              <div class="col-md-3 col-sm-12 p-0">
+                <div class="col-sm-12 col-md-12 font-weight-bold">
+                  Color Range To:
+                </div>
+                <div class="col-sm-12 col-md-12 input-group">
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="selectedColorRangeTo"
+                        [(ngModel)]="
+                          iMseriesDescriptionModel.selectedColorRangeToDisplay
+                        "
+                    (keydown.Tab)="getColorCodeTo()"
+                    />
+                  <div class="input-group-btn">
+                    <button
+                      class="btn btn-secondary btn-sm"
+                      data-toggle="modal"
+                      data-target="#colorRangeModal"
+                      data-backdrop="static"
+                      data-keyboard="false"
+                      (click)="pickcolorButtonCode('ColorRangeTo')"
+                      >
+                      <i class="fa fa-table"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-md-12">
+                  <span class="text-danger">
+                    {{ colorToError }}
+                  </span>
+                </div>
+                <!-- <div class="col-md-12 col-sm-12">
+                <div
+                  class="text-danger"
+                        *ngIf="
+                          btnSaveClick &&
+                          !iMseriesDescriptionModel.selectedColorRangeTo
+                        "
+                  >
+                  * Color Range To {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              </div> -->
+            </div>
+            <!-- <div class="col-md-3 col-sm-12">
+            <div class="col-sm-12 col-md-12 pt-3">
+              <span class="ml-4 text-muted">
+                ( 5YR 4/4 to 5YR 3/4 )
+              </span>
+            </div>
+          </div> -->
+          <div class="col-md-3 col-sm-12">
+            @if (iMseriesDescriptionModel.selectedColorRangeFrom) {
+              <span
+                class="ml-4 text-muted"
+                >({{
+                this.iMseriesDescriptionModel
+                .selectedColorRangeFromDisplay
+                }}
+                ({{
+                this.iMseriesDescriptionModel.selectedColorRangeFromKey
+                }}) to
+                {{
+                this.iMseriesDescriptionModel
+                .selectedColorRangeToDisplay
+                }}
+                ({{
+                this.iMseriesDescriptionModel.selectedColorRangeToKey
+                }}))
+              </span>
+            }
+          </div>
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col-sm-12 col-md-12 font-weight-bold">
+              Overall Munsell:
+            </div>
+            <div class="col-sm-12 col-md-12">
+              <input
+                placeholder="(e.g. 10YR 4/2)"
+                class="form-control form-control-sm"
+                type="text"
+                name="OverallMunsellText"
+                        [(ngModel)]="
+                          iMseriesDescriptionModel.OverallMunsellText
+                        "
+                />
+            </div>
+          </div>
+        </div>
+        <div class="row pt-4">
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col-sm-12 col-md-12 font-weight-bold">
+              Porosity %:
+            </div>
+            <div class="col-sm-12 col-md-12">
+              <input
+                class="form-control form-control-sm"
+                type="number"
+                name="PorosityText"
+                [(ngModel)]="iMseriesDescriptionModel.PorosityText"
+                />
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Type (a):
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <app-dropdown
+                name="selectedRockTypesA"
+                [optionConfig]="appConstant.PorosityTypeConfig"
+                        [(ngModel)]="
+                          iMseriesDescriptionModel.selectedRockTypesA
+                        "
+              ></app-dropdown>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Type (b):
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <app-dropdown
+                name="selectedRockTypesB"
+                [optionConfig]="appConstant.PorosityTypeConfig"
+                        [(ngModel)]="
+                          iMseriesDescriptionModel.selectedRockTypesB
+                        "
+              ></app-dropdown>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Type (c):
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <app-dropdown
+                name="selectedRockTypesC"
+                [optionConfig]="appConstant.PorosityTypeConfig"
+                        [(ngModel)]="
+                          iMseriesDescriptionModel.selectedRockTypesC
+                        "
+              ></app-dropdown>
+            </div>
+          </div>
+        </div>
+        <div class="row pt-2 pl-2">
+          <div class="col-md-12 col-sm-12">
+            <div class="control-group">
+              <div class="row mt-3">
+                <div class="col-md-12 col-sm-12">
+                  <ul
+                    class="nav nav-tabs"
+                    id="descriptionTab"
+                    role="tablist"
+                    >
+                    <li class="nav-item">
+                      <a
+                                class="nav-link font-weight-bold {{
+                                  activeTab == 'sand' ? 'active show' : ''
+                                }}"
+                        id="sand-tab"
+                        data-toggle="tab"
+                        [attr.href]="!isReadOnlyS ? '#sand' : '#'"
+                        role="tab"
+                        (click)="activeTab = 'sand'"
+                        aria-controls="sand"
+                        aria-selected="true"
+                        >Silliciclastic</a
+                        >
+                      </li>
+                      <li class="nav-item">
+                        <a
+                                class="nav-link font-weight-bold {{
+                                  activeTab == 'limestone' ? 'active show' : ''
+                                }}"
+                          id="limestone-tab"
+                          data-toggle="tab"
+                          (click)="activeTab = 'limestone'"
+                          [attr.href]="!isReadOnlyL ? '#limestone' : '#'"
+                          role="tab"
+                          aria-controls="limestone"
+                          aria-selected="false"
+                          >Limestone</a
+                          >
+                        </li>
+                        <li class="nav-item">
+                          <a
+                                class="nav-link font-weight-bold {{
+                                  activeTab == 'dolomite' ? 'active show' : ''
+                                }}"
+                            id="dolomite-tab"
+                            data-toggle="tab"
+                            (click)="activeTab = 'dolomite'"
+                            [attr.href]="!isReadOnlyD ? '#dolomite' : '#'"
+                            role="tab"
+                            aria-controls="dolomite"
+                            aria-selected="false"
+                            >Dolomite</a
+                            >
+                          </li>
+                        </ul>
+                        <div
+                          class="tab-content border border-primary"
+                          id="wellTabContent"
+                          >
+                          <div
+                              class="tab-pane fade {{
+                                activeTab == 'sand' ? 'active show' : ''
+                              }}"
+                            id="sand"
+                            role="tabpanel"
+                            aria-labelledby="sand-tab"
+                            >
+                            <div class="row p-2">
+                              <div class="col-md-12 col-sm-12">
+                                <div class="row">
+                                  <div class="col-md-3 col-sm-12 p-0">
+                                    <div
+                                      class="col-md-12 col-sm-12 font-weight-bold"
+                                      >
+                                      Size Mode:
+                                    </div>
+                                    <div class="col-md-12 col-sm-12">
+                                      <app-dropdown
+                                        [optionConfig]="SizeModeConfigS"
+                                        name="selectedSizeModeSand"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedSizeModeSand
+                                          "
+                                      ></app-dropdown>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-3 col-sm-12 p-0">
+                                    <div
+                                      class="col-sm-12 col-md-12 font-weight-bold"
+                                      >
+                                      Size Range From:
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-12">
+                                      <app-dropdown
+                                        [optionConfig]="SizeModeConfigS"
+                                        name="selectedSizeRangeFromSand"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedSizeRangeFromSand
+                                          "
+                                          (change)="
+                                            setSizeRangeFrom(
+                                              iMseriesDescriptionModel.selectedSizeRangeFromSand
+                                            )
+                                          "
+                                      ></app-dropdown>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-3 col-sm-12 p-0">
+                                    <div
+                                      class="col-sm-12 col-md-12 font-weight-bold"
+                                      >
+                                      Size Range To:
+                                    </div>
+                                    <div class="col-md-12 col-sm-12">
+                                      <app-dropdown
+                                        [optionConfig]="SizeModeConfigS1"
+                                        name="selectedSizeRangeToSand"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedSizeRangeToSand
+                                          "
+                                      ></app-dropdown>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div class="row pt-2">
+                                  <div class="col-md-3 col-sm-12 p-0">
+                                    <div
+                                      class="col-md-12 col-sm-12 font-weight-bold"
+                                      >
+                                      Roundness From:
+                                    </div>
+                                    <div class="col-md-12 col-sm-12">
+                                      <app-dropdown
+                                        [optionConfig]="RoundnessCodeConfig"
+                                        name="selectedRoundnessFromSand"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedRoundnessFromSand
+                                          "
+                                          (change)="
+                                            setRoundnessFrom(
+                                              iMseriesDescriptionModel.selectedRoundnessFromSand
+                                            )
+                                          "
+                                      ></app-dropdown>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-3 col-sm-12 p-0">
+                                    <div
+                                      class="col-sm-12 col-md-12 font-weight-bold"
+                                      >
+                                      Roundness To:
+                                    </div>
+                                    <div class="col-sm-12 col-md-12">
+                                      <app-dropdown
+                                        [optionConfig]="RoundnessCodeConfig1"
+                                        name="selectedRoundnessToSand"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedRoundnessToSand
+                                          "
+                                      ></app-dropdown>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-3 col-sm-12 p-0">
+                                    <div class="col-sm-12 col-md-12">
+                                      <app-dropdown
+                                        [optionConfig]="SphericityCodeConfig"
+                                        name="selectedSphericitySand"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedSphericitySand
+                                          "
+                                      ></app-dropdown>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                              class="tab-pane fade {{
+                                activeTab == 'limestone' ? 'active show' : ''
+                              }}"
+                            id="limestone"
+                            role="tabpanel"
+                            aria-labelledby="limestone-tab"
+                            >
+                            <div class="row p-2">
+                              <div class="col-md-12 col-sm-12">
+                                <div class="row">
+                                  <div class="col-md-3 col-sm-12 p-0">
+                                    <div
+                                      class="col-md-12 col-sm-12 font-weight-bold"
+                                      >
+                                      Type (a):
+                                    </div>
+                                    <div class="col-md-12 col-sm-12">
+                                      <app-dropdown
+                                        name="selectedLimestoneRockTypesA"
+                                        [optionConfig]="LimestoneTypeConfig"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedLimestoneRockTypesA
+                                          "
+                                      ></app-dropdown>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-3 col-sm-12 p-0">
+                                    <div
+                                      class="col-md-12 col-sm-12 font-weight-bold"
+                                      >
+                                      Type (b):
+                                    </div>
+                                    <div class="col-md-12 col-sm-12">
+                                      <app-dropdown
+                                        name="selectedLimestoneRockTypesB"
+                                        [optionConfig]="LimestoneTypeConfig"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedLimestoneRockTypesB
+                                          "
+                                      ></app-dropdown>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-3 col-sm-12 p-0">
+                                    <div
+                                      class="col-md-12 col-sm-12 font-weight-bold"
+                                      >
+                                      Type (c):
+                                    </div>
+                                    <div class="col-md-12 col-sm-12">
+                                      <app-dropdown
+                                        name="selectedLimestoneRockTypesC"
+                                        [optionConfig]="LimestoneTypeConfig"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedLimestoneRockTypesC
+                                          "
+                                      ></app-dropdown>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-3 col-sm-12">
+                                    <div
+                                      class="col-sm-12 col-md-12 font-weight-bold"
+                                      >
+                                      Grains > 0.062mm (%):
+                                    </div>
+                                    <div class="col-sm-12 col-md-12">
+                                      <input
+                                        class="form-control form-control-sm"
+                                        type="number"
+                                        name="selectedGrainsText"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedGrainsText
+                                          "
+                                          [disabled]="
+                                            !isReadOnlyL ? false : true
+                                          "
+                                        />
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="row pt-2">
+                                  <div class="col-md-3 col-sm-12 p-0">
+                                    <div
+                                      class="col-md-12 col-sm-12 font-weight-bold"
+                                      >
+                                      Size Mode:
+                                    </div>
+                                    <div class="col-md-12 col-sm-12">
+                                      <app-dropdown
+                                        [optionConfig]="SizeModeConfigL"
+                                        name="selectedSizeModeLimestone"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedSizeModeLimestone
+                                          "
+                                      ></app-dropdown>
+                                    </div>
+                                    <!-- <div class="col-md-12 col-sm-12">
+                                    <div
+                                      class="text-danger"
+                                          *ngIf="
+                                            btnSaveClick &&
+                                            !iMseriesDescriptionModel.selectedSizeModeLimestone
+                                          "
+                                      >
+                                      * Size Mode
+                                      {{
+                                      appConstant.requiredFieldErrorMsg
+                                      }}
+                                    </div>
+                                  </div> -->
+                                </div>
+                                <div class="col-md-3 col-sm-12 p-0">
+                                  <div
+                                    class="col-sm-12 col-md-12 font-weight-bold"
+                                    >
+                                    Size Range From:
+                                  </div>
+                                  <div class="col-sm-12 col-md-12">
+                                    <app-dropdown
+                                      [optionConfig]="SizeModeConfigL"
+                                      name="selectedSizeRangeFromLimestone"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedSizeRangeFromLimestone
+                                          "
+                                          (change)="
+                                            setSizeRangeFromL(
+                                              iMseriesDescriptionModel.selectedSizeRangeFromLimestone
+                                            )
+                                          "
+                                    ></app-dropdown>
+                                  </div>
+                                  <!-- <div class="col-md-12 col-sm-12">
+                                  <div
+                                    class="text-danger"
+                                          *ngIf="
+                                            btnSaveClick &&
+                                            !iMseriesDescriptionModel.selectedSizeRangeFromLimestone
+                                          "
+                                    >
+                                    * Size Range From
+                                    {{
+                                    appConstant.requiredFieldErrorMsg
+                                    }}
+                                  </div>
+                                </div> -->
+                              </div>
+                              <div class="col-md-3 col-sm-12 p-0">
+                                <div
+                                  class="col-sm-12 col-md-12 font-weight-bold"
+                                  >
+                                  Size Range To:
+                                </div>
+                                <div class="col-sm-12 col-md-12">
+                                  <app-dropdown
+                                    [optionConfig]="SizeModeConfigL1"
+                                    name="selectedSizeRangeToLimestone"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedSizeRangeToLimestone
+                                          "
+                                  ></app-dropdown>
+                                </div>
+                                <!-- <div class="col-md-12 col-sm-12">
+                                <div
+                                  class="text-danger"
+                                          *ngIf="
+                                            btnSaveClick &&
+                                            !iMseriesDescriptionModel.selectedSizeRangeToLimestone
+                                          "
+                                  >
+                                  * Size Range To
+                                  {{
+                                  appConstant.requiredFieldErrorMsg
+                                  }}
+                                </div>
+                              </div> -->
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                              class="tab-pane fade {{
+                                activeTab == 'dolomite' ? 'active show' : ''
+                              }}"
+                      id="dolomite"
+                      role="tabpanel"
+                      aria-labelledby="dolomite-tab"
+                      >
+                      <div class="row p-2">
+                        <div class="col-md-12 col-sm-12">
+                          <div class="row">
+                            <div class="col-md-3 col-sm-12 p-0">
+                              <div class="col-sm-12 col-md-12">
+                                <app-dropdown
+                                  [optionConfig]="AlterationCodeConfig"
+                                  name="selectedAlterationDolomite"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedAlterationDolomite
+                                          "
+                                ></app-dropdown>
+                              </div>
+                            </div>
+                            <div class="col-md-3 col-sm-12 p-0">
+                              <div class="col-sm-12 col-md-12">
+                                <app-dropdown
+                                          [optionConfig]="
+                                            CrystalinityCodeConfig
+                                          "
+                                  name="selectedCrystallinityDolomite"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedCrystallinityDolomite
+                                          "
+                                ></app-dropdown>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row pt-2">
+                            <div class="col-md-3 col-sm-12 p-0">
+                              <div
+                                class="col-md-12 col-sm-12 font-weight-bold"
+                                >
+                                Size Mode:
+                              </div>
+                              <div class="col-md-12 col-sm-12">
+                                <app-dropdown
+                                  [optionConfig]="SizeModeConfigD"
+                                  name="selectedSizeModeDolomite"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedSizeModeDolomite
+                                          "
+                                ></app-dropdown>
+                              </div>
+                            </div>
+                            <div class="col-md-3 col-sm-12 p-0">
+                              <div
+                                class="col-sm-12 col-md-12 font-weight-bold"
+                                >
+                                Size Range From:
+                              </div>
+                              <div class="col-sm-12 col-md-12">
+                                <app-dropdown
+                                  [optionConfig]="SizeModeConfigD"
+                                  name="selectedSizeRangeFromDolomite"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedSizeRangeFromDolomite
+                                          "
+                                          (change)="
+                                            setSizeRangeFromD(
+                                              iMseriesDescriptionModel.selectedSizeRangeFromDolomite
+                                            )
+                                          "
+                                ></app-dropdown>
+                              </div>
+                            </div>
+                            <div class="col-md-3 col-sm-12 p-0">
+                              <div
+                                class="col-md-12 col-sm-12 font-weight-bold"
+                                >
+                                Size Range To:
+                              </div>
+                              <div class="col-md-12 col-sm-12">
+                                <app-dropdown
+                                  [optionConfig]="SizeModeConfigD1"
+                                  name="selectedSizeRangeToDolomite"
+                                          [(ngModel)]="
+                                            iMseriesDescriptionModel.selectedSizeRangeToDolomite
+                                          "
+                                ></app-dropdown>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row pt-2 pl-2">
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col-sm-12 col-md-12">
+              <app-dropdown
+                [optionConfig]="appConstant.IndurationCodeConfig"
+                name="selectedInduration"
+                        [(ngModel)]="
+                          iMseriesDescriptionModel.selectedInduration
+                        "
+              ></app-dropdown>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Cement Type (a):
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <app-dropdown
+                [optionConfig]="appConstant.CementConfig"
+                name="selectedCementTypeA"
+                        [(ngModel)]="
+                          iMseriesDescriptionModel.selectedCementTypeA
+                        "
+              ></app-dropdown>
+            </div>
+            <!-- <div class="col-md-12 col-sm-12">
+            <div
+              class="text-danger"
+                        *ngIf="
+                          btnSaveClick &&
+                          !iMseriesDescriptionModel.selectedCementTypeA
+                        "
+              >
+              * Color Range To {{ appConstant.requiredFieldErrorMsg }}
+            </div>
+          </div> -->
+        </div>
+        <div class="col-md-3 col-sm-12 p-0">
+          <div class="col-md-12 col-sm-12 font-weight-bold">
+            Cement Type (b):
+          </div>
+          <div class="col-md-12 col-sm-12">
+            <app-dropdown
+              [optionConfig]="appConstant.CementConfig"
+              name="selectedCementTypeB"
+                        [(ngModel)]="
+                          iMseriesDescriptionModel.selectedCementTypeB
+                        "
+            ></app-dropdown>
+          </div>
+          <!-- <div class="col-md-12 col-sm-12">
+          <div
+            class="text-danger"
+                        *ngIf="
+                          btnSaveClick &&
+                          !iMseriesDescriptionModel.selectedCementTypeB
+                        "
+            >
+            * Color Range To {{ appConstant.requiredFieldErrorMsg }}
+          </div>
+        </div> -->
+      </div>
+      <div class="col-md-3 col-sm-12 p-0">
+        <div class="col-md-12 col-sm-12 font-weight-bold">
+          Cement Type (c):
+        </div>
+        <div class="col-md-12 col-sm-12">
+          <app-dropdown
+            [optionConfig]="appConstant.CementConfig"
+            name="selectedCementTypeC"
+                        [(ngModel)]="
+                          iMseriesDescriptionModel.selectedCementTypeC
+                        "
+          ></app-dropdown>
+        </div>
+        <!-- <div class="col-md-12 col-sm-12">
+        <div
+          class="text-danger"
+                        *ngIf="
+                          btnSaveClick &&
+                          !iMseriesDescriptionModel.selectedCementTypeC
+                        "
+          >
+          * Color Range To {{ appConstant.requiredFieldErrorMsg }}
+        </div>
+      </div> -->
+    </div>
+  </div>
+</div>
+</div>
+<div class="row mt-4">
+  <div class="card w-100">
+    <div
+      class="card-header border-0 bg-white cursor-pointer"
+      id="sedimentaryStructureHeader"
+      data-toggle="collapse"
+      data-target="#sedimentaryStructure"
+      aria-expanded="true"
+      aria-controls="sedimentaryStructure"
+      >
+      <h6 class="collapse-header collapse-icon">
+        Sedimentary Structure
+      </h6>
+    </div>
+    <span
+      id="sedimentaryStructure"
+      class="collapse show"
+      aria-labelledby="sedimentaryStructureHeader"
+      >
+      <div class="card-body pt-0 pb-1">
+        <!-- <div class="row pl-3">
+        <div
+          class="text-danger"
+                        *ngIf="
+                          btnSaveClick &&
+                          !iMseriesDescriptionModel.sedimentaryStructureList
+                        "
+          >
+          * Type Identified
+          {{ appConstant.requiredFieldErrorMsg }}
+        </div>
+      </div>
+      [selectedListnew]="SelectedListNew"
+      -->
+      <div class="row pl-3">
+        <div class="col-md-6 col-md-offset-2">
+          <app-dual-list-box
+            reorderable="true"
+            name="sedimentaryStructureList"
+                          [(ngModel)]="
+                            iMseriesDescriptionModel.sedimentaryStructureList
+                          "
+            [dataList]="SedimentaryStructureList"
+            [prePopList]="selectedSedimentaryStructurePrePop"
+            #tempSedimentaryStructureList
+          ></app-dual-list-box>
+        </div>
+      </div>
+    </div>
+  </span>
+</div>
+<div class="card w-100">
+  <div
+    class="card-header border-0 bg-white cursor-pointer"
+    id="accessoryMineralsHeader"
+    data-toggle="collapse"
+    data-target="#accessoryMinerals"
+    aria-expanded="true"
+    aria-controls="accessoryMinerals"
+    >
+    <h6 class="collapse-header collapse-icon">
+      Accessory Minerals
+    </h6>
+  </div>
+
+  <div
+    id="accessoryMinerals"
+    class="collapse show"
+    aria-labelledby="accessoryMineralsHeader"
+    >
+    <div class="card-body pt-0 pb-1">
+      <!-- <div class="row pt-4">
+      <div
+        class="text-danger"
+                        *ngIf="
+                          btnSaveClick &&
+                          (AccessoryMineralsListobj &&
+                            AccessoryMineralsListobj.length == 0)
+                        "
+        >
+        * Accessory Minerals
+        {{ appConstant.requiredFieldErrorMsg }}
+      </div>
+    </div> -->
+    <div class="row pt-4">
+      <div class="col-md-3 col-sm-12 p-0">
+        <div class="col-md-12 col-sm-12">
+          <app-dropdown
+            [optionConfig]="appConstant.AccessoryMineralsConfig"
+            name="selectedAccessoryMinerals"
+            (change)="handleSelectedMineralChange($event)"
+                            [(ngModel)]="
+                              iMseriesDescriptionModel.selectedAccessoryMinerals
+                            "
+          ></app-dropdown>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-12">
+        <div class="col-sm-12 col-md-12 font-weight-bold">
+          Percentage(%):
+        </div>
+        <div class="col-sm-12 col-md-12">
+          <!-- <input
+          class="form-control form-control-sm"
+          type="number"
+          name="PercentageMineralsText"
+                            [(ngModel)]="
+                              iMseriesDescriptionModel.PercentageMineralsText
+                            "
+          max="100"
+          oninput="validity.valid||(value='');"
+          /> -->
+          @if (
+            iMseriesDescriptionModel.fillTraceMaterial != true
+            ) {
+            <input
+              class="form-control form-control-sm"
+              type="number"
+              name="PercentageMineralsText"
+                            [(ngModel)]="
+                              iMseriesDescriptionModel.PercentageMineralsText
+                            "
+              max="100"
+              oninput="validity.valid||(value='');"
+              />
+          }
+
+          @if (
+            iMseriesDescriptionModel.fillTraceMaterial == true
+            ) {
+            <input
+              class="form-control form-control-sm"
+              type="text"
+              name="PercentageMineralsText"
+              value="<1%"
+              max="100"
+              oninput="validity.valid||(value='');"
+              disabled
+              />
+          }
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-12 strong-label pt-3 pb-1">
+        <div
+          class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+          >
+          <input
+            id="fillMaterial"
+            type="checkbox"
+            (change)="onChangeGetValue()"
+            name="fillMaterial"
+            class="custom-control-input"
+                            [(ngModel)]="
+                              iMseriesDescriptionModel.fillTraceMaterial
+                            "
+            />
+          <label
+            class="custom-control-label pt-1"
+            for="fillMaterial"
+            >Trace</label
+            >
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-12">
+          <div class="clearfix mb-2">
+            <button
+              class="btn btn-primary btn-sm float-right"
+              appDebounceClick
+              (debounceClick)="saveAccessoryMineral()"
+              [debounceTime]="0"
+              >
+              Add Accessory Mineral
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="table-responsive mt-2">
+        <table class="table table-striped table-bordered">
+          <thead>
+            <tr>
+              <th>Mineral</th>
+              <th>Percentage (%)</th>
+              <th>Action(s)</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (
+              AccessoryMineralsListobj &&
+              AccessoryMineralsListobj.length) {
+              @for (
+                Minerals of AccessoryMineralsListobj; track
+                Minerals; let i = $index) {
+                <tr
+                  >
+                  <td>
+                    {{ Minerals.objSelectedAccessoryMineralsText }}
+                  </td>
+                  @if (
+                    Minerals.objPercentageMineralsText == '0'
+                    ) {
+                    <td
+                      >
+                      &lt; 1
+                    </td>
+                  }
+                  @if (
+                    Minerals.objPercentageMineralsText != '0'
+                    ) {
+                    <td
+                      >
+                      {{ Minerals.objPercentageMineralsText }}
+                    </td>
+                  }
+                  <td>
+                    <button
+                      class="btn p-0 bg-transparent"
+                      tooltip="View/Edit Accessory Minerals Information"
+                      (click)="checkStatus(i)"
+                      >
+                      <i class="fa fa-edit"></i>
+                    </button>
+                    <button
+                      class="btn p-0 bg-transparent"
+                      tooltip="Delete Activity Accessory Minerals"
+                      data-toggle="modal"
+                      data-target="#drillTabDeleteConfirmModal"
+                      (click)="confirmDeleteModal(i)"
+                      >
+                      <i class="fa fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              }
+            } @else {
+              <tr>
+                <td class="text-center" colspan="8">
+                  {{ appConstant.NoDataFoundMsg }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card w-100">
+  <div
+    class="card-header border-0 bg-white cursor-pointer"
+    id="otherFeaturesHeader"
+    data-toggle="collapse"
+    data-target="#otherFeatures"
+    aria-expanded="true"
+    aria-controls="otherFeatures"
+    >
+    <h6 class="collapse-header collapse-icon">Other Features</h6>
+  </div>
+  <div
+    id="otherFeatures"
+    class="collapse show"
+    aria-labelledby="otherFeaturesHeader"
+    >
+    <div class="card-body pt-0 pb-1">
+      <!-- <div class="row">
+      <div
+        class="text-danger"
+                        *ngIf="
+                          btnSaveClick &&
+                          !iMseriesDescriptionModel.SelectedotherFeatures
+                        "
+        >
+        * Type Identified
+        {{ appConstant.requiredFieldErrorMsg }}
+      </div>
+    </div> -->
+    <div class="row">
+      <div class="col-md-12 col-sm-12">
+        <app-dual-list-box
+          name="SelectedotherFeatures"
+          reorderable="true"
+                          [(ngModel)]="
+                            iMseriesDescriptionModel.SelectedotherFeatures
+                          "
+          [dataList]="OtherFeaturesList"
+          [prePopList]="selectedOtherFeaturesPrePop"
+          #tempSelectedotherFeatures
+        ></app-dual-list-box>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="card w-100">
+  <div
+    class="card-header border-0 bg-white cursor-pointer"
+    id="fossilsHeader"
+    data-toggle="collapse"
+    data-target="#fossils"
+    aria-expanded="true"
+    aria-controls="fossils"
+    >
+    <h6 class="collapse-header collapse-icon">Fossils:</h6>
+  </div>
+  <div
+    id="fossils"
+    class="collapse show"
+    aria-labelledby="fossilsHeader"
+    >
+    <div class="card-body pt-0 pb-1">
+      <div class="card w-100">
+        <div
+          class="card-header border-0 bg-white cursor-pointer"
+          id="generalFossilsHeader"
+          data-toggle="collapse"
+          data-target="#generalFossils"
+          aria-expanded="true"
+          aria-controls="generalFossils"
+          >
+          <h6 class="collapse-header collapse-icon">
+            General Fossils
+          </h6>
+        </div>
+        <span
+          id="generalFossils"
+          class="collapse show"
+          aria-labelledby="generalFossilsHeader"
+          >
+          <div class="card-body pt-0 pb-1">
+            <!-- <div class="row">
+            <div
+              class="text-danger"
+                              *ngIf="
+                                btnSaveClick &&
+                                !iMseriesDescriptionModel.SelectedgeneralFossils
+                              "
+              >
+              * Type Identified
+              {{ appConstant.requiredFieldErrorMsg }}
+            </div>
+          </div> -->
+          <div class="row">
+            <div class="col-md-12 col-sm-12">
+              <app-dual-list-box
+                name="SelectedgeneralFossils"
+                reorderable="true"
+                                [(ngModel)]="
+                                  iMseriesDescriptionModel.SelectedgeneralFossils
+                                "
+                [dataList]="GeneralFossilsList"
+                [prePopList]="selectedGeneralFossilsPrePop"
+                #tempSelectedgeneralFossils
+              ></app-dual-list-box>
+            </div>
+          </div>
+        </div>
+      </span>
+    </div>
+    <div class="card w-100">
+      <div
+        class="card-header border-0 bg-white cursor-pointer"
+        id="indexFossilsHeader"
+        data-toggle="collapse"
+        data-target="#indexFossils"
+        aria-expanded="true"
+        aria-controls="indexFossils"
+        >
+        <h6 class="collapse-header collapse-icon">
+          Index Fossils
+        </h6>
+      </div>
+      <span
+        id="indexFossils"
+        class="collapse show"
+        aria-labelledby="indexFossilsHeader"
+        >
+        <div class="card-body pt-2 pb-2">
+          <div class="row">
+            <div class="col-md-6 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Index Fossils:
+              </div>
+              <div class="col-sm-12 col-md-12 input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  name="selectedIndexFossilData"
+                                  [(ngModel)]="
+                                    iMseriesDescriptionModel.selectedIndexFossilData
+                                  "
+                  disabled
+                  />
+                <div class="input-group-btn">
+                  <button
+                    class="btn btn-secondary btn-sm"
+                    data-toggle="modal"
+                    data-target="#indexFossilListModal"
+                    data-backdrop="static"
+                    data-keyboard="false"
+                    >
+                    <i class="fa fa-table"></i>
+                  </button>
+                </div>
+                <div class="input-group-btn">
+                  <button
+                    class="btn btn-light btn-sm"
+                    (click)="onSelectedFossilData('')"
+                    >
+                    <i class="fa fa-close"></i>
+                  </button>
+                </div>
+                <!-- <div class="col-md-12 col-sm-12">
+                <div
+                  class="text-danger"
+                                    *ngIf="
+                                      btnSaveClick &&
+                                      !iMseriesDescriptionModel.selectedIndexFossilData
+                                    "
+                  >
+                  * Index Fossils
+                  {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </span>
+  </div>
+</div>
+</div>
+</div>
+<div class="card w-100">
+  <div class="col-md-12 col-sm-12 pt-2 pb-4">
+    <div class="col-md-12 col-sm-12 font-weight-bold">
+      Comments:
+    </div>
+    <div class="col-md-12 col-sm-12">
+      <textarea
+        class="form-control form-control-sm"
+        rows="8"
+        name="CommentsText"
+        [(ngModel)]="iMseriesDescriptionModel.CommentsText"
+      ></textarea>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-footer">
+  <button
+    type="button"
+    class="btn btn-primary"
+    appDebounceClick
+    (debounceClick)="saveMSeriesDescriptionDetail(true)"
+    [debounceTime]="0"
+    >
+    Save & Close
+  </button>
+  <button
+    type="button"
+    class="btn btn-primary"
+    appDebounceClick
+    (debounceClick)="saveMSeriesDescriptionDetail(false)"
+    [debounceTime]="0"
+    >
+    Save
+  </button>
+  <button
+    type="button"
+    class="btn btn-primary"
+    data-dismiss="modal"
+    aria-label="Close"
+    (click)="resetData()"
+    >
+    Cancel
+  </button>
+</div>
+</div>
+</div>
+</div>
+<app-color-index-chart-modal
+  (colorCodeData)="onSelectedColorRange($event)"
+></app-color-index-chart-modal>
+<app-index-fossil-list-modal
+  (IndexFossilData)="onSelectedFossilData($event)"
+  [selectionData]="iMseriesDescriptionModel.selectedIndexFossilDataKey"
+></app-index-fossil-list-modal>
+<app-delete-confirm-modal
+  [ID]="'drillTab'"
+  (delete)="deleteAccessoryMineral()"
+></app-delete-confirm-modal>

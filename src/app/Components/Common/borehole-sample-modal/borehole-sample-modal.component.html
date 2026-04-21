@@ -1,0 +1,167 @@
+<div
+  class="modal bd-example-modal-lg fade"
+  id="boresampleListModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="boresampleListModalLabel"
+  aria-hidden="true"
+  >
+  <!--  [ngClass]="{'show' : showModalStatus == true,'backdrop': showModalStatus}" [style.display]="showModalStatus ? 'block' : 'none'" [style.padding-right.px]="showModalStatus ? 17 : 0" -->
+  <div class="modal-dialog modal-xl" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="boresampleListModalLabel">
+          Borehole Sample List
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          #closeAddExpenseModal
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="clearfix">
+          <div class="control-group input-group w-auto float-right mt-3 mb-2 ">
+            <span class="text-xs-cente mt-2 mr-2 font-weight-bold">
+              Search:
+            </span>
+            <input
+              type="text"
+              placeholder="Well Name"
+              [(ngModel)]="srchText"
+              (keyup.enter)="fetchInternalBoreList()"
+              class="form-control mr-2"
+              />
+            <div class="input-group-btn">
+              <button
+                class="btn btn-primary btn-sm mr-1"
+                (click)="fetchInternalBoreList()"
+                >
+                Filter
+              </button>
+              <button
+                class="btn btn-primary btn-sm mh-1"
+                (click)="ResetInternalBoreList()"
+                >
+                Clear
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-response tbl-bodyscroll">
+          <table class="table table-striped table-bordered">
+            <thead>
+              <tr>
+                <th
+                  class="table-th {{
+                    'sort-' + (orderByItem == 'wellName' ? orderBy : 'both')
+                  }}"
+                  (click)="
+                    orderBy =
+                      orderByItem == 'wellName' && orderBy == 'asc'
+                        ? 'desc'
+                        : 'asc';
+                    orderByItem = 'wellName';
+                    fetchInternalBoreList()
+                  "
+                  >
+                  Well Name
+                </th>
+                <th
+                  class="table-th {{
+                    'sort-' + (orderByItem == 'designation' ? orderBy : 'both')
+                  }}"
+                  (click)="
+                    orderBy =
+                      orderByItem == 'designation' && orderBy == 'asc'
+                        ? 'desc'
+                        : 'asc';
+                    orderByItem = 'designation';
+                    fetchInternalBoreList()
+                  "
+                  >
+                  Well Number
+                </th>
+
+                <th class="table-th">Action(s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (BoreList.length) {
+                @for (bore of BoreList; track bore; let i = $index) {
+                  <tr>
+                    <td>{{ bore.wellName }}</td>
+                    <td>{{ bore.designation }}</td>
+                    <td>
+                      <button
+                        class="btn btn-sm btn-default bg-transparent"
+                        tooltip="Select Record"
+                        (click)="selectProject(i)"
+                        >
+                        <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+                }
+              } @else {
+                <tr>
+                  <td class="text-center" colspan="8">
+                    {{ appConstant.NoDataFoundMsg }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+
+          <pagination
+            class="parent-class"
+            [totalItems]="totalItems"
+            pageBtnClass="btn btn-link"
+            [itemsPerPage]="appConstant.recordsPerPage"
+            [(ngModel)]="currentPage"
+            (pageChanged)="pageChanged($event)"
+            style="display:inline-block;
+    vertical-align: top;
+    width: 100%;"
+            [maxSize]="10"
+            [boundaryLinks]="true"
+            previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+          ></pagination>
+          <!--<pagination *ngIf="totalItems>appConstant.recordsPerPage" [totalItems]="totalItems" pageBtnClass="btn btn-link" [itemsPerPage]="appConstant.recordsPerPage"
+        (pageChanged)="page = $event.page;fetchInternalBoreList()" [(ngModel)]="page" [maxSize]="10"></pagination>-->
+      </div>
+    </div>
+    <div class="modal-footer">
+      <!-- <div class="row">
+      <div>
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-dismiss="modal"
+          (click)="ClearInternalProjectsList()"
+          >
+          Clear
+        </button>
+      </div>
+    </div> -->
+    <div class="row">
+      <div class="col-sm-2">
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-dismiss="modal"
+          (click)="ResetInternalBoreList()"
+          >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>

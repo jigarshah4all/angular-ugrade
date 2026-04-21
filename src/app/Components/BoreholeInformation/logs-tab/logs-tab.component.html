@@ -1,0 +1,303 @@
+@if (inventoryWellData) {
+  <div class="container-fluid mb-3">
+    <div class="row">
+      <div class="col-12">
+        <div
+          style="display: flex; justify-content: space-between; align-items: flex-end;"
+          >
+          <h4 class="mt-3">
+            Geophysical Log Documents
+          </h4>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-md-12 col-sm-12">
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th
+                class="table-th {{
+                  'sort-' + (orderByItem == 'gplNbr' ? orderBy : 'both')
+                }}"
+                (click)="
+                  orderBy =
+                    orderByItem == 'gplNbr' && orderBy == 'asc'
+                      ? 'desc'
+                      : 'asc';
+                  orderByItem = 'gplNbr';
+                  fetchLogsGridData()
+                "
+                  >
+                  GPL Number
+                </th>
+                <th
+                class="table-th {{
+                  'sort-' + (orderByItem == 'shortDsc' ? orderBy : 'both')
+                }}"
+                (click)="
+                  orderBy =
+                    orderByItem == 'shortDsc' && orderBy == 'asc'
+                      ? 'desc'
+                      : 'asc';
+                  orderByItem = 'shortDsc';
+                  fetchLogsGridData()
+                "
+                  >
+                  Description
+                </th>
+                <!--<th class="table-th {{'sort-'+((orderByItem=='agencyName')? orderBy :'both')}}" (click)="orderBy = orderByItem=='agencyName' && orderBy  == 'asc' ? 'desc' : 'asc'; orderByItem='agencyName'; fetchLogsGridData()">Agency</th>-->
+                <th
+                class="table-th {{
+                  'sort-' + (orderByItem == 'media' ? orderBy : 'both')
+                }}"
+                (click)="
+                  orderBy =
+                    orderByItem == 'media' && orderBy == 'asc' ? 'desc' : 'asc';
+                  orderByItem = 'media';
+                  fetchLogsGridData()
+                "
+                  >
+                  Media Type
+                </th>
+                <th
+                class="table-th {{
+                  'sort-' + (orderByItem == 'agencyName' ? orderBy : 'both')
+                }}"
+                (click)="
+                  orderBy =
+                    orderByItem == 'agencyName' && orderBy == 'asc'
+                      ? 'desc'
+                      : 'asc';
+                  orderByItem = 'agencyName';
+                  fetchLogsGridData()
+                "
+                  >
+                  Agency
+                </th>
+                <th
+                class="table-th {{
+                  'sort-' + (orderByItem == 'totalDepth' ? orderBy : 'both')
+                }}"
+                (click)="
+                  orderBy =
+                    orderByItem == 'totalDepth' && orderBy == 'asc'
+                      ? 'desc'
+                      : 'asc';
+                  orderByItem = 'totalDepth';
+                  fetchLogsGridData()
+                "
+                  >
+                  Depth Range (ft)
+                </th>
+                <th
+                class="table-th {{
+                  'sort-' + (orderByItem == 'scans' ? orderBy : 'both')
+                }}"
+                (click)="
+                  orderBy =
+                    orderByItem == 'scans' && orderBy == 'asc' ? 'desc' : 'asc';
+                  orderByItem = 'scans';
+                  fetchLogsGridData()
+                "
+                  >
+                  Scan (Y/N)
+                </th>
+                <th class="table-th">
+                  Action(s)
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (geoPhysicalLogsList.length) {
+                @for (item of geoPhysicalLogsList; track item; let i = $index) {
+                  <tr>
+                    <td>{{ item.gplNbr }}</td>
+                    <td>{{ item.shortDsc }}</td>
+                    <td>{{ item.mediaLongName }}</td>
+                    <td>{{ item.agencyName }}</td>
+                    <td>{{ item.totalDepth }}</td>
+                    <td>{{ item.documentScanInReverseInd }}</td>
+                    <!-- <td>{{ item.gplNbr }}</td>
+                    <td>{{ item.description }}</td>
+                    <td>{{ item.totalDepth }}</td>
+                    <td>{{ item.logs }}</td> -->
+                    <td>
+                      <button
+                        class="btn btn-sm p-0 mr-2 bg-transparent"
+                        tooltip="View/Edit Record"
+                        [attr.data-toggle]="showModal ? 'modal' : null"
+                        data-target="#geophysicalDocumentModal"
+                        data-backdrop="static"
+                        data-keyboard="false"
+                        (click)="checkStatus(i)"
+                        #openModal
+                        >
+                        <i class="fa fa-edit"></i>
+                      </button>
+                      <button
+                        class="btn btn-sm p-0 mr-2 bg-transparent"
+                        tooltip="Delete"
+                        data-toggle="modal"
+                        data-target="#logsTabDeleteConfirmModal"
+                        (click)="confirmDeleteModal(i)"
+                        >
+                        <i class="fa fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                }
+              } @else {
+                <tr>
+                  <td class="text-center" colspan="7">
+                    {{ appConstant.NoDataFoundMsg }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+          @if (totalItems > appConstant.minRecordsPerPage) {
+            <pagination
+              [totalItems]="totalItems"
+              pageBtnClass="btn btn-default"
+              [itemsPerPage]="appConstant.minRecordsPerPage"
+              (pageChanged)="page = $event.page; fetchLogsGridData()"
+              [maxSize]="10"
+              [boundaryLinks]="true"
+              previousText="&lsaquo;"
+              nextText="&rsaquo;"
+              firstText="&laquo;"
+              lastText="&raquo;"
+            ></pagination>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div style="display: flex; width: 100%; justify-content: flex-end;">
+          <button
+            class="btn btn-primary btn-sm"
+            data-toggle="modal"
+            (click)="checkStatus()"
+            data-backdrop="static"
+            data-keyboard="false"
+            data-target="#gplNumberModal"
+            >
+            Add New
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <h4 class="mt-3">
+          Additional Logs
+        </h4>
+        <div class="clearfix mt-3">
+          <span class="float-left">
+            <div
+              class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+              >
+              <input
+                name="drillersLog"
+                id="drillersLog"
+                type="checkbox"
+                class="custom-control-input"
+                [(ngModel)]="inventoryWellData.logsTab.drillersLogInd"
+                />
+              <label class="custom-control-label pt-1" for="drillersLog"
+                >Drillers Log</label
+                >
+              </div>
+              <div
+                class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                >
+                <input
+                  name="hydrogeologyLogs"
+                  id="hydrogeologyLogs"
+                  type="checkbox"
+                  class="custom-control-input"
+                  [(ngModel)]="inventoryWellData.logsTab.hydrogeologistLogInd"
+                  />
+                <label class="custom-control-label pt-1" for="hydrogeologyLogs"
+                  >Hydrogeology Logs (or Picks)</label
+                  >
+                </div>
+                <div
+                  class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                  >
+                  <input
+                    name="fieldLithologs"
+                    id="fieldLithologs"
+                    type="checkbox"
+                    class="custom-control-input"
+                    [(ngModel)]="inventoryWellData.logsTab.fieldLithoLogInd"
+                    />
+                  <label class="custom-control-label pt-1" for="fieldLithologs"
+                    >Field Lithologs</label
+                    >
+                  </div>
+                  <div
+                    class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                    >
+                    <input
+                      name="paleontologyLogs"
+                      id="paleontologyLogs"
+                      type="checkbox"
+                      class="custom-control-input"
+                      [(ngModel)]="inventoryWellData.logsTab.paleoLogInd"
+                      />
+                    <label class="custom-control-label pt-1" for="paleontologyLogs"
+                      >Paleontology Logs</label
+                      >
+                    </div>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-12">
+                <div
+                  id="button-group-logs-tab"
+                  style="width: 100%; display: flex; justify-content: flex-end;"
+                  >
+                  <span>
+                    <button
+                      class="btn btn-primary btn-sm"
+                      appDebounceClick
+                      (debounceClick)="updateLogsTab()"
+                      [debounceTime]="0"
+                      >
+                      Update
+                    </button>
+                    <button class="btn btn-primary btn-sm" (click)="location.back()">
+                      Cancel
+                    </button>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!--<app-geophysical-document-modal [logsDetailData]="logsDetailData"></app-geophysical-document-modal>-->
+
+        <app-gpl-number-modal
+          (messageEvent)="receiveMessage($event)"
+          [gplInfo]="gplInfo"
+          [logsDetailData]="logsDetailData"
+          [wellInfo]="inventoryWellData"
+          [wellInfo2]="wellInfo"
+        ></app-gpl-number-modal>
+
+        <app-delete-confirm-modal
+          [ID]="'logsTab'"
+          (delete)="deleteLogsRecord()"
+        ></app-delete-confirm-modal>
+        <app-geophysical-document-modal-popup
+          [logsDetailData]="logsDetailData"
+          [geophysicalLogIndexKey]="geophysicalLogIndexKey"
+          [wellInfo]="inventoryWellData"
+        ></app-geophysical-document-modal-popup>

@@ -1,0 +1,1396 @@
+<div
+  class="modal bd-example-modal-lg fade"
+  id="descriptionDetailsModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="descriptionDetailsModalLabel"
+  aria-hidden="true"
+  >
+  <!--  [ngClass]="{'show' : showModalStatus == true,'backdrop': showModalStatus}" [style.display]="showModalStatus ? 'block' : 'none'" [style.padding-right.px]="showModalStatus ? 17 : 0" -->
+  <div class="modal-dialog modal-lg bd-modal" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="descriptionDetailsModalLabel">
+          Borehole Description Details
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          #closeAddExpenseModal
+          (click)="resetDataWithCopyToInterval();container.scrollTop = 0"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body p-4" style="overflow-y: scroll;" #container>
+        <!--<div style="height: 650px; overflow-y: scroll;overflow-x: hidden;" #container>-->
+        <div class="row">
+          <div class="col-md-12 col-sm-12">
+            <div>
+              <span class="font-weight-bold"> Well Number: </span>
+              {{ wellNumber }}
+              <span class="pl-2 font-weight-bold"> Well Name: </span>
+              {{ wellName }}
+            </div>
+            @if (recentBoreholeDescriptionEntries) {
+              <div>
+                @if (recentBoreholeDescriptionEntries.length > 0) {
+                  <h6
+                    class="pt-3"
+                    >
+                    Recent Borehole Description Entries
+                  </h6>
+                }
+                @if (recentBoreholeDescriptionEntries.length > 0) {
+                  <div
+                    class="table-response"
+                    >
+                    <table class="table table-striped table-bordered">
+                      <thead>
+                        <tr>
+                          <th
+                          class="table-th {{
+                            'sort-' +
+                              (orderByItem == 'maxDepth' ? orderBy : 'both')
+                          }}"
+                          (click)="
+                            orderBy =
+                              orderByItem == 'maxDepth' && orderBy == 'asc'
+                                ? 'desc'
+                                : 'asc';
+                            orderByItem = 'maxDepth';
+                            getRecentBorholeDescriptionEntry()
+                          "
+                            >
+                            Interval (ft)
+                          </th>
+                          <th class="table-th">Rock Type</th>
+                          <th class="table-th">Porosity Type</th>
+                          <!-- <th class="table-th">Limestone Type</th>-->
+                          <th class="table-th">Grain Size</th>
+                          <th class="table-th">Accessory Minerals</th>
+                          <th class="table-th">Features</th>
+                          <th class="table-th">Fossils</th>
+                          <th class="table-th">Action(s)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (
+                          objrecentBoreholeDescList of recentBoreholeDescriptionEntries
+                          ; track
+                          objrecentBoreholeDescList) {
+                          <tr
+                            >
+                            <td>{{ objrecentBoreholeDescList.interval }}</td>
+                            <td>{{ objrecentBoreholeDescList.type }}</td>
+                            <td>{{ objrecentBoreholeDescList.porosity }}</td>
+                            <!-- <td>{{ objrecentBoreholeDescList.limestoneType }}</td>-->
+                            <td>{{ objrecentBoreholeDescList.grainSize }}</td>
+                            <td>
+                              {{ objrecentBoreholeDescList.accessoryMinerals }}
+                            </td>
+                            <td>{{ objrecentBoreholeDescList.features }}</td>
+                            <td>{{ objrecentBoreholeDescList.SPECIES_TEXT }}</td>
+                            <td>
+                              <button
+                                class="btn p-0 bg-transparent"
+                                tooltip="Copy data to New Interval"
+                                appDebounceClick
+                            (debounceClick)="
+                              copyIntervalData(objrecentBoreholeDescList)
+                            "
+                                [debounceTime]="0"
+                                >
+                                <i class="fa fa-files-o"></i>
+                              </button>
+                            </td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                }
+                <pagination
+                  [totalItems]="totalItems"
+                  pageBtnClass="btn btn-link"
+                  [itemsPerPage]="5"
+                  [(ngModel)]="currentPage"
+                  (pageChanged)="pageChanged($event)"
+                  [maxSize]="10"
+                ></pagination>
+              </div>
+            }
+            <h6 class="pt-3">New Interval Description Details</h6>
+            <div class="row pt-2">
+              <div class="col-md-12 col-sm-12">
+                <div class="row">
+                  <div class="col-md-2 col-sm-12 p-0">
+                    <div class="col-md-12 col-sm-12 font-weight-bold">
+                      Depth From:<span class="req">*</span>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <input
+                        #depthFrom
+                        class="form-control form-control-sm"
+                        type="number"
+                          [(ngModel)]="
+                            iBoreholeDescriptionDetailsModel.selectedStartInterval
+                          "
+                        [appNumberGreterThanZeroWithDecimal]
+                        />
+                    </div>
+                    @if (
+                      btnSaveClick &&
+                      (iBoreholeDescriptionDetailsModel.selectedStartInterval ===
+                      null ||
+                      iBoreholeDescriptionDetailsModel.selectedStartInterval ===
+                      '' ||
+                      iBoreholeDescriptionDetailsModel.selectedStartInterval ===
+                      undefined)
+                      ) {
+                      <div
+                        class="col-sm-12 text-danger"
+                        >
+                        * Depth From is required
+                      </div>
+                    }
+                  </div>
+                  <div class="col-md-2 col-sm-12 p-0">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Depth To:<span class="req">*</span>
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      <input
+                        class="form-control form-control-sm"
+                        type="number"
+                          [(ngModel)]="
+                            iBoreholeDescriptionDetailsModel.selectedEndInterval
+                          "
+                        [appNumberGreterThanZeroWithDecimal]
+                        />
+                    </div>
+                    @if (
+                      btnSaveClick &&
+                      (iBoreholeDescriptionDetailsModel.selectedEndInterval ==
+                      null ||
+                      iBoreholeDescriptionDetailsModel.selectedEndInterval ==
+                      '' ||
+                      iBoreholeDescriptionDetailsModel.selectedEndInterval ==
+                      undefined)
+                      ) {
+                      <div
+                        class="col-sm-12 text-danger"
+                        >
+                        * Depth To is required
+                      </div>
+                    }
+                    @if (
+                      iBoreholeDescriptionDetailsModel.selectedEndInterval &&
+                      iBoreholeDescriptionDetailsModel.selectedStartInterval
+                      ) {
+                      <div
+                        class="col-md-12 col-sm-12 text-danger"
+                        >
+                        @if (
+                          iBoreholeDescriptionDetailsModel.selectedEndInterval <
+                          iBoreholeDescriptionDetailsModel.selectedStartInterval
+                          ) {
+                          <span
+                            >
+                            Depth To should be greater than Depth From
+                          </span>
+                        }
+                      </div>
+                    }
+                  </div>
+                  <div class="col-md-3 col-sm-12 p-0">
+                    <div class="col-md-12 col-sm-12">
+                      <app-dropdown
+                        [optionConfig]="appConstant.RockTypeConfig2"
+                        name="selectedRockTypes"
+                          [(ngModel)]="
+                            iBoreholeDescriptionDetailsModel.selectedRockTypes
+                          "
+                        (ngModelChange)="maketabreadonly($event)"
+                      ></app-dropdown>
+                    </div>
+                    @if (
+                      btnSaveClick &&
+                      !iBoreholeDescriptionDetailsModel.selectedRockTypes
+                      ) {
+                      <div
+                        class="col-sm-12 text-danger"
+                        >
+                        * Rock Type is required
+                      </div>
+                    }
+                  </div>
+                  <div class="col-md-3 col-sm-12 p-0">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      USCS:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      <input
+                        class="form-control form-control-sm"
+                        type="text"
+                          [(ngModel)]="
+                            iBoreholeDescriptionDetailsModel.UscsText
+                          "
+                        />
+                    </div>
+                  </div>
+                  <div class="col-md-2 col-sm-12 p-0">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Boxes Included:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      <input
+                        class="form-control form-control-sm"
+                        type="text"
+                          [(ngModel)]="
+                            iBoreholeDescriptionDetailsModel.BoxIncluded
+                          "
+                        />
+                    </div>
+                  </div>
+                </div>
+                <div class="row pt-4">
+                  <div class="col-md-3 col-sm-12 p-0">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Color Range From:
+                    </div>
+                    <div class="col-sm-12 col-md-12 input-group">
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="selectedColorRangeFrom"
+                          [(ngModel)]="
+                            iBoreholeDescriptionDetailsModel.selectedColorRangeFromDisplay
+                          "
+                        (keydown.Tab)="getColorCodeFrom()"
+                        />
+                      <div class="input-group-btn">
+                        <button
+                          class="btn btn-secondary btn-sm"
+                          data-toggle="modal"
+                          data-target="#colorRangeModal"
+                          data-backdrop="static"
+                          data-keyboard="false"
+                          (click)="pickcolorButtonCode('ColorRangeFrom')"
+                          >
+                          <i class="fa fa-table"></i>
+                        </button>
+                      </div>
+                      <div class="input-group-btn">
+                        <button
+                          class="btn btn-light btn-sm"
+                          (click)="clearColorCodeFrom()"
+                          >
+                          <i class="fa fa-close"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      <span class="text-danger">
+                        {{ colorFromError }}
+                      </span>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12 p-0">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Color Range To:
+                    </div>
+                    <div class="col-sm-12 col-md-12 input-group">
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="selectedColorRangeTo"
+                          [(ngModel)]="
+                            iBoreholeDescriptionDetailsModel.selectedColorRangeToDisplay
+                          "
+                        (keydown.Tab)="getColorCodeTo()"
+                        />
+                      <div class="input-group-btn">
+                        <button
+                          class="btn btn-secondary btn-sm"
+                          data-toggle="modal"
+                          data-target="#colorRangeModal"
+                          data-backdrop="static"
+                          data-keyboard="false"
+                          (click)="pickcolorButtonCode('ColorRangeTo')"
+                          >
+                          <i class="fa fa-table"></i>
+                        </button>
+                      </div>
+                      <div class="input-group-btn">
+                        <button
+                          class="btn btn-light btn-sm"
+                          (click)="clearColorCodeTo()"
+                          >
+                          <i class="fa fa-close"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      <span class="text-danger">
+                        {{ colorToError }}
+                      </span>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    @if (
+                      iBoreholeDescriptionDetailsModel.selectedColorRangeFromDisplay ||
+                      iBoreholeDescriptionDetailsModel.selectedColorRangeToDisplay
+                      ) {
+                      <span
+                        class="ml-4 text-muted"
+                        >
+                        ({{
+                        iBoreholeDescriptionDetailsModel.selectedColorRangeFromDisplay
+                        }}
+                        ({{
+                        iBoreholeDescriptionDetailsModel.selectedColorRangeFromKey
+                        }}) to
+                        {{
+                        iBoreholeDescriptionDetailsModel.selectedColorRangeToDisplay
+                        }}
+                        ({{
+                        iBoreholeDescriptionDetailsModel.selectedColorRangeToKey
+                        }}))
+                      </span>
+                    }
+                  </div>
+                  <div class="col-md-3 col-sm-12 p-0">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Overall Munsell:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      <input
+                        placeholder="(e.g. 10YR 4/2)"
+                        class="form-control form-control-sm"
+                        type="text"
+                          [(ngModel)]="
+                            iBoreholeDescriptionDetailsModel.OverallMunsellText
+                          "
+                        />
+                    </div>
+                  </div>
+                </div>
+                <div class="row pt-4">
+                  <div class="col-md-3 col-sm-12 p-0">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Porosity %:
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      <input
+                        class="form-control form-control-sm"
+                        type="number"
+                        name="PorosityText"
+                          [(ngModel)]="
+                            iBoreholeDescriptionDetailsModel.PorosityText
+                          "
+                        />
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12 p-0">
+                    <div class="col-md-12 col-sm-12 font-weight-bold">
+                      Type (a):
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <app-dropdown
+                        name="selectedRockTypesA"
+                        [optionConfig]="appConstant.PorosityTypeConfig"
+                          [(ngModel)]="
+                            iBoreholeDescriptionDetailsModel.selectedRockTypesA
+                          "
+                      ></app-dropdown>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12 p-0">
+                    <div class="col-md-12 col-sm-12 font-weight-bold">
+                      Type (b):
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <app-dropdown
+                        name="selectedRockTypesB"
+                        [optionConfig]="appConstant.PorosityTypeConfig"
+                          [(ngModel)]="
+                            iBoreholeDescriptionDetailsModel.selectedRockTypesB
+                          "
+                      ></app-dropdown>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12 p-0">
+                    <div class="col-md-12 col-sm-12 font-weight-bold">
+                      Type (c):
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <app-dropdown
+                        name="selectedRockTypesC"
+                        [optionConfig]="appConstant.PorosityTypeConfig"
+                          [(ngModel)]="
+                            iBoreholeDescriptionDetailsModel.selectedRockTypesC
+                          "
+                      ></app-dropdown>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row pt-2">
+              <div class="col-md-12 col-sm-12">
+                  <!-- <div class="text-danger" *ngIf="
+                    btnSaveClick && !isReadOnlyL &&
+                        ( !iBoreholeDescriptionDetailsModel.selectedSizeModeLimestone ||
+                        !iBoreholeDescriptionDetailsModel.selectedSizeRangeFromLimestone ||
+                        !iBoreholeDescriptionDetailsModel.selectedSizeRangeToLimestone )">
+                <b>Limestone Tab</b>
+              </div>
+                    <div class="text-danger" *ngIf="
+                        btnSaveClick &&
+                        !iBoreholeDescriptionDetailsModel.selectedSizeModeLimestone &&
+                        !isReadOnlyL
+                      ">
+                * Size Mode
+                {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+                    <div class="text-danger" *ngIf="
+                        btnSaveClick &&
+                        !iBoreholeDescriptionDetailsModel.selectedSizeRangeFromLimestone &&
+                        !isReadOnlyL
+                      ">
+                * Size Range From
+                {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+                    <div class="text-danger" *ngIf="
+                        btnSaveClick &&
+                        !iBoreholeDescriptionDetailsModel.selectedSizeRangeToLimestone &&
+                        !isReadOnlyL
+                      ">
+                * Size Range To
+                {{ appConstant.requiredFieldErrorMsg }}
+              </div> -->
+
+              <div class="control-group">
+                <div class="row mt-3">
+                  <div class="col-md-12 col-sm-12">
+                    <ul
+                      class="nav nav-tabs"
+                      id="descriptionTab"
+                      role="tablist"
+                      >
+                      <li class="nav-item">
+                        <a
+                              class="nav-link font-weight-bold  {{
+                                activeTab == 'sand' ? 'active show' : ''
+                              }}"
+                          id="sand-tab"
+                          data-toggle="tab"
+                          [attr.href]="!isReadOnlyS ? '#sand' : '#'"
+                          role="tab"
+                          (click)="activeTab = 'sand'"
+                          aria-controls="sand"
+                          aria-selected="true"
+                          >Silliciclastic</a
+                          >
+                        </li>
+                        <li class="nav-item">
+                          <a
+                              class="nav-link font-weight-bold  {{
+                                activeTab == 'limestone' ? 'active show' : ''
+                              }}"
+                            id="limestone-tab"
+                            data-toggle="tab"
+                            (click)="activeTab = 'limestone'"
+                            [attr.href]="!isReadOnlyL ? '#limestone' : '#'"
+                            role="tab"
+                            aria-controls="limestone"
+                            aria-selected="false"
+                            >Limestone</a
+                            >
+                          </li>
+                          <li class="nav-item">
+                            <a
+                              class="nav-link font-weight-bold  {{
+                                activeTab == 'dolomite' ? 'active show' : ''
+                              }}"
+                              id="dolomite-tab"
+                              data-toggle="tab"
+                              (click)="activeTab = 'dolomite'"
+                              [attr.href]="!isReadOnlyD ? '#dolomite' : '#'"
+                              role="tab"
+                              aria-controls="dolomite"
+                              aria-selected="false"
+                              >Dolomite</a
+                              >
+                            </li>
+                          </ul>
+                          <div
+                            class="tab-content border border-primary"
+                            id="wellTabContent"
+                            >
+                            <div
+                            class="tab-pane fade {{
+                              activeTab == 'sand' ? 'active show' : ''
+                            }}"
+                              id="sand"
+                              role="tabpanel"
+                              aria-labelledby="sand-tab"
+                              >
+                              <div
+                              class="row p-2 {{
+                                !isReadOnlyS ? '' : 'disabled'
+                              }}"
+                                >
+                                <div class="col-md-12 col-sm-12">
+                                  <div class="row">
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div
+                                        class="col-md-12 col-sm-12 font-weight-bold"
+                                        >
+                                        Size Mode:
+                                      </div>
+                                      <div class="col-md-12 col-sm-12">
+                                        <app-dropdown
+                                          [optionConfig]="SizeModeConfigS"
+                                          name="selectedSizeModeSand"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedSizeModeSand
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div
+                                        class="col-sm-12 col-md-12 font-weight-bold"
+                                        >
+                                        Size Range From:
+                                      </div>
+
+                                      <div class="col-sm-12 col-md-12">
+                                        <app-dropdown
+                                          [optionConfig]="SizeModeConfigS"
+                                          name="selectedSizeRangeFromSand"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedSizeRangeFromSand
+                                        "
+                                        (change)="
+                                          setSizeRangeFrom(
+                                            iBoreholeDescriptionDetailsModel.selectedSizeRangeFromSand
+                                          )
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div
+                                        class="col-sm-12 col-md-12 font-weight-bold"
+                                        >
+                                        Size Range To:
+                                      </div>
+                                      <div class="col-md-12 col-sm-12">
+                                        <app-dropdown
+                                          [optionConfig]="SizeModeConfigS1"
+                                          name="selectedSizeRangeToSand"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedSizeRangeToSand
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <div class="row pt-2">
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div
+                                        class="col-md-12 col-sm-12 font-weight-bold"
+                                        >
+                                        Roundness From:
+                                      </div>
+                                      <div class="col-md-12 col-sm-12">
+                                        <app-dropdown
+                                          [optionConfig]="RoundnessCodeConfig"
+                                          name="selectedRoundnessFromSand"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedRoundnessFromSand
+                                        "
+                                        (change)="
+                                          setRoundnessFrom(
+                                            iBoreholeDescriptionDetailsModel.selectedRoundnessFromSand
+                                          )
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div
+                                        class="col-sm-12 col-md-12 font-weight-bold"
+                                        >
+                                        Roundness To:
+                                      </div>
+                                      <div class="col-sm-12 col-md-12">
+                                        <app-dropdown
+                                          [optionConfig]="RoundnessCodeConfig1"
+                                          name="selectedRoundnessToSand"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedRoundnessToSand
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div class="col-sm-12 col-md-12">
+                                        <app-dropdown
+                                          [optionConfig]="SphericityCodeConfig"
+                                          name="selectedSphericitySand"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedSphericitySand
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div
+                            class="tab-pane fade {{
+                              activeTab == 'limestone' ? 'active show' : ''
+                            }}"
+                              id="limestone"
+                              role="tabpanel"
+                              aria-labelledby="limestone-tab"
+                              >
+                              <div class="row p-2">
+                                <div class="col-md-12 col-sm-12">
+                                  <div class="row">
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div
+                                        class="col-md-12 col-sm-12 font-weight-bold"
+                                        >
+                                        Type (a):
+                                      </div>
+                                      <div class="col-md-12 col-sm-12">
+                                        <app-dropdown
+                                          name="selectedLimestoneRockTypesA"
+                                          [optionConfig]="LimestoneTypeConfig"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedLimestoneRockTypesA
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div
+                                        class="col-md-12 col-sm-12 font-weight-bold"
+                                        >
+                                        Type (b):
+                                      </div>
+                                      <div class="col-md-12 col-sm-12">
+                                        <app-dropdown
+                                          name="selectedLimestoneRockTypesB"
+                                          [optionConfig]="LimestoneTypeConfig"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedLimestoneRockTypesB
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div
+                                        class="col-md-12 col-sm-12 font-weight-bold"
+                                        >
+                                        Type (c):
+                                      </div>
+                                      <div class="col-md-12 col-sm-12">
+                                        <app-dropdown
+                                          name="selectedLimestoneRockTypesC"
+                                          [optionConfig]="LimestoneTypeConfig"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedLimestoneRockTypesC
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-3 col-sm-12">
+                                      <div
+                                        class="col-sm-12 col-md-12 font-weight-bold"
+                                        >
+                                        Grains > 0.062mm (%):
+                                      </div>
+                                      <div class="col-sm-12 col-md-12">
+                                        <input
+                                          class="form-control form-control-sm"
+                                          type="number"
+                                          name="selectedGrainsText"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedGrainsText
+                                        "
+                                          [disabled]="!isReadOnlyL ? false : true"
+                                          />
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <div class="row pt-2">
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div
+                                        class="col-md-12 col-sm-12 font-weight-bold"
+                                        >
+                                        Size Mode:
+                                      </div>
+                                      <div class="col-md-12 col-sm-12">
+                                        <app-dropdown
+                                          [optionConfig]="SizeModeConfigL"
+                                          name="selectedSizeModeLimestone"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedSizeModeLimestone
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div
+                                        class="col-sm-12 col-md-12 font-weight-bold"
+                                        >
+                                        Size Range From:
+                                      </div>
+                                      <div class="col-sm-12 col-md-12">
+                                        <app-dropdown
+                                          [optionConfig]="SizeModeConfigL"
+                                          name="selectedSizeRangeFromLimestone"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedSizeRangeFromLimestone
+                                        "
+                                        (change)="
+                                          setSizeRangeFromL(
+                                            iBoreholeDescriptionDetailsModel.selectedSizeRangeFromLimestone
+                                          )
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div
+                                        class="col-sm-12 col-md-12 font-weight-bold"
+                                        >
+                                        Size Range To:
+                                      </div>
+                                      <div class="col-sm-12 col-md-12">
+                                        <app-dropdown
+                                          [optionConfig]="SizeModeConfigL1"
+                                          name="selectedSizeRangeToLimestone"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedSizeRangeToLimestone
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div
+                            class="tab-pane fade {{
+                              activeTab == 'dolomite' ? 'active show' : ''
+                            }}"
+                              id="dolomite"
+                              role="tabpanel"
+                              aria-labelledby="dolomite-tab"
+                              >
+                              <div
+                              class="row p-2 {{
+                                !isReadOnlyD ? '' : 'disabled'
+                              }}"
+                                >
+                                <div class="col-md-12 col-sm-12">
+                                  <div class="row">
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div class="col-sm-12 col-md-12">
+                                        <app-dropdown
+                                          [optionConfig]="AlterationCodeConfig"
+                                          name="selectedAlterationDolomite"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedAlterationDolomite
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div class="col-sm-12 col-md-12">
+                                        <app-dropdown
+                                          [optionConfig]="CrystalinityCodeConfig"
+                                          name="selectedCrystallinityDolomite"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedCrystallinityDolomite
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="row pt-2">
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div
+                                        class="col-md-12 col-sm-12 font-weight-bold"
+                                        >
+                                        Size Mode:
+                                      </div>
+                                      <div class="col-md-12 col-sm-12">
+                                        <app-dropdown
+                                          [optionConfig]="SizeModeConfigD"
+                                          name="selectedSizeModeDolomite"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedSizeModeDolomite
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div
+                                        class="col-sm-12 col-md-12 font-weight-bold"
+                                        >
+                                        Size Range From:
+                                      </div>
+                                      <div class="col-sm-12 col-md-12">
+                                        <app-dropdown
+                                          [optionConfig]="SizeModeConfigD"
+                                          name="selectedSizeRangeFromDolomite"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedSizeRangeFromDolomite
+                                        "
+                                        (change)="
+                                          setSizeRangeFromD(
+                                            iBoreholeDescriptionDetailsModel.selectedSizeRangeFromDolomite
+                                          )
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-3 col-sm-12 p-0">
+                                      <div
+                                        class="col-md-12 col-sm-12 font-weight-bold"
+                                        >
+                                        Size Range To:
+                                      </div>
+                                      <div class="col-md-12 col-sm-12">
+                                        <app-dropdown
+                                          [optionConfig]="SizeModeConfigD1"
+                                          name="selectedSizeRangeToDolomite"
+                                        [(ngModel)]="
+                                          iBoreholeDescriptionDetailsModel.selectedSizeRangeToDolomite
+                                        "
+                                        ></app-dropdown>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row pt-2">
+                  <div class="col-md-3 col-sm-12 p-0">
+                    <div class="col-sm-12 col-md-12">
+                      <app-dropdown
+                        [optionConfig]="appConstant.IndurationCodeConfig"
+                        name="selectedInduration"
+                      [(ngModel)]="
+                        iBoreholeDescriptionDetailsModel.selectedInduration
+                      "
+                      ></app-dropdown>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12 p-0">
+                    <div class="col-md-12 col-sm-12 font-weight-bold">
+                      Cement Type (a):
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <app-dropdown
+                        [optionConfig]="appConstant.CementConfig"
+                        name="selectedCementTypeA"
+                      [(ngModel)]="
+                        iBoreholeDescriptionDetailsModel.selectedCementTypeA
+                      "
+                      ></app-dropdown>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12 p-0">
+                    <div class="col-md-12 col-sm-12 font-weight-bold">
+                      Cement Type (b):
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <app-dropdown
+                        [optionConfig]="appConstant.CementConfig"
+                        name="selectedCementTypeB"
+                      [(ngModel)]="
+                        iBoreholeDescriptionDetailsModel.selectedCementTypeB
+                      "
+                      ></app-dropdown>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12 p-0">
+                    <div class="col-md-12 col-sm-12 font-weight-bold">
+                      Cement Type (c):
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <app-dropdown
+                        [optionConfig]="appConstant.CementConfig"
+                        name="selectedCementTypeC"
+                      [(ngModel)]="
+                        iBoreholeDescriptionDetailsModel.selectedCementTypeC
+                      "
+                      ></app-dropdown>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row mt-4">
+                  <div class="card w-100">
+                    <div
+                      class="card-header border-0 bg-white cursor-pointer"
+                      id="sedimentaryStructureHeader"
+                      data-toggle="collapse"
+                      data-target="#sedimentaryStructure"
+                      aria-expanded="true"
+                      aria-controls="sedimentaryStructure"
+                      >
+                      <h6 class="collapse-header collapse-icon">
+                        Sedimentary Structure
+                      </h6>
+                    </div>
+                    <span
+                      id="sedimentaryStructure"
+                      class="collapse show"
+                      aria-labelledby="sedimentaryStructureHeader"
+                      >
+                      <div class="card-body pt-0 pb-1">
+                        <div class="row pl-3">
+                          <div class="col-md-6 col-md-offset-2">
+                            <app-dual-list-box
+                              reorderable="true"
+                            [(ngModel)]="
+                              iBoreholeDescriptionDetailsModel.SelectedSedimentaryStructure
+                            "
+                              [dataList]="SedimentaryStructureList"
+                              [prePopList]="selectedSedimentaryStructurePrePop"
+                              #tempSedimentaryStructureList
+                            ></app-dual-list-box>
+                          </div>
+                        </div>
+                      </div>
+                    </span>
+                  </div>
+                  <div class="card w-100">
+                    <div
+                      class="card-header border-0 bg-white cursor-pointer"
+                      id="accessoryMineralsHeader"
+                      data-toggle="collapse"
+                      data-target="#accessoryMinerals"
+                      aria-expanded="true"
+                      aria-controls="accessoryMinerals"
+                      >
+                      <h6 class="collapse-header collapse-icon">
+                        Accessory Minerals
+                      </h6>
+                    </div>
+                    <div
+                      id="accessoryMinerals"
+                      class="collapse show"
+                      aria-labelledby="accessoryMineralsHeader"
+                      >
+                      <div class="card-body pt-0 pb-1">
+                        <div class="row pt-4">
+                          <div class="col-md-3 col-sm-12 p-0">
+                            <div class="col-md-12 col-sm-12">
+                              <app-dropdown
+                              [optionConfig]="
+                                appConstant.AccessoryMineralsConfig
+                              "
+                                name="selectedAccessoryMinerals"
+                              [(ngModel)]="
+                                iBoreholeDescriptionDetailsModel.selectedAccessoryMinerals
+                              "
+                              ></app-dropdown>
+                            </div>
+                          </div>
+                          <div class="col-md-3 col-sm-12">
+                            <div class="col-sm-12 col-md-12 font-weight-bold">
+                              Percentage(%):
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                              @if (
+                                iBoreholeDescriptionDetailsModel.fillTraceMaterial !=
+                                true
+                                ) {
+                                <input
+                                  class="form-control form-control-sm"
+                                  type="number"
+                                  name="PercentageMineralsText"
+                              [(ngModel)]="
+                                iBoreholeDescriptionDetailsModel.PercentageMineralsText
+                              "
+                                  max="100"
+                                  oninput="validity.valid||(value='');"
+                                  />
+                              }
+
+                              @if (
+                                iBoreholeDescriptionDetailsModel.fillTraceMaterial ==
+                                true
+                                ) {
+                                <input
+                                  class="form-control form-control-sm"
+                                  type="text"
+                                  name="PercentageMineralsText"
+                                  value="<1%"
+                                  max="100"
+                                  oninput="validity.valid||(value='');"
+                                  disabled
+                                  />
+                              }
+                            </div>
+                          </div>
+                          <div class="col-md-3 col-sm-12 strong-label pt-3 pb-1">
+                            <div
+                              class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                              >
+                              <input
+                                id="fillTraceMaterial"
+                                type="checkbox"
+                                name="fillTraceMaterial"
+                                (ngModelChange)="handleTraceChange()"
+                              [(ngModel)]="
+                                iBoreholeDescriptionDetailsModel.fillTraceMaterial
+                              "
+                                class="custom-control-input"
+                                />
+                              <label
+                                class="custom-control-label pt-1"
+                                for="fillTraceMaterial"
+                                >Trace</label
+                                >
+                              </div>
+                            </div>
+                            <div class="col-md-3 col-sm-12">
+                              <div class="clearfix mb-2 pt-3">
+                                <button
+                                  class="btn btn-primary btn-sm float-right"
+                                  (click)="saveAccessoryMineral()"
+                                  >
+                                  Add Accessory Mineral
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="table-responsive mt-2">
+                            <table class="table table-striped table-bordered">
+                              <thead>
+                                <tr>
+                                  <th>Mineral</th>
+                                  <th>Percentage (%)</th>
+                                  <th>Action(s)</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                @if (
+                                  AccessoryMineralsListobj &&
+                                  AccessoryMineralsListobj.length) {
+                                  @for (
+                                    Minerals of AccessoryMineralsListobj; track
+                                    Minerals; let i = $index) {
+                                    <tr
+                                      >
+                                      <td>
+                                        {{
+                                        Minerals.objSelectedAccessoryMineralsText
+                                        }}
+                                      </td>
+                                      <td>
+                                        {{
+                                        Minerals.objPercentageMineralsText == '0'
+                                        ? lessThanChar + '1'
+                                        : Minerals.objPercentageMineralsText
+                                        }}
+                                      </td>
+                                      <td>
+                                        <button
+                                          class="btn p-0 bg-transparent"
+                                          tooltip="View/Edit Accessory Minerals Information"
+                                          (click)="checkStatus(i)"
+                                          >
+                                          <i class="fa fa-edit"></i>
+                                        </button>
+                                        <button
+                                          class="btn p-0 bg-transparent"
+                                          tooltip="Delete Activity Accessory Minerals"
+                                          data-toggle="modal"
+                                          data-target="#drillTabDeleteConfirmModal"
+                                          (click)="confirmDeleteModal(i)"
+                                          >
+                                          <i class="fa fa-trash"></i>
+                                        </button>
+                                      </td>
+                                    </tr>
+                                  }
+                                } @else {
+                                  <tr>
+                                    <td class="text-center" colspan="8">
+                                      {{ appConstant.NoDataFoundMsg }}
+                                    </td>
+                                  </tr>
+                                }
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card w-100">
+                      <div
+                        class="card-header border-0 bg-white cursor-pointer"
+                        id="otherFeaturesHeader"
+                        data-toggle="collapse"
+                        data-target="#otherFeatures"
+                        aria-expanded="true"
+                        aria-controls="otherFeatures"
+                        >
+                        <h6 class="collapse-header collapse-icon">
+                          Other Features
+                        </h6>
+                      </div>
+                      <div
+                        id="otherFeatures"
+                        class="collapse show"
+                        aria-labelledby="otherFeaturesHeader"
+                        >
+                        <div class="card-body pt-0 pb-1">
+                          <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                              <app-dual-list-box
+                                name="SelectedotherFeatures"
+                                reorderable="true"
+                            [(ngModel)]="
+                              iBoreholeDescriptionDetailsModel.SelectedotherFeatures
+                            "
+                                [dataList]="OtherFeaturesList"
+                                [prePopList]="selectedOtherFeaturesPrePop"
+                                #tempSelectedotherFeatures
+                              ></app-dual-list-box>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card w-100">
+                      <div
+                        class="card-header border-0 bg-white cursor-pointer"
+                        id="fossilsHeader"
+                        data-toggle="collapse"
+                        data-target="#fossils"
+                        aria-expanded="true"
+                        aria-controls="fossils"
+                        >
+                        <h6 class="collapse-header collapse-icon">Fossils:</h6>
+                      </div>
+                      <div
+                        id="fossils"
+                        class="collapse show"
+                        aria-labelledby="fossilsHeader"
+                        >
+                        <div class="card-body pt-0 pb-1">
+                          <div class="card w-100">
+                            <div
+                              class="card-header border-0 bg-white cursor-pointer"
+                              id="generalFossilsHeader"
+                              data-toggle="collapse"
+                              data-target="#generalFossils"
+                              aria-expanded="true"
+                              aria-controls="generalFossils"
+                              >
+                              <h6 class="collapse-header collapse-icon">
+                                General Fossils
+                              </h6>
+                            </div>
+                            <span
+                              id="generalFossils"
+                              class="collapse show"
+                              aria-labelledby="generalFossilsHeader"
+                              >
+                              <div class="card-body pt-0 pb-1">
+                                <div class="row">
+                                  <div class="col-md-12 col-sm-12">
+                                    <app-dual-list-box
+                                      name="SelectedgeneralFossils"
+                                      reorderable="true"
+                                  [(ngModel)]="
+                                    iBoreholeDescriptionDetailsModel.SelectedgeneralFossils
+                                  "
+                                      [dataList]="GeneralFossilsList"
+                                      [prePopList]="selectedGeneralFossilsPrePop"
+                                      #tempSelectedgeneralFossils
+                                    ></app-dual-list-box>
+                                  </div>
+                                </div>
+                              </div>
+                            </span>
+                          </div>
+                          <div class="card w-100">
+                            <div
+                              class="card-header border-0 bg-white cursor-pointer"
+                              id="indexFossilsHeader"
+                              data-toggle="collapse"
+                              data-target="#indexFossils"
+                              aria-expanded="true"
+                              aria-controls="indexFossils"
+                              >
+                              <h6 class="collapse-header collapse-icon">
+                                Index Fossils
+                              </h6>
+                            </div>
+                            <span
+                              id="indexFossils"
+                              class="collapse show"
+                              aria-labelledby="indexFossilsHeader"
+                              >
+                              <div class="card-body pt-2 pb-2">
+                                <div class="row">
+                                  <div class="col-md-6 col-sm-12 p-0">
+                                    <div
+                                      class="col-md-12 col-sm-12 font-weight-bold"
+                                      >
+                                      Index Fossils:
+                                    </div>
+                                    <div class="col-sm-12 col-md-12 input-group">
+                                      <input
+                                        type="text"
+                                        class="form-control"
+                                        name="selectedIndexFossilData"
+                                    [(ngModel)]="
+                                      iBoreholeDescriptionDetailsModel.selectedIndexFossilData
+                                    "
+                                        disabled
+                                        />
+                                      <div class="input-group-btn">
+                                        <button
+                                          class="btn btn-secondary btn-sm"
+                                          data-toggle="modal"
+                                          data-target="#indexFossilListModal"
+                                          data-backdrop="static"
+                                          data-keyboard="false"
+                                          >
+                                          <i class="fa fa-table"></i>
+                                        </button>
+                                      </div>
+                                      <div class="input-group-btn">
+                                        <button
+                                          class="btn btn-light btn-sm"
+                                          (click)="clearFossileData()"
+                                          >
+                                          <i class="fa fa-close"></i>
+                                        </button>
+                                      </div>
+                                    </div>
+                                    <!-- <div class="col-md-12 col-sm-12">
+                                  <div class="text-danger" *ngIf="
+                                      btnSaveClick &&
+                                      !iBoreholeDescriptionDetailsModel.selectedIndexFossilData
+                                    ">
+                                      * Index Fossils
+                                      {{ appConstant.requiredFieldErrorMsg }}
+                                    </div>
+                                  </div> -->
+                                </div>
+                              </div>
+                            </div>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card w-100">
+                    <div class="col-md-12 col-sm-12 pt-2 pb-4">
+                      <div class="col-md-12 col-sm-12 font-weight-bold">
+                        Comments:
+                      </div>
+                      <div class="col-md-12 col-sm-12">
+                        <textarea
+                          class="form-control form-control-sm"
+                          rows="8"
+                          name="CommentsText"
+                        [(ngModel)]="
+                          iBoreholeDescriptionDetailsModel.CommentsText
+                        "
+                        ></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <!--</div>-->
+        </div>
+        <div class="modal-footer">
+          @if (service.isFromVerified && canVerify) {
+            <button
+              aria-label="Close"
+              class="btn btn-primary"
+              data-dismiss="modal"
+              appDebounceClick
+              (debounceClick)="saveBHDescriptionDetail(true, true)"
+              [debounceTime]="0"
+              type="button"
+              >
+              Verify
+            </button>
+          }
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            appDebounceClick
+            (debounceClick)="saveBHDescriptionDetail(false, true)"
+            [debounceTime]="0"
+            >
+            Save and Close
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            appDebounceClick
+            (debounceClick)="saveBHDescriptionDetail(false, false)"
+            [debounceTime]="0"
+            (click)="container.scrollTop = 0"
+            >
+            Save
+          </button>
+
+          <button
+            class="btn btn-primary"
+            data-dismiss="modal"
+            aria-label="Close"
+            (click)="resetDataWithCopyToInterval(); clearCopy();container.scrollTop = 0"
+            >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-color-index-chart-modal
+    (colorCodeData)="onSelectedColorRange($event)"
+  ></app-color-index-chart-modal>
+  <app-index-fossil-list-modal
+    (IndexFossilData)="onSelectedFossilData($event)"
+    [selectionData]="iBoreholeDescriptionDetailsModel.selectedIndexFossilDataKey"
+  ></app-index-fossil-list-modal>
+  <app-delete-confirm-modal
+    [ID]="'drillTab'"
+    (delete)="deleteAccessoryMineral()"
+  ></app-delete-confirm-modal>

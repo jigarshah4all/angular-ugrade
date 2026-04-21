@@ -1,0 +1,490 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12 col-sm-12 p-0">
+      <div class="card">
+        <div class="card-body">
+          <fieldset class="scheduler-border">
+            <legend class="scheduler-border font-weight-bold">
+              {{ screenName == 'documentProcessing' ? 'wgi-' : 'W-' }}Number:
+              {{ boreholeNumber != '' ? boreholeNumber : 'Not Assigned' }}
+            </legend>
+            <div class="control-group">
+              <h4 class="mt-3">
+                Borehole Information
+              </h4>
+              @if (deliveriesTabError?.length > 0) {
+                <div
+                  class="validation-summary text-danger"
+                  >
+                  <p>Delivery Tab:</p>
+                  <ul>
+                    @for (error of deliveriesTabError; track error) {
+                      <li>{{ error }}</li>
+                    }
+                  </ul>
+                </div>
+              }
+              @if (generalTabError?.length > 0) {
+                <div
+                  class="validation-summary text-danger"
+                  >
+                  <p>General Tab:</p>
+                  <ul>
+                    @for (error of generalTabError; track error) {
+                      <li>{{ error }}</li>
+                    }
+                  </ul>
+                </div>
+              }
+              @if (locationTabError?.length > 0) {
+                <div
+                  class="validation-summary text-danger"
+                  >
+                  <p>Location Tab:</p>
+                  <ul>
+                    @for (error of locationTabError; track error) {
+                      <li>{{ error }}</li>
+                    }
+                  </ul>
+                </div>
+              }
+              @if (drillTabEror?.length > 0) {
+                <div
+                  class="validation-summary text-danger"
+                  >
+                  <p>Drilling Tab:</p>
+                  <ul>
+                    @for (error of drillTabEror; track error) {
+                      <li>{{ error }}</li>
+                    }
+                  </ul>
+                </div>
+              }
+              @if (logTabError?.length > 0) {
+                <div
+                  class="validation-summary text-danger"
+                  >
+                  <p>Log Tab:</p>
+                  <ul>
+                    @for (error of logTabError; track error) {
+                      <li>{{ error }}</li>
+                    }
+                  </ul>
+                </div>
+              }
+              @if (service.wellTypeKey > 0) {
+                <div class="clearfix mt-3">
+                  <span class="float-left mt-2">
+                    <b> By: </b>
+                    <i>{{
+                      service.inventoryWellData != null
+                      ? service.inventoryWellData.createUserName
+                      : ''
+                    }}</i>
+                    <b>On: </b>
+                    <i>{{
+                      service.inventoryWellData != null
+                      ? service.inventoryWellData.createTs + ' EST'
+                      : ''
+                      }}</i
+                      ><br />
+                      @if (modifyUserName != '') {
+                        <b>Last Modified By: </b>
+                      }
+                      @if (modifyUserName != '') {
+                        <i>{{
+                          service.inventoryWellData != null
+                          ? service.inventoryWellData.modifyUserName
+                          : ''
+                        }}</i>
+                      }
+                      @if (modifyTs != '') {
+                        <b>On: </b>
+                      }
+                      @if (modifyTs != '') {
+                        <i>{{
+                          service.inventoryWellData != null
+                          ? service.inventoryWellData.modifyTs + ' EST'
+                          : ''
+                        }}</i>
+                      }
+                    </span>
+                    <button
+                      class="btn btn-primary btn-sm float-right"
+                      (click)="location.back()"
+                      >
+                      Back
+                    </button>
+                    @if (screenName == 'documentProcessing' && !loadInViewOrEdit) {
+                      <button
+                        class="btn btn-primary btn-sm float-right mr-1"
+                        data-toggle="modal"
+                        data-target="#deleteConfirmModal"
+                        data-backdrop="static"
+                        data-keyboard="false"
+                        (click)="validateDeleteAdditionalWell()"
+                        >
+                        {{
+                        'Delete'
+                        }}
+                      </button>
+                    }
+                    <!--button
+                    class="btn btn-primary btn-sm float-right"
+                    style="margin-right: 10px;"
+                    *ngIf="!boreholeNumber"
+                    (click)="assignNumber()"
+                    >
+                    {{
+                    screenName == 'documentProcessing'
+                    ? 'Assign wgi Number'
+                    : 'Assign W Number'
+                    }}
+                  </button-->
+                  @if (!boreholeNumber && !loadInViewOrEdit) {
+                    <button
+                      class="btn btn-primary btn-sm float-right mr-1"
+                      data-toggle="modal"
+                      data-target="#verifyConfirmation1"
+                      data-backdrop="static"
+                      data-keyboard="false"
+                      (click)="receiveMessage({ event: 'assign' })"
+                      >
+                      {{
+                      screenName == 'documentProcessing'
+                      ? 'Assign wgi Number'
+                      : 'Assign W Number'
+                      }}
+                    </button>
+                  }
+                </div>
+              }
+              <fieldset [class]="loadInViewOrEdit ? 'hide-all-button' : ''">
+                <fieldset [disabled]="loadInViewOrEdit ? true : null">
+                  <div class="mt-3">
+                    <div class="row form-group justify-content-end">
+                      <div
+                        class="custom-control custom-checkbox custom-control-inline mr-1 pt-3"
+                        style="display: flex; align-items: center;"
+                        >
+                        <input
+                          [(ngModel)]="
+                            service.inventoryWellData.bhDataConfidentialInd
+                          "
+                          name="isConfidential"
+                          id="isConfidential"
+                          type="checkbox"
+                          class="custom-control-input"
+                          />
+                        <label
+                          class="custom-control-label pt-1"
+                          for="isConfidential"
+                          >Data is Confidential Until:
+                        </label>
+                      </div>
+                      <div class="col-md-2 col-sm-12">
+                        <b>Date</b>
+                        <!-- <my-date-picker
+                          [options]="DatePickerOptions"
+                          [(ngModel)]="
+                            service.inventoryWellData.confidentialityExpireDate
+                          "
+                          [title]="appConstant.dateFormatTip"
+                        ></my-date-picker> -->
+                        <input
+                          type="text"
+                          class="form-control"
+                          bsDatepicker
+                          [(ngModel)]="service.inventoryWellData.confidentialityExpireDate"
+                          [bsConfig]="appConstant.globaldatePickerConfig"
+                          [title]="appConstant.dateFormatTip"
+                        />
+                        @if (
+                          service.inventoryWellData.bhDataConfidentialInd &&
+                          service.inventoryWellData
+                          .confidentialityExpireDate == null
+                          ) {
+                          <div
+                            class="col-md-12 col-sm-12 text-danger"
+                            >
+                            *Date {{ appConstant.requiredFieldErrorMsg }}
+                            {{ appConstant.isInvalidDate }}
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </fieldset>
+                <div class="row">
+                  <div class="col-sm-12 col-md-12">
+                    <ul class="nav nav-tabs" id="BHInfoTab" role="tablist">
+                      <li class="nav-item">
+                        <a
+                          class="nav-link font-weight-bold active"
+                          id="deliveries-tab"
+                          data-toggle="tab"
+                          href="#deliveries"
+                          role="tab"
+                          aria-controls="deliveries"
+                          aria-selected="true"
+                          >
+                          Delivery
+                        </a>
+                      </li>
+                      <li class="nav-item">
+                        <a
+                          class="nav-link font-weight-bold"
+                          id="general-tab"
+                          data-toggle="tab"
+                          href="#general"
+                          role="tab"
+                          aria-controls="general"
+                          aria-selected="true"
+                          >General</a
+                          >
+                        </li>
+                        <li class="nav-item">
+                          <a
+                            class="nav-link font-weight-bold"
+                            id="location-tab"
+                            data-toggle="tab"
+                            href="#location"
+                            role="tab"
+                            aria-controls="location"
+                            aria-selected="true"
+                            >Location</a
+                            >
+                          </li>
+                          <li class="nav-item">
+                            <a
+                              class="nav-link font-weight-bold"
+                              id="drilling-tab"
+                              data-toggle="tab"
+                              href="#drilling"
+                              role="tab"
+                              aria-controls="drilling"
+                              aria-selected="true"
+                              >Drilling</a
+                              >
+                            </li>
+                            @if (
+                              service.inventoryWellData.hasGPL &&
+                              service.inventoryWellData.hasCounty
+                              ) {
+                              <li
+                                class="nav-item"
+                                >
+                                <a
+                                  class="nav-link font-weight-bold"
+                                  id="sample-tab"
+                                  data-toggle="tab"
+                                  href="#sample"
+                                  role="tab"
+                                  aria-controls="sample"
+                                  aria-selected="true"
+                                  >Logs</a
+                                  >
+                                </li>
+                              }
+                            </ul>
+                            <div
+                              class="tab-content border border-primary"
+                              id="wellTabContent"
+                              >
+                              <div
+                                class="tab-pane fade show active "
+                                id="deliveries"
+                                role="tabpanel"
+                                aria-labelledby="deliveries-tab"
+                                >
+                                @if (wellInfo.screenName == 'sampleProcessing') {
+                                  <app-temporary-borehole-information-deliveries-tab
+                                    [data]="service.inventoryWellData"
+                                    [wellInfo]="wellInfo"
+                                    [loadInViewOrEdit]="loadInViewOrEdit"
+                                    (messageEvent)="receiveMessage($event)"
+                                  ></app-temporary-borehole-information-deliveries-tab>
+                                }
+                                @if (wellInfo.screenName == 'documentProcessing') {
+                                  <app-temporary-borehole-document-deliveries-tab
+                                    [data]="service.inventoryWellData"
+                                    [wellInfo]="wellInfo"
+                                    [loadInViewOrEdit]="loadInViewOrEdit"
+                                    (messageEvent)="receiveMessage($event)"
+                                  ></app-temporary-borehole-document-deliveries-tab>
+                                }
+                              </div>
+                              <div
+                                class="tab-pane fade "
+                                id="general"
+                                role="tabpanel"
+                                aria-labelledby="general-tab"
+                                >
+                                <app-temporary-borehole-information-general-tab
+                                  [data]="service.inventoryWellData"
+                                  [wellInfo]="wellInfo"
+                                  [loadInViewOrEdit]="loadInViewOrEdit"
+                                  (messageEvent)="receiveMessage($event)"
+                                ></app-temporary-borehole-information-general-tab>
+                              </div>
+                              <div
+                                class="tab-pane fade"
+                                id="location"
+                                role="tabpanel"
+                                aria-labelledby="location-tab"
+                                >
+                                <app-temporary-borehole-information-location-tab
+                                  [data]="service.inventoryWellData"
+                                  [wellInfo]="wellInfo"
+                                  [loadInViewOrEdit]="loadInViewOrEdit"
+                                  (messageEvent)="receiveMessage($event)"
+                                ></app-temporary-borehole-information-location-tab>
+                              </div>
+                              <div
+                                class="tab-pane fade"
+                                id="drilling"
+                                role="tabpanel"
+                                aria-labelledby="drilling-tab"
+                                >
+                                <app-temporary-borehole-information-drilling-tab
+                                  [wellInfo]="wellInfo"
+                                  [loadInViewOrEdit]="loadInViewOrEdit"
+                                  (messageEvent)="receiveMessage($event)"
+                                ></app-temporary-borehole-information-drilling-tab>
+                              </div>
+                              @if (
+                                service.inventoryWellData.hasGPL &&
+                                service.inventoryWellData.hasCounty
+                                ) {
+                                <div
+                                  class="tab-pane fade"
+                                  id="sample"
+                                  role="tabpanel"
+                                  aria-labelledby="sample-tab"
+                                  >
+                                  <app-logs-tab
+                                    [inventoryWellData]="service.inventoryWellData"
+                                    [loadInViewOrEdit]="loadInViewOrEdit"
+                                    [wellInfo]="wellInfo"
+                                    (messageEvent)="receiveMessage($event)"
+                                  ></app-logs-tab>
+                                </div>
+                              }
+                            </div>
+                          </div>
+                        </div>
+                      </fieldset>
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        @if (assignModal) {
+          <div
+            class="modal bd-example-modal-lg fade"
+            id="verifyConfirmation1"
+            tabindex="-1"
+            role="dialog"
+            aria-labelledby="verifyConfirmationLabel"
+            aria-hidden="true"
+            >
+            <div class="modal-dialog" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="verifyConfirmationLabel">
+                    Verify Confirmation
+                  </h5>
+                  <button
+                    type="button"
+                    class="close"
+                    data-dismiss="modal"
+                    aria-label="Close"
+                    >
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <div class="modal-body">
+                  <p>
+                    You are about to assign
+                    {{ screenName == 'documentProcessing' ? 'wgi' : 'W' }} Number. Do you
+                    want to continue?
+                  </p>
+                </div>
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    (click)="assignNumber($event)"
+                    class="btn btn-sm btn-primary"
+                    data-dismiss="modal"
+                    aria-label="Close"
+                    >
+                    Yes
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm  btn-default"
+                    data-dismiss="modal"
+                    aria-label="Close"
+                    (click)="closeModal()"
+                    >
+                    No
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+        @if (deleteModal) {
+          <div
+            class="modal bd-example-modal-lg fade"
+            id="deleteConfirmModal"
+            tabindex="-1"
+            role="dialog"
+            aria-labelledby="deleteConfirmLabel"
+            aria-hidden="true"
+            >
+            <div class="modal-dialog" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="deleteConfirmLabel">Delete Confirmation</h5>
+                  <button
+                    type="button"
+                    class="close"
+                    (click)="cancelDeleteRow()"
+                    data-dismiss="modal"
+                    aria-label="Close"
+                    >
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <div class="modal-body">
+                  <p>
+                    You are about to delete the record. Do you want to continue?
+                  </p>
+                </div>
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    (click)="deleteAdditionalWell()"
+                    class="btn btn-sm btn-primary"
+                    data-dismiss="modal"
+                    aria-label="Close"
+                    >
+                    Yes
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm  btn-default"
+                    data-dismiss="modal"
+                    aria-label="Close"
+                    (click)="closeModal()"
+                    >
+                    No
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        }

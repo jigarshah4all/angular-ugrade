@@ -1,0 +1,46 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "importHelpers": false,
+    "outDir": "./dist/out-tsc",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "experimentalDecorators": true,
+    "target": "ES2022",
+    "baseUrl": "src",
+    "paths": {
+      "@env/*": [
+        "environments/*"
+      ],
+      "@components/*": [
+        "app/Components/*"
+      ],
+      "@common/*": [
+        "app/Components/Common/*"
+      ],
+      "@util/*": [
+        "app/Utilities/*"
+      ],
+      "@constant/*": [
+        "app/Constants/*"
+      ],
+      "@app/*": [
+        "app/*"
+      ],
+      "@services/*": [
+        "app/Services/*"
+      ]
+    },
+    "typeRoots": [
+      "node_modules/@types"
+    ],
+    "lib": [
+      "es2017",
+      "dom"
+    ],
+    "module": "es2015",
+    "useDefineForClassFields": false
+  }
+}

@@ -1,0 +1,295 @@
+<div
+  class="modal fade"
+  id="verificationDetailModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="verificationDetailModalLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="verificationDetailModalLabel">
+          M Series Sample Verification Details
+        </h5>
+        <button
+          type="button"
+          #btnsampleclose
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="col-md-12 col-sm-12">
+          <div class="row">
+            <div class="col-md-2 col-sm-12">
+              <p class="font-weight-bold m-0">M Number:</p>
+            </div>
+            <div class="col-md-8 col-sm-12 p-0">
+              <p class="m-0">{{ this.service.inventoryWellData.mSeriesNbr }}</p>
+            </div>
+          </div>
+
+          <div class="row mt-3">
+            <div class="col-md-12 col-sm-12">
+              <div
+                class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                >
+                <input
+                  name="offShore2"
+                  id="offShore2"
+                  type="checkbox"
+                  class="custom-control-input"
+                  [(ngModel)]="verificationData.offshoreInd"
+                  (ngModelChange)="validateLocation($event)"
+                  disabled="true"
+                  />
+                <label class="custom-control-label pt-1" for="offShore2"
+                  ><b>Offshore</b></label
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="row mt-3">
+              <div class="col-md-3 col-sm-12">
+                <!-- TODO:Missing -->
+                <app-dropdown
+                  [optionConfig]="CountryConfig"
+                  [(ngModel)]="verificationData.countryCodeKey"
+                  (ngModelChange)="changeCountry($event)"
+                ></app-dropdown>
+                @if (
+                  formSubmitStatus && verificationData.countryCodeKey == ''
+                  ) {
+                  <div
+                    class="text-danger"
+                    >
+                    *Country {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+              <div class="col-md-3 col-sm-12">
+                <app-dropdown
+                  [optionConfig]="StateConfig"
+                  [(ngModel)]="verificationData.apiStateCodeKey"
+                  (ngModelChange)="fetchCounty($event)"
+                [disabled]="
+                  verificationData.countryCodeKey != 'USA' ||
+                  verificationData.verificationId != 0
+                "
+                  >
+                </app-dropdown>
+                @if (
+                  formSubmitStatus &&
+                  verificationData.apiStateCodeKey == '' &&
+                  verificationData.offshoreInd != true &&
+                  verificationData.countryCodeKey == 'USA'
+                  ) {
+                  <div
+                    class="text-danger"
+                    >
+                    *State/Territory {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+              <div class="col-md-3 col-sm-12">
+                <span><b>County:</b></span>
+                <select
+                  class="form-control"
+                  [disabled]="true"
+                  [(ngModel)]="verificationData.apiCountyCodeKey"
+                  (ngModelChange)="fetchQuad24k($event)"
+                  >
+                  @for (option of countyList; track option) {
+                    <option [value]="option.id">
+                      {{ option.displayName }}
+                    </option>
+                  }
+                </select>
+                @if (
+                  formSubmitStatus &&
+                  verificationData.apiCountyCodeKey == '' &&
+                  verificationData.offshoreInd != true &&
+                  verificationData.countryCodeKey == 'USA' &&
+                  verificationData.apiStateCodeKey == 'FL'
+                  ) {
+                  <div
+                    class="text-danger"
+                    >
+                    *County/250K Quad {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+              <div class="col-md-3 col-sm-12">
+                <app-dropdown
+                  [optionConfig]="Quad24KConfig"
+                  [(ngModel)]="verificationData.quadrangleMapCodeKey"
+                [disabled]="
+                  verificationData.countryCodeKey != 'USA' ||
+                  verificationData.verificationId != 0
+                "
+                ></app-dropdown>
+              </div>
+            </div>
+
+            <div class="row mt-3">
+              <div class="col-md-4 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12 font-weight-bold">Latitude:</div>
+                <div class="col-md-12 col-sm-12">
+                  {{ verificationData.strlatitudeDegrees }}
+                </div>
+              </div>
+              <div class="col-md-4 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12 font-weight-bold">Longitude:</div>
+                <div class="col-md-12 col-sm-12">
+                  {{ verificationData.strlongitudeDegrees }}
+                </div>
+              </div>
+              <div class="col-md-4 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12 font-weight-bold">
+                  Horizontal Datum:
+                </div>
+                <div class="col-md-12 col-sm-12">
+                  {{ verificationData.fgsDatumCode }}
+                </div>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <div class="col-md-6 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12">
+                  <app-dropdown
+                    [optionConfig]="VerificationMethodConfig"
+                    [(ngModel)]="verificationData.locVerMethodCodeKey"
+                  ></app-dropdown>
+                  @if (
+                    formSubmitStatus &&
+                    verificationData.locVerMethodCodeKey == '0'
+                    ) {
+                    <div
+                      class="text-danger"
+                      >
+                      *Verification Method {{ appConstant.requiredFieldErrorMsg }}
+                    </div>
+                  }
+                </div>
+              </div>
+              <div class="col-md-6 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12">
+                  <app-dropdown
+                    [optionConfig]="AccuracyConfig"
+                    [(ngModel)]="verificationData.locAccuracyCodeKey"
+                  ></app-dropdown>
+                  @if (
+                    formSubmitStatus &&
+                    verificationData.locAccuracyCodeKey == '0'
+                    ) {
+                    <div
+                      class="text-danger"
+                      >
+                      *Confidence Level {{ appConstant.requiredFieldErrorMsg }}
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+            <!--<div class="row mt-3">
+            <div class="col-md-6 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12">
+                <div class="font-weight-bold mb-0">Collection Method:</div>
+
+                <select
+                  class="form-control pr-0"
+                  [(ngModel)]="verificationData.coordinateMethodId"
+                  >
+                  <option selected="" value="0">Please Select</option>
+                  <option
+                    [ngValue]="item.Id"
+                    *ngFor="let item of CollectionMethodList"
+                    >
+                    {{ item.displayName }}
+                  </option>
+                </select>
+                <div
+                  class="text-danger"
+                  *ngIf="
+                    formSubmitStatus &&
+                    verificationData.coordinateMethodId == '0'
+                  "
+                  >
+                  *Collection Method {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              </div>
+            </div>
+          </div>-->
+          <div class="row mt-3">
+            <div class="col-md-12 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Verification / Location Modification Notes:
+              </div>
+              <div class="col-md-12 col-sm-12">
+                <textarea
+                  rows="2"
+                  class="form-control"
+                  [(ngModel)]="verificationData.locationVerifiedNote"
+                  disabled="true"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-6 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Verified By:
+              </div>
+              <div class="col-md-12 col-sm-12">
+                <i>{{ verificationData.locationVerifiedBy }}</i>
+              </div>
+            </div>
+            <div class="col-md-6 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Verified On:
+              </div>
+              <div class="col-md-12 col-sm-12">
+                <my-date-picker
+                  [(options)]="DatePickerOptions"
+                  [(ngModel)]="this.verificationData.locationVerifiedDate"
+                  disabled="true"
+                  [title]="appConstant.dateFormatTip"
+                ></my-date-picker>
+                <!--<input type="text" class="form-control" [(ngModel)]="verificationData.locationVerifiedDate" #dpVerfOn="bsDatepicker" [bsConfig]="bsConfig" triggers="" bsDatepicker />
+                <div class="input-group-btn">
+                  <button class="btn btn-secondary btn-sm border" (click)="dpVerfOn.toggle()" [attr.aria-expanded]="dpVerfOn.isOpen">
+                    <i class="fa fa-calendar"></i>
+                  </button>
+                </div>-->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <!-- <button
+        type="button"
+        class="btn btn-sm btn-primary"
+        appDebounceClick
+        (debounceClick)="updateVerificationDetails()"
+        [debounceTime]="0"
+        >
+        Save
+      </button> -->
+      <button
+        type="button"
+        class="btn btn-sm btn-primary"
+        data-dismiss="modal"
+        (click)="resetData()"
+        >
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
+</div>

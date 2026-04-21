@@ -1,0 +1,115 @@
+<div
+  class="modal bd-example-modal-lg fade"
+  id="mseriesVerifyDesignationModal"
+  tabindex="-1"
+  role="dialog"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="VerifyDesignationLabel">{{ header }}</h5>
+        <button
+          type="button"
+          #btnClose
+          class="close"
+          (click)="cancelModal()"
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <form
+        (ngSubmit)="navigateToPage()"
+        [formGroup]="verifyForm"
+        novalidate
+        class="form"
+        >
+        <div class="modal-body">
+          <p>{{ message }}</p>
+          <div class="row m-1 text-center">
+            <div class="custom-control custom-radio mr-1 pt-1">
+              <input
+                id="Yes"
+                type="radio"
+                value="yes"
+                class="custom-control-input"
+                formControlName="verifyOption"
+                />
+              <label class="custom-control-label" for="Yes">Yes</label>
+            </div>
+            <div class="custom-control custom-radio mr-1 pt-1">
+              <input
+                id="No"
+                type="radio"
+                value="no"
+                class="custom-control-input"
+                formControlName="verifyOption"
+                />
+              <label class="custom-control-label" for="No">No</label>
+            </div>
+          </div>
+          @if (verifyForm.get('verifyOption').value == 'yes') {
+            <div
+              class="mt-3"
+              >
+              Please Enter the Designation (i.e. M-16000)?
+              <input
+                class="form-control mb-0"
+                type="text"
+                required
+                formControlName="txtWellNo"
+                />
+              @if (wellDoesntExist) {
+                <span class="error text-danger"
+                  >Well doesn't exist</span
+                  >
+                }
+                @if (
+                  verifyForm.get('txtWellNo').hasError('required') &&
+                  verifyForm.get('txtWellNo').touched
+                  ) {
+                  <span
+                    class="error text-danger"
+                    >*</span
+                    >
+                  }
+                  @if (
+                    (invalidNumber ||
+                    verifyForm.get('txtWellNo').hasError('invalidWellName')) &&
+                    verifyForm.get('txtWellNo').touched &&
+                    !wellDoesntExist
+                    ) {
+                    <span
+                      class="error text-danger"
+                      >M Series No. Invalid</span
+                      >
+                    }
+                  </div>
+                }
+              </div>
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  (click)="navigateToPage()"
+                  class="btn btn-primary"
+                  data-backdrop="static"
+                  data-keyboard="false"
+                  >
+                  Next
+                </button>
+                <!-- [disabled]='!verifyForm.valid' -->
+                <button
+                  type="button"
+                  class="btn btn-default"
+                  data-dismiss="modal"
+                  aria-label="Close"
+                  >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>

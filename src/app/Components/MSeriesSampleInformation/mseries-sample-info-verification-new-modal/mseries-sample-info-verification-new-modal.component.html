@@ -1,0 +1,618 @@
+<div
+  class="modal fade"
+  id="verificationDetailModalNew"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="verificationDetailModalLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="verificationDetailModalLabel">
+          M Series Sample Verification Details
+        </h5>
+        <button
+          type="button"
+          class="close"
+          #btnclose
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="col-md-12 col-sm-12">
+          <div class="row">
+            <div class="col-md-2 col-sm-12">
+              <p class="font-weight-bold m-0">M Number:</p>
+            </div>
+            <div class="col-md-8 col-sm-12 p-0">
+              <p class="m-0">{{ this.service.inventoryWellData.mSeriesNbr }}</p>
+            </div>
+          </div>
+
+          <div class="row mt-3">
+            <div class="col-md-12 col-sm-12">
+              <div
+                class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                >
+                <input
+                  name="offShore3"
+                  id="offShore3"
+                  type="checkbox"
+                  class="custom-control-input"
+                  [(ngModel)]="verificationData.offshoreInd"
+                  (ngModelChange)="validateLocation()"
+                  />
+                <label class="custom-control-label pt-1" for="offShore3"
+                  ><b>Offshore</b></label
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="row mt-3">
+              <div class="col-md-3 col-sm-12">
+                <!-- TODO:Missing -->
+                <app-dropdown
+                  [optionConfig]="CountryConfig"
+                  [(ngModel)]="verificationData.countryCodeKey"
+                  (ngModelChange)="validateLocation()"
+                ></app-dropdown>
+                @if (
+                  formSubmitStatus && verificationData.countryCodeKey == ''
+                  ) {
+                  <div
+                    class="text-danger"
+                    >
+                    *Country {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+              <div class="col-md-3 col-sm-12">
+                <app-dropdown
+                  [optionConfig]="StateConfig"
+                  [(ngModel)]="verificationData.apiStateCodeKey"
+                  (ngModelChange)="validateLocation(); fetchCounty($event)"
+                  >
+                <!-- [disabled]="
+                  verificationData.countryCodeKey != 'USA' ||
+                  verificationData.verificationId != 0
+                " -->
+                </app-dropdown>
+                @if (
+                  formSubmitStatus &&
+                  verificationData.apiStateCodeKey == '' &&
+                  verificationData.offshoreInd != true &&
+                  verificationData.countryCodeKey == 'USA'
+                  ) {
+                  <div
+                    class="text-danger"
+                    >
+                    *State/Territory {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+              <div class="col-md-3 col-sm-12">
+                <app-dropdown
+                  [optionConfig]="County250Config"
+                  [(ngModel)]="verificationData.apiCountyCodeKey"
+                  (ngModelChange)="QuadReconfig($event)"
+                ></app-dropdown>
+                <!-- <span><b>County:</b></span>
+                <select
+                  class="form-control"
+                  [disabled]="isCountyDisabled"
+                  [(ngModel)]="verificationData.apiCountyCodeKey"
+                  (ngModelChange)="fetchQuad24k($event)"
+                  >
+                  <option *ngFor="let option of countyList" [value]="option.id">
+                    {{ option.displayName }}
+                  </option>
+                </select> -->
+                @if (
+                  formSubmitStatus &&
+                  verificationData.apiCountyCodeKey == '' &&
+                  verificationData.offshoreInd != true &&
+                  verificationData.countryCodeKey == 'USA' &&
+                  verificationData.apiStateCodeKey == 'FL'
+                  ) {
+                  <div
+                    class="text-danger"
+                    >
+                    *County/250K Quad {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+              <div class="col-md-3 col-sm-12">
+                <app-dropdown
+                  [optionConfig]="Quad24KConfig"
+                  [(ngModel)]="verificationData.quadrangleMapCodeKey"
+                [disabled]="
+                  verificationData.countryCodeKey != 'USA' ||
+                  verificationData.verificationId != 0
+                "
+                ></app-dropdown>
+              </div>
+            </div>
+
+            <div class="row mt-3">
+              <div class="col-md-12 col-sm-12">
+                <div
+                  class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                  >
+                  <input
+                    name="isLocationMoved"
+                    id="isLocationMoved"
+                    type="checkbox"
+                    class="custom-control-input"
+                    [(ngModel)]="verificationData.isLocationMoved"
+                    (change)="markFieldRequired()"
+                    />
+                  <label class="custom-control-label pt-1" for="isLocationMoved"
+                    >Location Moved</label
+                    >
+                  </div>
+                </div>
+              </div>
+
+              @if (!verificationData.isLocationMoved) {
+                <div class="row mt-3">
+                  <div class="col-md-4 col-sm-12 p-0">
+                    <div class="col-md-12 col-sm-12 font-weight-bold">Latitude:</div>
+                    <div class="col-md-12 col-sm-12">
+                      {{ verificationData.strlatitudeDegrees }}
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-sm-12 p-0">
+                    <div class="col-md-12 col-sm-12 font-weight-bold">Longitude:</div>
+                    <div class="col-md-12 col-sm-12">
+                      {{ verificationData.strlongitudeDegrees }}
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-sm-12 p-0">
+                    <div class="col-md-12 col-sm-12 font-weight-bold">
+                      Horizontal Datum:
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      {{ verificationData.fgsDatumCodeKey }}
+                    </div>
+                  </div>
+                </div>
+              }
+
+              @if (verificationData.isLocationMoved) {
+                <div class="row mt-3">
+                  <div class="col-md-6 col-sm-12 p-0">
+                    <div class="col-md-12 col-sm-12 font-weight-bold">
+                      Latitude:<span class="req">*</span>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="row">
+                        <div class="col-md-3 col-sm-12 pr-1 input-group">
+                          <input
+                            type="text"
+                            class="form-control"
+                            pattern="^[+-]?[0-9]{0,2}?$"
+                            #latitudeDegreesNbr="ngModel"
+                            [(ngModel)]="verificationData.latitudeDegreesNbr"
+                            />
+                          <div class="input-group-btn">&deg;</div>
+                        </div>
+                        <div class="col-md-3 col-sm-12 pl-1 pr-1 input-group">
+                          <input
+                            type="text"
+                            class="form-control"
+                            pattern="^[+-]?[0-9]{0,2}(\.[0-9]{0,6})?$"
+                            #latitudeMinutesNbr="ngModel"
+                            [(ngModel)]="verificationData.latitudeMinutesNbr"
+                            />
+                          <div class="input-group-btn">'</div>
+                        </div>
+                        <div class="col-md-3 col-sm-12 pl-1 pr-1 input-group">
+                          <input
+                            type="text"
+                            class="form-control"
+                            #latitudeSecondsNbr="ngModel"
+                            pattern="^[+-]?[0-9]{0,2}(\.[0-9]{0,6})?$"
+                            [(ngModel)]="verificationData.latitudeSecondsNbr"
+                            />
+                          <div class="input-group-btn">"</div>
+                        </div>
+                        <div class="col-md-3 col-sm-12 pl-1 pr-1">
+                          <!--<app-dropdown [optionConfig]="appConstant.LatitudeConfig" [(ngModel)]="verificationData.latitudeDirectionText"></app-dropdown>-->
+                          <select
+                            class="form-control pr-0"
+                            [(ngModel)]="verificationData.latitudeDirectionText"
+                            >
+                            <option selected="" value="">Please Select</option>
+                            @for (item of LatitudeDireList; track item) {
+                              <option
+                                [ngValue]="item.id"
+                                >
+                                {{ item.displayName }}
+                              </option>
+                            }
+                          </select>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                          @if (
+                            formSubmitStatus &&
+                            (verificationData.latitudeDegreesNbr == '' ||
+                            verificationData.latitudeMinutesNbr == '' ||
+                            verificationData.latitudeSecondsNbr == '' ||
+                            verificationData.latitudeDirectionText == '')
+                            ) {
+                            <div
+                              class="text-danger"
+                              >
+                              *Latitude {{ appConstant.requiredFieldErrorMsg }}
+                            </div>
+                          }
+                          @if (
+                            formSubmitStatus &&
+                            +verificationData.latitudeDegreesNbr >= 90
+                            ) {
+                            <div
+                              class="text-danger"
+                              >
+                              *Latitude degrees must be less than 90
+                            </div>
+                          }
+                          @if (
+                            formSubmitStatus &&
+                            +verificationData.latitudeMinutesNbr > 59.999999
+                            ) {
+                            <div
+                              class="text-danger"
+                              >
+                              *Latitude minutes must be less than or equal to 59.999999
+                            </div>
+                          }
+                          @if (
+                            formSubmitStatus &&
+                            +verificationData.latitudeSecondsNbr > 59.999999
+                            ) {
+                            <div
+                              class="text-danger"
+                              >
+                              *Latitude seconds must be less than or equal to 59.999999
+                            </div>
+                          }
+                          @if (latitudeDegreesNbr.errors) {
+                            <div>
+                              <div [hidden]="!latitudeDegreesNbr.errors.pattern">
+                                <span class="text-danger p-0">
+                                  In Latitude Degree Number,
+                                  {{ appConstant.validationLatLngMsg }}
+                                </span>
+                              </div>
+                            </div>
+                          }
+                          @if (latitudeMinutesNbr.errors) {
+                            <div class="pt-0">
+                              <div [hidden]="!latitudeMinutesNbr.errors.pattern">
+                                <span class="text-danger p-0">
+                                  In Latitude Minute Number,
+                                  {{ appConstant.validation8_6Msg }}
+                                </span>
+                              </div>
+                            </div>
+                          }
+                          @if (latitudeSecondsNbr.errors) {
+                            <div>
+                              <div [hidden]="!latitudeSecondsNbr.errors.pattern">
+                                <span class="text-danger">
+                                  In Latitude Seconds Number,
+                                  {{ appConstant.validation8_6Msg }}
+                                </span>
+                              </div>
+                            </div>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-sm-12 p-0">
+                    <div class="col-md-12 col-sm-12 font-weight-bold">
+                      Longitude:<span class="req">*</span>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="row">
+                        <div class="col-md-3 col-sm-12 pr-1 input-group">
+                          <input
+                            type="text"
+                            class="form-control"
+                            #longitudeDegreesNbr="ngModel"
+                            pattern="^[+-]?[0-9]{0,3}?$"
+                            [(ngModel)]="verificationData.longitudeDegreesNbr"
+                            />
+                          <div class="input-group-btn">&deg;</div>
+                        </div>
+                        <div class="col-md-3 col-sm-12 pl-1 pr-1 input-group">
+                          <input
+                            type="text"
+                            class="form-control"
+                            #longitudeMinutesNbr="ngModel"
+                            pattern="^[+-]?[0-9]{0,2}(\.[0-9]{0,6})?$"
+                            [(ngModel)]="verificationData.longitudeMinutesNbr"
+                            />
+                          <div class="input-group-btn">'</div>
+                        </div>
+                        <div class="col-md-3 col-sm-12 pl-1 pr-1 input-group">
+                          <input
+                            type="text"
+                            class="form-control"
+                            #longitudeSecondsNbr="ngModel"
+                            pattern="^[+-]?[0-9]{0,2}(\.[0-9]{0,6})?$"
+                            [(ngModel)]="verificationData.longitudeSecondsNbr"
+                            />
+                          <div class="input-group-btn">"</div>
+                        </div>
+                        <div class="col-md-3 col-sm-12 pl-1 pr-1">
+                          <!--<app-dropdown [optionConfig]="appConstant.LongitudeConfig" [(ngModel)]="verificationData.longitudeDirectionText"></app-dropdown>-->
+                          <select
+                            class="form-control pr-0"
+                            [(ngModel)]="verificationData.longitudeDirectionText"
+                            >
+                            <option selected="" value="">Please Select</option>
+                            @for (item of longitudeDireList; track item) {
+                              <option
+                                [ngValue]="item.id"
+                                >
+                                {{ item.displayName }}
+                              </option>
+                            }
+                          </select>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                          @if (
+                            formSubmitStatus &&
+                            (verificationData.longitudeDegreesNbr == '' ||
+                            verificationData.longitudeMinutesNbr == '' ||
+                            verificationData.longitudeSecondsNbr == '' ||
+                            verificationData.longitudeDirectionText == '')
+                            ) {
+                            <div
+                              class="text-danger"
+                              >
+                              *Longitude {{ appConstant.requiredFieldErrorMsg }}
+                            </div>
+                          }
+                          @if (
+                            formSubmitStatus &&
+                            +verificationData.longitudeDegreesNbr >= 180
+                            ) {
+                            <div
+                              class="text-danger"
+                              >
+                              *Longitude degrees must be less than 180
+                            </div>
+                          }
+                          @if (
+                            formSubmitStatus &&
+                            +verificationData.longitudeMinutesNbr > 59.999999
+                            ) {
+                            <div
+                              class="text-danger"
+                              >
+                              *Longitude minutes must be less than or equal to 59.999999
+                            </div>
+                          }
+                          @if (
+                            formSubmitStatus &&
+                            +verificationData.longitudeSecondsNbr > 59.999999
+                            ) {
+                            <div
+                              class="text-danger"
+                              >
+                              *Longitude seconds must be less than or equal to 59.999999
+                            </div>
+                          }
+                          @if (longitudeDegreesNbr.errors) {
+                            <div>
+                              <div [hidden]="!longitudeDegreesNbr.errors.pattern">
+                                <span class="text-danger">
+                                  In Longitude Degree Number,
+                                  {{ appConstant.validation3_0Msg }}
+                                </span>
+                              </div>
+                            </div>
+                          }
+                          @if (longitudeMinutesNbr.errors) {
+                            <div>
+                              <div [hidden]="!longitudeMinutesNbr.errors.pattern">
+                                <span class="text-danger">
+                                  In Longitude Minute Number,
+                                  {{ appConstant.validation8_6Msg }}
+                                </span>
+                              </div>
+                            </div>
+                          }
+                          @if (longitudeSecondsNbr.errors) {
+                            <div>
+                              <div [hidden]="!longitudeSecondsNbr.errors.pattern">
+                                <span class="text-danger">
+                                  In Longitude Seconds Number,
+                                  {{ appConstant.validation8_6Msg }}
+                                </span>
+                              </div>
+                            </div>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              }
+
+              @if (verificationData.isLocationMoved) {
+                <div class="row mt-3">
+                  <div class="col-md-6 col-sm-12 ">
+                    <div class="font-weight-bold mb-0">
+                      Horizontal Datum:<span class="req">*</span>
+                    </div>
+                    <select
+                      class="form-control pr-0"
+                      [(ngModel)]="verificationData.fgsDatumKey"
+                      >
+                      <option selected="" value="">Please Select</option>
+                      @for (item of HorizontalDatumList; track item) {
+                        <option
+                          [ngValue]="item.id"
+                          >
+                          {{ item.displayName }}
+                        </option>
+                      }
+                    </select>
+                    <!--<app-dropdown [optionConfig]="appConstant.HorDatumConfig" [(ngModel)]="verificationData.fgsDatumKey"></app-dropdown>-->
+                    @if (formSubmitStatus && verificationData.fgsDatumKey == '') {
+                      <div
+                        class="text-danger"
+                        >
+                        *Horizontal Datum {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+
+              <div class="row mt-3">
+                <div class="col-md-6 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12">
+                    <app-dropdown
+                      [optionConfig]="VerificationMethodConfig"
+                      [(ngModel)]="verificationData.locVerMethodKey"
+                    ></app-dropdown>
+                    @if (
+                      verificationData.isLocationMoved &&
+                      formSubmitStatus &&
+                      !verificationData.locVerMethodKey
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        *Verification Method {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-md-6 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12">
+                    <app-dropdown
+                      [optionConfig]="AccuracyConfig"
+                      [(ngModel)]="verificationData.locAccuracyKey"
+                    ></app-dropdown>
+                    @if (
+                      verificationData.isLocationMoved &&
+                      formSubmitStatus &&
+                      !verificationData.locAccuracyKey
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        *Confidence Level {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <!--<div class="row mt-3">
+              <div class="col-md-6 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12">
+                  <div class="font-weight-bold mb-0">Collection Method:</div>
+                  <select
+                    class="form-control pr-0"
+                    [(ngModel)]="verificationData.coordinateMethodId"
+                    >
+                    <option selected="" value="0">Please Select</option>
+                    <option
+                      [ngValue]="item.Id"
+                      *ngFor="let item of CollectionMethodList"
+                      >
+                      {{ item.displayName }}
+                    </option>
+                  </select>
+                  <div
+                    class="text-danger"
+                  *ngIf="
+                    formSubmitStatus &&
+                    verificationData.coordinateMethodId == '0'
+                  "
+                    >
+                    *Collection Method {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                </div>
+              </div>
+            </div>-->
+            <div class="row mt-3">
+              <div class="col-md-12 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12 font-weight-bold">
+                  Verification / Location Modification Notes:
+                </div>
+                <div class="col-md-12 col-sm-12">
+                  <textarea
+                    rows="2"
+                    class="form-control"
+                    [(ngModel)]="verificationData.locationVerifiedNote"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <div class="col-md-6 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12 font-weight-bold">
+                  Verified By:
+                </div>
+                <div class="col-md-12 col-sm-12">
+                  <i>{{ verificationData.locationVerifiedBy }}</i>
+                </div>
+              </div>
+              <div class="col-md-6 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12 font-weight-bold">
+                  Verified On:
+                </div>
+                <div class="col-md-12 col-sm-12">
+                  <my-date-picker
+                    [(options)]="DatePickerOptions"
+                    [(ngModel)]="this.verificationData.locationVerifiedDate"
+                    (ngModelChange)="verifiedDateChanged($event)"
+                    [title]="appConstant.dateFormatTip"
+                  ></my-date-picker>
+                </div>
+                <div class="col-md-12 col-sm-12">
+                  <span class="text-danger">{{ dateError }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-sm btn-primary"
+            appDebounceClick
+            (debounceClick)="saveVerificationDetails()"
+            [debounceTime]="0"
+            >
+            Save
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-primary"
+            data-dismiss="modal"
+            (click)="resetData()"
+            >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>

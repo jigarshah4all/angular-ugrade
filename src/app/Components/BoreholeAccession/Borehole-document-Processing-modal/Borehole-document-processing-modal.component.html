@@ -1,0 +1,539 @@
+<div
+  class="modal bd-example-modal-lg fade "
+  id="{{ ID }}BoreholeProcessingModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="okConfirmLabel"
+  aria-hidden="true"
+  (click)="handleClick($event)"
+  (mousemove)="handleMouseMove($event)"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="okConfirmLabel">{{ header }}</h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          (click)="formSubmitStatus = false; createForm()"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form
+          novalidate
+          [formGroup]="BoreholedocumentProcessingForm"
+          (ngSubmit)="
+            savedocProcessingDetail(); BoreholedocumentProcessingForm.reset()
+          "
+          >
+          <div class="">
+            <div class="row">
+              <div
+                class="col-sm-12"
+                style="display: flex; flex-direction: 'row'; align-items: flex-end; justify-content: space-between; flex-wrap: wrap;"
+                >
+                <div style="width: 225px;">
+                  <label class="font-weight-bold mb-0">
+                    Delivered On:<span style="color:red">*</span>
+                  </label>                  
+                  <input
+                    type="date"
+                    class="form-control"
+                    formControlName="deliveryDate"
+                    (change)="onDeliveryDate($event.target.value)"
+                    title="{{ appConstant.dateFormatTip }}"
+                  />
+                  @if (
+                    formSubmitStatus &&
+                    !BoreholedocumentProcessingForm.get('deliveryDate').value
+                    ) {
+                    <div
+                      class="col-md-12 col-sm-12 text-danger"
+                      >
+                      *Delivered On {{ appConstant.requiredFieldErrorMsg }}
+                      {{ appConstant.isInvalidDate }}
+                    </div>
+                  }
+                </div>
+
+                <div style="width: 225px;">
+                  <label class="font-weight-bold mb-0">
+                    Processing Started On:<span style="color:red">*</span>
+                  </label>                  
+                  <input
+                    type="date"
+                    class="form-control"
+                    formControlName="processBeginDate"
+                    [max]="deliveryMaxDate"
+                    (change)="onStartDateChanged($event.target.value)"
+                    title="{{ appConstant.dateFormatTip }}"
+                  />
+                  @if (
+                    formSubmitStatus &&
+                    !BoreholedocumentProcessingForm.get('processBeginDate')
+                    .value
+                    ) {
+                    <div
+                      class="col-md-12 col-sm-12 text-danger"
+                      >
+                      *Processing Started On
+                      {{ appConstant.requiredFieldErrorMsg }}
+                      {{ appConstant.isInvalidDate }}
+                    </div>
+                  }
+                </div>
+
+                <div style="width: 225px;">
+                  <label class="font-weight-bold mb-0">
+                    Processing Finished On:
+                  </label>                  
+                  <input
+                    type="date"
+                    class="form-control"
+                    formControlName="processEndDate"
+                    [max]="maxEndDate"
+                    (change)="onProcessEndDateChange($event.target.value)"
+                    title="{{ appConstant.dateFormatTip }}"
+                  />
+                  @if (!this.validateProcessFinishOn) {
+                    <div
+                      class="col-md-12 col-sm-12 text-danger"
+                      >
+                      *Processing Finished On is Invalid
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div
+                class="col-sm-12"
+                style="display: flex; flex-direction: 'row'; align-items: flex-end; justify-content: space-between; flex-wrap: wrap;"
+                >
+                <div style="width: 225px;">
+                  <label class="font-weight-bold mb-0">
+                    Processed By:@if (
+                    BoreholedocumentProcessingForm.controls[
+                    'processedBy'
+                    ].hasError('required')
+                    ) {
+                    <span
+                      style="color:red"
+                      >*</span
+                      >
+                    }
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    style="border: 1px #cccccc solid; padding-left: 10px;"
+                    name="processedBy"
+                    formControlName="processedBy"
+                    (keydown)="handleAutosuggestKeypress($event, 'processedBy')"
+                    />
+
+                  <div
+                    style="position: absolute; display: inline-block; background-color: white; z-index: 999;"
+                    >
+                    @for (item of filteredValues; track item; let i = $index) {
+                      @if (i < MAX_AUTOSUGGEST_RESULTS) {
+                        @if (i == autoSuggestCursorIndex) {
+                          <div
+                            style="background-color: #007bff; color: white; padding: 10px; border: solid #cccccc 1px; cursor: pointer"
+                            (click)="setProcessedBy(item, 'processedBy')"
+                            (mouseover)="handleAutosuggestMouseover($event, i)"
+                            >
+                            {{ item }}
+                          </div>
+                        }
+                        @if (i != autoSuggestCursorIndex) {
+                          <div
+                            style="background-color: white; color: black; padding: 10px; border: solid #cccccc 1px; cursor: pointer"
+                            (click)="setProcessedBy(item, 'processedBy')"
+                            (mouseover)="handleAutosuggestMouseover($event, i)"
+                            >
+                            {{ item }}
+                          </div>
+                        }
+                      }
+                    }
+                  </div>
+
+                  <!-- <span *ngFor="let item of filteredValues">{{ item }}</span> -->
+
+                  <!-- <input
+                  type="text"
+                  formControlName="processedBy"
+                  min="1"
+                  placeholder="Process By"
+                  id="processedBy"
+                  class="form-control"
+                  maxlength="30"
+                  #ProcessBy
+                  style="width: 100%;"
+                  /> -->
+
+                  <!-- <app-dropdown
+                  [optionConfig]="appConstant.GetgeologistConfig"
+                  formControlName="processedBy"
+                  id="processedBy"
+                  #ProcessBy
+                ></app-dropdown> -->
+                @if (
+                  formSubmitStatus &&
+                  !BoreholedocumentProcessingForm.get('processedBy').value
+                  ) {
+                  <div
+                    class="col-md-12 col-sm-12 text-danger"
+                    >
+                    *Processed By {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+
+              <div style="width: 225px;">
+                <label class="font-weight-bold mb-0">
+                  Document Type:@if (
+                  BoreholedocumentProcessingForm.controls[
+                  'docTypeKey'
+                  ].hasError('required')
+                  ) {
+                  <span
+                    style="color:red"
+                    >*</span
+                    >
+                  }
+                </label>
+                <select
+                  formControlName="docTypeKey"
+                  class="form-control"
+                  id="docTypeKey"
+                  name="docTypeCodeKey"
+                  style="width: 100%;"
+                  >
+                  <option selected="" value="">Please Select</option>
+                  @for (item of documentTypeList; track item) {
+                    <option
+                      [ngValue]="item.id"
+                      >
+                      {{ item.displayName }}
+                    </option>
+                  }
+                </select>
+                @if (
+                  formSubmitStatus &&
+                  (!BoreholedocumentProcessingForm.get('docTypeKey')
+                  .value ||
+                  BoreholedocumentProcessingForm.get('docTypeKey')
+                  .value == 0)
+                  ) {
+                  <div
+                    class="col-md-12 col-sm-12 text-danger"
+                    >
+                    *Document Type {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+
+              <div style="width: 225px;">
+                <label class="font-weight-bold mb-0">
+                  Document Format:<span class="text-danger">*</span>
+                </label>
+                <select
+                  class="form-control"
+                  formControlName="documentFormatName"
+                  id="documentFormatName"
+                  (change)="documentFormatChange()"
+                  >
+                  <option value="" selected="">Please Select</option>
+                  <option value="Paper">Paper</option>
+                  <option value="MultiMedia">Multimedia</option>
+                  <option value="Digital">Digital</option>
+                </select>
+                @if (
+                  formSubmitStatus &&
+                  !BoreholedocumentProcessingForm.get('documentFormatName')
+                  .value
+                  ) {
+                  <div
+                    class="col-md-12 col-sm-12 text-danger"
+                    >
+                    *Document Format {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div
+              class="col-sm-12"
+              style="display: flex; flex-direction: 'row'; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; padding-top: 15px;"
+              >
+              <div style="width: 225px;">
+                <!-- <label class="font-weight-bold mb-0">
+                Document Storage Location:<span
+                      *ngIf="
+                        BoreholedocumentProcessingForm.controls[
+                          'docPhysicalLocationText'
+                        ].hasError('required')
+                      "
+                style="color:red"
+                >*</span
+                >
+              </label> -->
+              <!-- <input
+              type="text"
+              formControlName="docPhysicalLocationText"
+              id="docPhysicalLocationText"
+              min="1"
+              placeholder="Document Storage Location"
+              class="form-control"
+              maxlength="10"
+              #DocumentProcessingLocation
+              style="width: 100%;"
+              /> -->
+              <app-dropdown
+                [optionConfig]="documentStorageLocationConfig"
+                style="width: 100%;"
+                id="docPhysicalLocationText"
+                formControlName="docPhysicalLocationText"
+              ></app-dropdown>
+              @if (
+                formSubmitStatus &&
+                !BoreholedocumentProcessingForm.get(
+                'docPhysicalLocationText'
+                ).value
+                ) {
+                <div
+                  class="col-md-12 col-sm-12 text-danger"
+                  >
+                  *Document Storage Location
+                  {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+
+            <div style="width: 225px;">
+              <app-dropdown
+                [optionConfig]="appConstant.documentConditionConfig"
+                style="width: 100%;"
+                id="conditionCode"
+                formControlName="conditionCode"
+              ></app-dropdown>
+            </div>
+
+            <div style="width: 225px;">
+              <label class="font-weight-bold mb-0"> Checked By </label
+                >@if (enabledField) {
+                <span style="color:red">*</span>
+              }
+              <input
+                type="text"
+                class="form-control"
+                formControlName="docVerifiedBy"
+                name="docVerifiedBy"
+                    (keydown)="
+                      handleAutosuggestKeypress($event, 'docVerifiedBy')
+                    "
+                />
+              <div
+                style="position: absolute; display: inline-block; background-color: white; z-index: 999;"
+                >
+                @for (item of filteredValues1; track item; let i = $index) {
+                  @if (i < MAX_AUTOSUGGEST_RESULTS) {
+                    @if (i == autoSuggestCursorIndex) {
+                      <div
+                        style="background-color: #007bff; color: white; padding: 10px; border: solid #cccccc 1px; cursor: pointer"
+                        (click)="setProcessedBy(item, 'docVerifiedBy')"
+                        (mouseover)="handleAutosuggestMouseover($event, i)"
+                        >
+                        {{ item }}
+                      </div>
+                    }
+                    @if (i != autoSuggestCursorIndex) {
+                      <div
+                        style="background-color: white; color: black; padding: 10px; border: solid #cccccc 1px; cursor: pointer"
+                        (click)="setProcessedBy(item, 'docVerifiedBy')"
+                        (mouseover)="handleAutosuggestMouseover($event, i)"
+                        >
+                        {{ item }}
+                      </div>
+                    }
+                  }
+                }
+              </div>
+              @if (
+                formSubmitStatus &&
+                enabledField &&
+                (this.BoreholedocumentProcessingForm.get('docVerifiedBy')
+                .value == '' ||
+                this.BoreholedocumentProcessingForm.get('docVerifiedBy')
+                .value == null)
+                ) {
+                <div
+                  class="text-danger"
+                  >
+                  *Checked By {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-sm-12" style="padding-top: 15px;">
+            <div style="width: 225px;">
+              <label class="font-weight-bold mb-0">Checked On</label>
+              @if (
+                BoreholedocumentProcessingForm.controls[
+                'docVerifiedDate'
+                ].hasError('required') || enabledField
+                ) {
+                <span
+                  style="color:red"
+                  >*</span
+                  >
+                }                
+                <input
+                  type="date"
+                  class="form-control"
+                  formControlName="docVerifiedDate"
+                  (change)="onVerifiedDateChange($event.target.value)"
+                  title="{{ appConstant.dateFormatTip }}"
+                />
+                @if (
+                  formSubmitStatus &&
+                  enabledField &&
+                  !BoreholedocumentProcessingForm.get('docVerifiedDate')
+                  .value
+                  ) {
+                  <div
+                    class="text-danger"
+                    >
+                    *Checked On {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div
+              class="col-sm-12"
+              style="display: flex; flex-direction: 'row'; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; padding-top: 15px;"
+              >
+              <div style="width: 225px;">
+                <div
+                  class="custom-control custom-checkbox custom-control-inline"
+                  >
+                  <input
+                    type="checkbox"
+                    formControlName="duplicateCheckInd"
+                    min="1"
+                    maxlength="30"
+                    id="duplicateCheckInd"
+                    class="custom-control-input"
+                    style="width: 100%;"
+                    (change)="activateField()"
+                    />
+                  <label
+                    class="custom-control-label pt-1 font-weight-bold"
+                    for="duplicateCheckInd"
+                    >Checked for Duplicates</label
+                    >
+                  </div>
+                </div>
+
+                <div style="width: 225px;">
+                  <div
+                    class="custom-control custom-checkbox custom-control-inline"
+                    >
+                    <input
+                      name="documentDiscarded"
+                      id="documentDiscarded"
+                      type="checkbox"
+                      formControlName="documentDiscardedInd"
+                      class="custom-control-input"
+                      style="width: 100%;"
+                      />
+                    <label
+                      class="custom-control-label pt-1 font-weight-bold"
+                      for="documentDiscarded"
+                      >Documents Discarded</label
+                      >
+                    </div>
+                  </div>
+
+                  <div style="width: 225px;">
+                    <div
+                      class="custom-control custom-checkbox custom-control-inline"
+                      >
+                      <input
+                        name="multipleRecords"
+                        id="multipleRecords"
+                        type="checkbox"
+                        formControlName="multipleRecordInd"
+                        class="custom-control-input"
+                        style="width: 100%;"
+                        />
+                      <label
+                        class="custom-control-label pt-1 font-weight-bold"
+                        for="multipleRecords"
+                        >Multiple Records</label
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="col-sm-12"
+                    style="display: flex; flex-direction: 'row'; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; padding-top: 15px;"
+                    >
+                    <div style="width: 100%;">
+                      <label class="font-weight-bold mb-0">Comments:</label>
+                      <textarea
+                        type="text"
+                        formControlName="commentText"
+                        id="commentText"
+                        min="1"
+                        maxlength="255"
+                        placeholder="Comments"
+                        class="form-control mr-2"
+                        rows="4"
+                      ></textarea>
+                    </div>
+                  </div>
+                  <div
+                    class="text-danger"
+                    style="width: 100%; white-space: pre-wrap"
+                    >
+                    {{ dateError }}
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-dismiss="modal"
+              aria-label="Close"
+              appDebounceClick
+              (debounceClick)="savedocProcessingDetail()"
+              [debounceTime]="0"
+              >
+              Save
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-dismiss="modal"
+              aria-label="Close"
+              #closeModal
+              (click)="formSubmitStatus = false; createForm(); clearform()"
+              >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,72 @@
+export interface BoreholeDescriptionDetailsModel {
+  WellNumber: string;
+  WellName: string;
+  ProjectSampleIDText: string;
+  selectedRockTypes: string;
+  selectedStartInterval: any;
+  selectedEndInterval: string;
+  UscsText: string;
+  BoxIncluded: string;
+  selectedColorRangeFrom: string;
+  selectedColorRangeFromKey: string;
+  selectedColorRangeTo: string;
+  selectedColorRangeToKey: string;
+  OverallMunsellText: string;
+  PorosityText: string;
+
+  selectedRockTypesA: string;
+  selectedRockTypesB: string;
+  selectedRockTypesC: string;
+  selectedColorRangeToDisplay: string;
+  selectedSizeModeSand: string;
+  selectedSizeRangeFromSand: string;
+  selectedSizeRangeToSand: string;
+  selectedSphericitySand: string;
+  selectedRoundnessFromSand: string;
+  selectedRoundnessToSand: string;
+  selectedColorRangeFromDisplay: string;
+  selectedLimestoneRockTypesA: string;
+  selectedLimestoneRockTypesB: string;
+  selectedLimestoneRockTypesC: string;
+
+  selectedGrainsText: string;
+  selectedSizeModeLimestone: string;
+  selectedSizeRangeFromLimestone: string;
+  selectedSizeRangeToLimestone: string;
+  selectedAlterationDolomite: string;
+  selectedCrystallinityDolomite: string;
+  selectedSizeModeDolomite: string;
+  selectedSizeRangeFromDolomite: string;
+  selectedSizeRangeToDolomite: string;
+  selectedInduration: string;
+
+  selectedCementTypeA: string;
+  selectedCementTypeB: string;
+  selectedCementTypeC: string;
+
+  sedimentaryStructureList: string;
+  selectedAccessoryMinerals: string;
+  selectedAccessoryMineralsKey: string;
+  selectedAccessoryMineralsText: string;
+  PercentageMineralsText: string;
+  fillTraceMaterial: boolean;
+  fillTraceMaterialstr: string;
+  SelectedotherFeatures: any[];
+  SelectedgeneralFossils: any[];
+  SelectedSedimentaryStructure: any[];
+  selectedIndexFossilData: string;
+  selectedIndexFossilDataKey;
+  IndexFossilsIdentifiedText: string;
+  CommentsText: string;
+  isBhVerified: string;
+  descrCementAssocKey: string;
+  descrColorAssocKey: string;
+  descrPorosityAssocKey: string;
+  descrGrnSizeAssocKey: string;
+  descrSedStrAssocKey: string;
+  descrMineralAssocKey: string;
+  descrFeatureAssocKey: string;
+  descrFossilAssocKey: string;
+  indexFossilAssocKey: string;
+  descrLmsTypeAssocKey: string;
+}

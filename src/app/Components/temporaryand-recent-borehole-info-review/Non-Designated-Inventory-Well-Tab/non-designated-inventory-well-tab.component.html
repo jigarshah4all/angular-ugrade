@@ -1,0 +1,699 @@
+<div class="container-fluid">
+  <div class="clearfix pb-2 mt-3">
+    <div class="row">
+      <div class="col-sm-9">
+        <div class="row">
+          <div class="col-sm-2 pr-0">
+            <div class="form-group">
+              <label class="font-weight-bold mb-0">Well Name:</label>
+              <input
+                type="text"
+                min="1"
+                placeholder="Well Name"
+                class="form-control mr-2"
+                maxlength="30"
+                [(ngModel)]="srchText"
+                #wellName
+                (keyup.enter)="getNonDesignatedInventoryWell()"
+                />
+            </div>
+          </div>
+          <div class="col-sm-2 pr-0">
+            <div class="form-group">
+              <!-- <app-dropdown
+              [optionConfig]="appConstant.CountyConfig"
+              [(ngModel)]="selectedCounty"
+            ></app-dropdown> -->
+            <label class="font-weight-bold mb-0">County:</label>
+            <select class="form-control" [(ngModel)]="selectedCounty">
+              <option [value]="-1">Please Select</option>
+              @for (item of countyOptions; track item) {
+                <option [value]="item.id">{{
+                  item.displayName
+                }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="col-sm-2 pr-0">
+          <div class="form-group">
+            <label class="font-weight-bold mb-0">
+              Delivery Date From:
+            </label>
+            <my-date-picker
+              (dateChanged)="onStartDate($event)"
+              [options]="appConstant.globaldatePickerConfig"
+              [(ngModel)]="startDateModel"
+              style="width: 100%;"
+              [title]="appConstant.dateFormatTip"
+            ></my-date-picker>
+          </div>
+        </div>
+        <div class="col-sm-2 pr-0">
+          <div class="form-group">
+            <label class="font-weight-bold mb-0">
+              Delivery Date To:
+            </label>
+            <my-date-picker
+              (dateChanged)="onEndDate($event)"
+              [options]="appConstant.globaldatePickerConfig"
+              [(ngModel)]="endDateModel"
+              style="width: 100%;"
+              [title]="appConstant.dateFormatTip"
+            ></my-date-picker>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <div
+    class="col-sm-6"
+    style="display: flex; align-items: center; justify-content: flex-end;"
+    >
+    <div class="d-flex  justify-content-end">
+      <button
+        class="btn btn-sm btn-primary mr-2"
+        data-toggle="modal"
+        data-dismiss="modal"
+        aria-label="Close"
+        data-target="#okcancelNDOkConfirmModal"
+        data-keyboard="false"
+        >
+        Export to Excel
+      </button>
+      <button
+        class="btn btn-sm btn-primary"
+        appDebounceClick
+        (debounceClick)="getPDF()"
+        [debounceTime]="3000"
+        >
+        Export to PDF
+      </button>
+    </div>
+  </div> -->
+</div>
+<!-- <div class="row">
+<div class="col-sm-8">
+  <div style="display: flex; align-items: center;">
+    <div>
+      <button
+        class="btn btn-primary btn-sm mr-1"
+        (click)="getNonDesignatedInventoryWell()"
+        >
+        Filter
+      </button>
+    </div>
+    <div style="padding-left: 10px;">
+      <button class="btn btn-sm btn-primary mr-2" (click)="clearFilter()">
+        Clear
+      </button>
+    </div>
+  </div>
+</div>
+</div> -->
+
+<div class="row">
+  <div class="col-sm-8">
+    <div style="display: flex; align-items: center;">
+      <div>
+        <button
+          class="btn btn-primary btn-sm"
+          (click)="getNonDesignatedInventoryWell()"
+          >
+          Filter
+        </button>
+      </div>
+      <div style="padding-left: 20px;">
+        <button class="btn btn-sm btn-primary mr-2" (click)="clearFilter()">
+          Clear
+        </button>
+      </div>
+    </div>
+  </div>
+  <div
+    class="col-sm-4"
+    style="display: flex; align-items: center; justify-content: flex-end;"
+    >
+    <div class="clearfix">
+      @if (canAdd) {
+        <button
+          class="btn btn-primary btn-sm float-right"
+          data-toggle="modal"
+          data-target="#nonDesignatedSampleProcessingVerifyDesignationModal"
+          data-backdrop="static"
+          data-keyboard="false"
+          (click)="loadInViewOrEdit(false)"
+          >
+          Add New Delivery
+        </button>
+      }
+    </div>
+  </div>
+</div>
+</div>
+<div class="table-response">
+  <table class="table table-striped table-bordered">
+    <thead>
+      <tr>
+        <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'delivery' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'delivery' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'delivery';
+              getNonDesignatedInventoryWell()
+            "
+          >
+          Delivery
+        </th>
+        <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'wellName' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'wellName' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'wellName';
+              getNonDesignatedInventoryWell()
+            "
+          >
+          Well Name
+        </th>
+        <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'county' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'county' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'county';
+              getNonDesignatedInventoryWell()
+            "
+          >
+          County
+        </th>
+        <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'permitNbr' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'permitNbr' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'permitNbr';
+              getNonDesignatedInventoryWell()
+            "
+          >
+          Permit Number
+        </th>
+        <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'drillerName' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'drillerName' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'drillerName';
+              getNonDesignatedInventoryWell()
+            "
+          >
+          Driller Company/Agency
+        </th>
+        <th
+            class="table-th {{
+              'sort-' + (orderByItem == 'type' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'type' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'type';
+              getNonDesignatedInventoryWell()
+            "
+          >
+          Borehole Type
+        </th>
+        <th
+            class="table-th {{
+              'sort-' + (orderByItem == 'drillYear' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'drillYear' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'drillYear';
+              getNonDesignatedInventoryWell()
+            "
+          >
+          Drill Year
+        </th>
+        <th
+            class="table-th {{
+              'sort-' + (orderByItem == 'locationAvailable' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'locationAvailable' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'locationAvailable';
+              getNonDesignatedInventoryWell()
+            "
+          >
+          Location
+        </th>
+        <th class="table-th">Action(s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (inventoryWellList.length) {
+        @for (inventoryWell of inventoryWellList; track inventoryWell; let i = $index) {
+          <tr>
+            <td>{{ inventoryWell.delivery }}</td>
+            <td>{{ inventoryWell.wellName }}</td>
+            <td>{{ inventoryWell.locationInfo }}</td>
+            <td>{{ inventoryWell.permitNbr }}</td>
+            <td>{{ inventoryWell.drillerName }}</td>
+            <td>{{ inventoryWell.type }}</td>
+            <td>{{ inventoryWell.drillYearNbr }}</td>
+            @if (inventoryWell.longLatInd == 'Yes') {
+              <td>
+                <i class="fa fa-check"></i>
+              </td>
+            }
+            @if (inventoryWell.longLatInd != 'Yes') {
+              <td></td>
+            }
+            <td class="no-wrap">
+              <button
+                (click)="loadInViewOrEdit(true)"
+                class="btn btn-sm btn-default bg-transparent"
+                tooltip="View - Non Designated Inventory Well Information"
+                routerLink="/TemporaryBoreholeInforamation/sampleProcessing/{{
+                  inventoryWell.stgBhIndexKey
+                }}"
+                >
+                <i class="fa fa-file-text-o"></i>
+              </button>
+              <button
+                (click)="loadInViewOrEdit(false)"
+                class="btn btn-sm btn-default bg-transparent"
+                tooltip="Edit - Non Designated Inventory Well Information"
+                routerLink="/TemporaryBoreholeInforamation/sampleProcessing/{{
+                  inventoryWell.stgBhIndexKey
+                }}"
+                >
+                <i class="fa fa-edit"></i>
+              </button>
+              <button
+                class="btn btn-sm btn-default bg-transparent"
+                tooltip="Compare"
+                data-toggle="modal"
+                data-target="#compareModal"
+                data-backdrop="static"
+                data-keyboard="false"
+                (click)="chooseComparison(inventoryWell)"
+                >
+                <i class="fa fa-clone text-orange"></i>
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-default bg-transparent"
+                data-target="#reassignConfirmModal"
+                data-toggle="modal"
+                data-backdrop="static"
+                data-keyboard="false"
+                tooltip="Reassign Inventory Well"
+                                (click)="
+                                  assignInventoryWellNumber(inventoryWell.stgBhIndexKey)
+                                "
+                >
+                <i class="fa fa-random text-light-blue"></i>
+              </button>
+              @if (role && (role.toUpperCase() === 'DB ADMINISTRATOR')) {
+                <div>
+                  <button
+                    data-target="#DeleteConfirmModal"
+                    data-toggle="modal"
+                    data-backdrop="static"
+                    data-keyboard="false"
+                    (click)="deleteInvWellInfo(inventoryWell)"
+                    class="btn btn-sm btn-default bg-transparent"
+                    tooltip="Delete"
+                    >
+                    <i class="fa fa-trash"></i>
+                  </button>
+                </div>
+              }
+            </td>
+          </tr>
+        }
+      } @else {
+        <tr>
+          <td class="text-center" colspan="9">
+            {{ appConstant.NoDataFoundMsg }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <div class="row mb-2">
+    <div class="col-md-12 col-sm-12 float-right pr-5 mr-5">
+      <span class="float-right font-weight-bold">
+        Total Records: {{ totalItems }}
+      </span>
+    </div>
+  </div>
+  @if (parseInt(totalItems) > parseInt(appConstant.recordsPerPage)) {
+    <pagination
+      [totalItems]="totalItems"
+      [itemsPerPage]="appConstant.recordsPerPage"
+      [(ngModel)]="page"
+      (pageChanged)="page = $event.page; getNonDesignatedInventoryWell(true)"
+      [maxSize]="10"
+      [boundaryLinks]="true"
+      previousText="&lsaquo;"
+      nextText="&rsaquo;"
+      firstText="&laquo;"
+      lastText="&raquo;"
+    ></pagination>
+  }
+  <div class="clearfix mb-2">
+    @if (canAdd) {
+      <button
+        class="btn btn-primary btn-sm float-right"
+        data-toggle="modal"
+        data-target="#nonDesignatedSampleProcessingVerifyDesignationModal"
+        data-backdrop="static"
+        data-keyboard="false"
+        (click)="loadInViewOrEdit(false)"
+        >
+        Add New Delivery
+      </button>
+    }
+  </div>
+</div>
+</div>
+<app-confirmation-yes-no
+  [ID]="'inventoryWellNoAssign'"
+  [message]="'Do you want to assign w number?'"
+  (onYes)="saveInventoryWell()"
+></app-confirmation-yes-no>
+
+<div
+  class="modal bd-example-modal-lg fade"
+  id="compareModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="compareModal"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog " role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="compareModalLabel">
+          Borehole Correlation
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          #closeCompareModal
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div>
+          Please enter the Well Number
+          <input type="radio" value="w" [(ngModel)]="comparisonType" />W Number
+          <input type="radio" value="wgi" [(ngModel)]="comparisonType" />wgi
+          Number
+          <br />
+          <input
+            class="form-control"
+            type="number"
+            [(ngModel)]="comparisonWellNumber"
+            />
+          @if (!wellExists) {
+            <div class="text-danger">Well does not exist</div>
+          }
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-sm btn-primary"
+          appDebounceClick
+          (debounceClick)="generateComparison()"
+          [debounceTime]="0"
+          >
+          Compare
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm  btn-default"
+          data-dismiss="modal"
+          aria-label="Close"
+          #closeThis
+          (click)="resetModalData()"
+          >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div
+  class="modal fade"
+  id="deleteInvWellModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="createModal"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body text-secondary">
+        Are you sure you want to delete the record?
+      </div>
+      <div class="modal-footer pt-0" style="border-top: 0px;">
+        <button
+          class="btn btn-xs btn-primary"
+          style="background-color:rgba(58, 121, 224, 1); border: 0px;width: 80px;"
+          (click)="deleteInvWellInfoRecord()"
+          >
+          <span style="font-size:12px;">OK</span>
+        </button>
+        <button
+          class="btn btn-xs btn-default"
+          style="width:80px; height: 36px; border-color:#D5DBDB;"
+          (click)="stopDelInvWellInfoRecord()"
+          >
+          <span style="font-size:12px; color: rgba(58, 121, 224, 1)"
+            >Cancel</span
+            >
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-ok-confirm-modal
+    [ID]="'okcancelND'"
+    [message]="'Are you sure you want to save this file?'"
+    (onOkEvent)="getExcel()"
+  ></app-ok-confirm-modal>
+  <app-verify-borehole-designation-modal
+    [Id]="'nonDesignatedSampleProcessing'"
+    [screenName]="'sampleProcessing'"
+    [message]="'Does the well have a Designation (i.e. W-16000)?'"
+    [txtBoxMessage]="'Please Enter the Well Designation (i.e. W-16000)'"
+  ></app-verify-borehole-designation-modal>
+  <div
+    class="modal bd-example-modal-lg fade"
+    id="reassignConfirmModal"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="reassignConfirmLabel"
+    aria-hidden="true"
+    >
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="reassignConfirmLabel">
+            Reassign Confirmation
+          </h5>
+          <button
+            type="button"
+            class="close"
+            data-dismiss="modal"
+            aria-label="Close"
+            >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure you want to reassign this delivery to an existing well (and delete the current well record associated with it)?</p>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-sm btn-primary"
+            data-dismiss="modal"
+            data-target="#reassignWellType"
+            data-toggle="modal"
+            data-backdrop="static"
+            data-keyboard="false"
+            >
+            Yes
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm  btn-default"
+            data-dismiss="modal"
+            aria-label="Close"
+            >
+            No
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="modal bd-example-modal-lg fade"
+    id="reassignWellType"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="reassignWellTypeLabel"
+    aria-hidden="true"
+    >
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="reassignWellTypeLabel">
+            Reassign Confirmation
+          </h5>
+          <button
+            type="button"
+            class="close"
+            data-dismiss="modal"
+            aria-label="Close"
+            >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>Well Designation</p>
+          <div class="row m-1 text-center">
+            <div class="custom-control custom-radio mr-3 pt-1">
+              <input
+                id="W"
+                type="radio"
+                value="W"
+                class="custom-control-input"
+                [(ngModel)]="wellDesignation"
+                />
+              <label class="custom-control-label pt-1" for="W">W Number</label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-sm btn-primary"
+            data-dismiss="modal"
+            data-target="#reassignmentModal2"
+            data-toggle="modal"
+            data-backdrop="static"
+            data-keyboard="false"
+            >
+            Next
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm  btn-default"
+            data-dismiss="modal"
+            aria-label="Close"
+            >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="modal bd-example-modal-lg fade"
+    id="reassignmentModal2"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="reassignmentModalLabel"
+    aria-hidden="true"
+    >
+    <div class="modal-dialog " role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="reassignmentModalLabel">Reassign Well</h5>
+          <button
+            type="button"
+            class="close"
+            data-dismiss="modal"
+            aria-label="Close"
+            #closeReassignmentModal
+            >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          Please enter the {{ wellDesignation }} number of well you wish to
+          reassign this delivery to.
+          <div class="input-group">
+            <div class="input-group-addon pt-2 pl-1 pr-1">
+              {{ wellDesignation }}-
+            </div>
+            <input
+              type="number"
+              class="form-control"
+              [(ngModel)]="reassignmentDesignation"
+              />
+          </div>
+          @if (
+            (reassignmentDesignation == '' ||
+            reassignmentDesignation == null) &&
+            reassignmentModalSubmit
+            ) {
+            <span
+              class="pl-3 ml-2 text-danger"
+              >Well No Invalid</span
+              >
+            }
+          </div>
+          <div class="modal-footer justify-content-between pt-1">
+            <div>
+              <button
+                aria-label="Close"
+                class="btn btn-sm btn-primary"
+                data-dismiss="modal"
+                appDebounceClick
+                (debounceClick)="reassignNumber()"
+                [debounceTime]="0"
+                type="button"
+                >
+                Reassign
+              </button>
+              <button
+                aria-label="Close"
+                class="btn btn-sm btn-primary"
+                type="button"
+                data-dismiss="modal"
+                #CancelReassignmentModal
+                >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

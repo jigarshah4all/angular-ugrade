@@ -1,0 +1,75 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12 col-sm-12 p-0">
+      <div class="card">
+        <div class="card-body">
+          <fieldset class="scheduler-border">
+            <legend class="scheduler-border font-weight-bold">
+              Borehole Sample Processing
+            </legend>
+            <div class="control-group mt-3">
+              <div class="row">
+                <div class="col-sm-12 col-md-12">
+                  <ul
+                    class="nav nav-tabs nav-justified"
+                    id="boreholeInfoTab"
+                    role="tablist"
+                  >
+                    <li>
+                      <a
+                        class="nav-link font-weight-bold"
+                        [ngClass] = "{'active show':activetab == 'Designated-Inventory-Well-tab'}"
+                        id="Designated-Inventory-Well-tab"
+                        data-toggle="tab"
+                        href="#Designated-Inventory-Well"
+                        role="tab"
+                        aria-controls="Designated-Inventory-Well"
+                        aria-selected="true"
+                        (click) = "setActiveTab('Designated-Inventory-Well-tab','boreholes')"
+                        >Designated Inventory Wells</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        class="nav-link font-weight-bold"
+                        [ngClass] = "{'active show':activetab == 'Non-Designated-Inventory-Well-tab'}"
+                        id="Non-Designated-Inventory-Well-tab"
+                        data-toggle="tab"
+                        href="#Non-Designated-Inventory-Well"
+                        role="tab"
+                        aria-controls="Non-Designated-Inventory-Well-tab"
+                        aria-selected="true"
+                        (click)="setActiveTab('Non-Designated-Inventory-Well-tab','boreholes')"
+                        >Non-Designated Inventory Wells</a
+                      >
+                    </li>
+                  </ul>
+                  <div class="tab-content border border-primary" id="boretab">
+                    <div
+                      class="tab-pane fade"
+                      [ngClass] = "{'active show':activetab == 'Designated-Inventory-Well-tab'}"
+                      id="Designated-Inventory-Well"
+                      role="tabpanel"
+                      aria-labelledby="Designated-Inventory-Well-tab"
+                    >
+                      <app-designated-inventory-well-tab></app-designated-inventory-well-tab>
+                    </div>
+                    <div
+                      class="tab-pane fade"
+                      [ngClass] = "{'active show':activetab == 'Non-Designated-Inventory-Well-tab'}"
+                      id="Non-Designated-Inventory-Well"
+                      role="tabpanel"
+                      aria-labelledby="Non-Designated-Inventory-Well-tab"
+                    >
+                      <app-non-designated-inventory-well-tab></app-non-designated-inventory-well-tab>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

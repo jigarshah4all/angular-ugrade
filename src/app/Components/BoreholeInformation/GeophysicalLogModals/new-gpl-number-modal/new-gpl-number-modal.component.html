@@ -1,0 +1,53 @@
+<div
+  class="modal fade"
+  id="newGplNumberModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="newGplNumberModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="newGplNumberModalLabel">
+          New GPL Number Modal
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>
+          The new document will use the next log designation of
+          <b>{{ newGplNumber }}</b
+          >. Would you like to continue?
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-sm btn-primary"
+          data-toggle="modal"
+          data-backdrop="static"
+          data-keyboard="false"
+          data-target="#addGplCountyModal"
+        >
+          Yes
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm btn-primary"
+          data-dismiss="modal"
+        >
+          No
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<app-geophysical-document-modal-popup></app-geophysical-document-modal-popup>

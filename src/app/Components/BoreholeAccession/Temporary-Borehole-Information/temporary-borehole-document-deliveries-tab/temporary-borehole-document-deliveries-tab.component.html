@@ -1,0 +1,660 @@
+<div
+  class="container-fluid"
+  style="padding: 10px;"
+  (click)="handleClick($event)"
+  (mousemove)="handleMouseMove($event)"
+  >
+  <h4 class="mr-3">
+    Borehole Document Deliveries
+  </h4>
+  @if (formSubmitStatus && records.length == 0) {
+    <div
+      class="validation-summary text-danger"
+      >
+      You must add at least one delivery
+    </div>
+  }
+
+  @if (records.length > 0) {
+    <div class="table-response mt-1">
+      <table class="table table-striped table-bordered">
+        <thead>
+          <tr>
+            <th class="table-th">Delivery</th>
+            <th class="table-th">Type</th>
+            <th class="table-th">Start Date</th>
+            <th class="table-th">Finish Date</th>
+            <th class="table-th">Comments</th>
+            <th class="table-th">Action(s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (record of records; track record) {
+            <tr>
+              <td>{{ record.sampleReceivedDate }}</td>
+              <td>{{ record.docTypeName }}</td>
+              <td>{{ record.processBeginDate }}</td>
+              <td>{{ record.processEndDate }}</td>
+              <td>{{ record.commentText }}</td>
+              <td>
+                <button
+                  (click)="beginEdit(record)"
+                  class="btn btn-sm btn-default bg-transparent"
+                  tooltip="Edit Info"
+                  >
+                  <i class="fa fa-edit"></i>
+                </button>
+                <button
+                  data-target="#deliveryDelete"
+                  data-toggle="modal"
+                  data-backdrop="static"
+                  data-keyboard="false"
+                  (click)="setDeletingRecord(record)"
+                  class="btn btn-sm btn-default bg-transparent"
+                  tooltip="Delete Info"
+                  >
+                  <i class="fa fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <!-- <pagination
+      [totalItems]="totalItems"
+      pageBtnClass="btn btn-link"
+      [itemsPerPage]="appConstant.recordsPerPage"
+      (pageChanged)="pageChanged($event)"
+      [maxSize]="10"
+    ></pagination> -->
+  </div>
+}
+@if (records.length == 0) {
+  <div>
+    No Borehole Sample records are available currently
+  </div>
+}
+<div class="clearfix mb-2">
+  @if (canAdd) {
+    <button
+      class="btn btn-primary btn-sm float-right"
+      #btnSampleProcessing
+      data-toggle="modal"
+      data-target="#createModal"
+      data-backdrop="static"
+      data-keyboard="false"
+      (click)="documentFormatChange()"
+      >
+      Add New Delivery
+    </button>
+  }
+</div>
+
+<div class="clearfix mt-3">
+  <span class="float-right">
+    @if (service.wellTypeKey != 0) {
+      <button
+        class="btn btn-primary btn-sm"
+        appDebounceClick
+        (debounceClick)="updateDeliveriesTab()"
+        [debounceTime]="0"
+        >
+        Update
+      </button>
+    }
+    @if (service.wellTypeKey == 0) {
+      <button
+        class="btn btn-primary btn-sm"
+        appDebounceClick
+        (debounceClick)="updateDeliveriesTab()"
+        [debounceTime]="0"
+        >
+        Add
+      </button>
+    }
+    <button
+      class="btn btn-primary btn-sm"
+      (click)="goBack(); location.back()"
+      >
+      Cancel
+    </button>
+  </span>
+</div>
+
+<div
+  class="modal bd-example-modal-lg fade"
+  id="createModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="createModal"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editModalLabel">
+          Borehole Document - Delivery Details
+        </h5>
+        <button
+          type="button"
+          class="close"
+          aria-label="Close"
+          (click)="stopNewRecord()"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="color: red; white-space: pre-wrap">{{ errorMessage }}</p>
+        <div class="container-fluid">
+          <div class="row">
+            <div
+              class="col-sm-12"
+              style="display: flex; flex-direction: 'row'; align-items: flex-end; justify-content: space-between; flex-wrap: wrap;"
+              >
+              <div style="width: 225px;">
+                <b class="mb-0">Delivered On:</b
+                  ><span style="color:red">*</span>                 
+                  <input
+                    type="date"
+                    class="form-control"
+                    [(ngModel)]="newRecord.sampleReceivedDate"
+                    [max]="today"
+                    (change)="onDeliveredDateChange($event)"
+                    title="{{ appConstant.dateFormatTip }}"
+                  />
+                  @if (
+                    (isSave && newRecord.sampleReceivedDate == '') ||
+                    newRecord.sampleReceivedDate == null
+                    ) {
+                    <div
+                      class="col-md-12 col-sm-12 text-danger"
+                      >
+                      *Delivered On {{ appConstant.requiredFieldErrorMsg }}
+                      {{ appConstant.isInvalidDate }}
+                    </div>
+                  }
+                </div>
+
+                <div style="width: 225px;">
+                  <label class="font-weight-bold mb-0"
+                    >Processing Started On:</label
+                    ><span style="color:red">*</span>                    
+                    <input
+                      type="date"
+                      class="form-control"
+                      [(ngModel)]="newRecord.processBeginDate"
+                      [max]="today"
+                      (change)="onStartDateChanged($event)"
+                      title="{{ appConstant.dateFormatTip }}"
+                    />
+                    @if (
+                      isSave &&
+                      (newRecord.processBeginDate == '' ||
+                      newRecord.processBeginDate == null)
+                      ) {
+                      <div
+                        class="col-md-12 col-sm-12 text-danger"
+                        >
+                        *Processing Started On
+                        {{ appConstant.requiredFieldErrorMsg }}
+                        {{ appConstant.isInvalidDate }}
+                      </div>
+                    }
+                  </div>
+
+                  <div style="width: 225px;">
+                    <label class="font-weight-bold mb-0"
+                      >Processing Finished On:
+                    </label>                    
+                    <input
+                      type="date"
+                      class="form-control"
+                      [(ngModel)]="newRecord.processEndDate"
+                      [min]="minEndDate"
+                      [max]="today"
+                      (change)="onFinishedDateChanged($event)"
+                      title="{{ appConstant.dateFormatTip }}"
+                    />
+                    @if (!validateProcessFinishOn) {
+                      <div
+                        class="col-md-12 col-sm-12 text-danger"
+                        >
+                        *Processing Finished On is Invalid
+                      </div>
+                    }
+                    <!-- <div
+                    class="col-md-12 col-sm-12 text-danger"
+                    *ngIf="
+                      isSave &&
+                      (newRecord.processEndDate == '' ||
+                        newRecord.processEndDate == null)
+                    "
+                    >
+                    *Processing Finished On
+                    {{ appConstant.requiredFieldErrorMsg }}
+                  </div> -->
+                </div>
+              </div>
+              <div
+                class="col-sm-12"
+                style="display: flex; flex-direction: 'row'; align-items: flex-end; justify-content: space-between; flex-wrap: wrap;"
+                >
+                <!-- <div style="width: 225px;">
+                <label class="font-weight-bold mb-0">Processed By:</label
+                  ><span style="color:red">*</span>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="newRecord.processedBy"
+                    style="width: 100%;"
+                    />
+                  <div
+                    class="col-md-12 col-sm-12 text-danger"
+                    *ngIf="isSave && newRecord.processedBy == ''"
+                    >
+                    *Processed By {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                </div> -->
+
+                <div style="width: 225px;">
+                  <label class="font-weight-bold mb-0">Processed By:</label
+                    ><span style="color:red">*</span>
+                    <!-- <div class="input-group" style="display: flex;">
+                    <app-dropdown
+                      [optionConfig]="appConstant.GetgeologistConfig"
+                      [(ngModel)]="newRecord.processedBy"
+                    ></app-dropdown>
+                  </div> -->
+                  <input
+                    type="text"
+                    class="form-control"
+                    style="border: 1px #cccccc solid; padding-left: 10px;"
+                    name="processedBy"
+                    [(ngModel)]="newRecord.processedBy"
+                    (ngModelChange)="
+                      filterValues(newRecord.processedBy, 'processedBy')
+                    "
+                    (keydown)="handleAutosuggestKeypress($event, 'processedBy')"
+                    />
+
+                  <div
+                    style="position: absolute; display: inline-block; background-color: white; z-index: 999;"
+                    >
+                    @for (item of filteredValues; track item; let i = $index) {
+                      @if (i < MAX_AUTOSUGGEST_RESULTS) {
+                        @if (i == autoSuggestCursorIndex) {
+                          <div
+                            style="background-color: #007bff; color: white; padding: 10px; border: solid #cccccc 1px; cursor: pointer"
+                            (click)="setProcessedBy(item, 'processedBy')"
+                            (mouseover)="handleAutosuggestMouseover($event, i)"
+                            >
+                            {{ item }}
+                          </div>
+                        }
+                        @if (i != autoSuggestCursorIndex) {
+                          <div
+                            style="background-color: white; color: black; padding: 10px; border: solid #cccccc 1px; cursor: pointer"
+                            (click)="setProcessedBy(item, 'processedBy')"
+                            (mouseover)="handleAutosuggestMouseover($event, i)"
+                            >
+                            {{ item }}
+                          </div>
+                        }
+                      }
+                    }
+                  </div>
+
+                  @if (isSave && newRecord.processedBy == '') {
+                    <div
+                      class="col-md-12 col-sm-12 text-danger"
+                      >
+                      *Processed By {{ appConstant.requiredFieldErrorMsg }}
+                    </div>
+                  }
+                </div>
+
+                <div style="width: 225px;">
+                  <label class="font-weight-bold mb-0">
+                    Document Type:<span style="color:red">*</span>
+                  </label>
+                  <select
+                    [(ngModel)]="newRecord.docTypeKey"
+                    class="form-control"
+                    id="docTypeKey"
+                    name="docTypeCodeKey"
+                    >
+                    <option selected value="0">Please Select</option>
+                    @for (item of documentTypeList; track item) {
+                      <option
+                        [ngValue]="item.id"
+                        [disabled]="item.activeInd === 'TRUE' ? false : true"
+                        >
+                        {{ item.displayName }}
+                      </option>
+                    }
+                  </select>
+                  @if (
+                    isSave &&
+                    (!newRecord.docTypeKey || newRecord.docTypeKey == 0)
+                    ) {
+                    <div
+                      class="col-md-12 col-sm-12 text-danger"
+                      >
+                      *Document Type {{ appConstant.requiredFieldErrorMsg }}
+                    </div>
+                  }
+                </div>
+
+                <div style="width: 225px;">
+                  <label class="font-weight-bold mb-0">
+                    Document Format:<span style="color:red">*</span>
+                  </label>
+                  <select
+                    class="form-control"
+                    [(ngModel)]="newRecord.documentFormatName"
+                    (change)="documentFormatChange()"
+                    >
+                    <option value="">Please Select</option>
+                    <option value="Paper">Paper</option>
+                    <option value="MultiMedia">Multimedia</option>
+                    <option value="Digital">Digital</option>
+                  </select>
+                  @if (isSave && !newRecord.documentFormatName) {
+                    <div
+                      class="col-md-12 col-sm-12 text-danger"
+                      >
+                      *Document Format {{ appConstant.requiredFieldErrorMsg }}
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div
+                class="col-sm-12"
+                style="display: flex; flex-direction: 'row'; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; padding-top: 15px;"
+                >
+                <div style="width: 225px;">
+                  <!-- <label class="font-weight-bold mb-0">
+                  Document Storage Location:<span style="color:red">*</span>
+                </label>
+                <input
+                  type="text"
+                  [(ngModel)]="newRecord.docPhysicalLocationText"
+                  id="docPhysicalLocationText"
+                  min="1"
+                  placeholder="Document Storage Location"
+                  class="form-control"
+                  maxlength="10"
+                  #DocumentProcessingLocation
+                  /> -->
+                  <app-dropdown
+                    [optionConfig]="documentStorageLocationConfig"
+                    style="width: 100%;"
+                    id="docPhysicalLocationText"
+                    [(ngModel)]="newRecord.docPhysicalLocationText"
+                  ></app-dropdown>
+                  @if (isSave && !newRecord.docPhysicalLocationText) {
+                    <div
+                      class="col-md-12 col-sm-12 text-danger"
+                      >
+                    *Document Storage Location
+                    {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+
+              <div style="width: 225px;">
+                <app-dropdown
+                  [optionConfig]="appConstant.documentConditionConfig"
+                  [(ngModel)]="newRecord.conditionCode"
+                  style="width: 100%;"
+                ></app-dropdown>
+              </div>
+
+              <div style="width: 225px;">
+                <label class="font-weight-bold mb-0"> Checked By </label
+                  >@if (newRecord.duplicateCheckInd) {
+                  <span style="color:red"
+                    >*</span
+                    >
+                  }
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="newRecord.docVerifiedBy"
+                    [disabled]="!newRecord.duplicateCheckInd"
+                    (ngModelChange)="
+                      filterValues(newRecord.docVerifiedBy, 'docVerifiedBy')
+                    "
+                    (keydown)="
+                      handleAutosuggestKeypress($event, 'docVerifiedBy')
+                    "
+                    />
+                  <div
+                    style="position: absolute; display: inline-block; background-color: white; z-index: 999;"
+                    >
+                    @for (item of filteredValues1; track item; let i = $index) {
+                      @if (i < MAX_AUTOSUGGEST_RESULTS) {
+                        @if (i == autoSuggestCursorIndex) {
+                          <div
+                            style="background-color: #007bff; color: white; padding: 10px; border: solid #cccccc 1px; cursor: pointer"
+                            (click)="setProcessedBy(item, 'docVerifiedBy')"
+                            (mouseover)="handleAutosuggestMouseover($event, i)"
+                            >
+                            {{ item }}
+                          </div>
+                        }
+                        @if (i != autoSuggestCursorIndex) {
+                          <div
+                            style="background-color: white; color: black; padding: 10px; border: solid #cccccc 1px; cursor: pointer"
+                            (click)="setProcessedBy(item, 'docVerifiedBy')"
+                            (mouseover)="handleAutosuggestMouseover($event, i)"
+                            >
+                            {{ item }}
+                          </div>
+                        }
+                      }
+                    }
+                  </div>
+                  @if (
+                    isSave &&
+                    (newRecord.docVerifiedBy == '' ||
+                    newRecord.docVerifiedBy == undefined) &&
+                    newRecord.duplicateCheckInd
+                    ) {
+                    <div
+                      class="text-danger"
+                      >
+                      *Checked By {{ appConstant.requiredFieldErrorMsg }}
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="col-sm-12" style="padding-top: 15px;">
+                <div style="width: 225px;">
+                  <label class="font-weight-bold mb-0">Checked On</label
+                    >@if (newRecord.duplicateCheckInd) {
+                    <span style="color:red"
+                      >*</span
+                      >
+                    }                    
+                    <input
+                        type="date"
+                        class="form-control"
+                        [(ngModel)]="newRecord.docVerifiedDate"
+                        [disabled]="!newRecord.duplicateCheckInd"
+                        [max]="today"
+                        title="{{ appConstant.dateFormatTip }}"
+                      />
+                    @if (
+                      isSave &&
+                      (newRecord.docVerifiedDate == '' ||
+                      newRecord.docVerifiedDate == null ||
+                      newRecord.docVerifiedDate == undefined) &&
+                      newRecord.duplicateCheckInd
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        *Checked On {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                  </div>
+                </div>
+
+                <div
+                  class="col-sm-12"
+                  style="display: flex; flex-direction: 'row'; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; padding-top: 15px;"
+                  >
+                  <div style="width: 225px;">
+                    <div
+                      class="custom-control custom-checkbox custom-control-inline"
+                      >
+                      <input
+                        name="chkForDuplicate"
+                        id="chkForDuplicate"
+                        type="checkbox"
+                        class="custom-control-input"
+                        [(ngModel)]="newRecord.duplicateCheckInd"
+                        (checked)="(newRecord.duplicateCheckInd)"
+                        style="width: 100%;"
+                        (change)="activateField()"
+                        />
+                      <label
+                        class="custom-control-label pt-1 font-weight-bold"
+                        for="chkForDuplicate"
+                        >Checked for Duplicates</label
+                        >
+                      </div>
+                    </div>
+
+                    <div style="width: 225px;">
+                      <div
+                        class="custom-control custom-checkbox custom-control-inline"
+                        >
+                        <input
+                          name="documentDiscarded"
+                          id="documentDiscarded"
+                          type="checkbox"
+                          class="custom-control-input"
+                          [(ngModel)]="newRecord.documentDiscardedInd"
+                          (checked)="(newRecord.documentDiscardedInd)"
+                          style="width: 100%;"
+                          />
+                        <label
+                          class="custom-control-label pt-1 font-weight-bold"
+                          for="documentDiscarded"
+                          >Documents Discarded</label
+                          >
+                        </div>
+                      </div>
+
+                      <div style="width: 225px;">
+                        <div
+                          class="custom-control custom-checkbox custom-control-inline"
+                          >
+                          <input
+                            name="multipleRecords"
+                            id="multipleRecords"
+                            type="checkbox"
+                            class="custom-control-input"
+                            [(ngModel)]="newRecord.multipleRecordInd"
+                            (checked)="(newRecord.multipleRecordInd)"
+                            style="width: 100%;"
+                            />
+                          <label
+                            class="custom-control-label pt-1 font-weight-bold"
+                            for="multipleRecords"
+                            >Multiple Records</label
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div
+                        class="col-sm-12"
+                        style="display: flex; flex-direction: 'row'; align-items: flex-end; justify-content: space-around; flex-wrap: wrap; padding-top: 10px;"
+                        >
+                        <div style="width: 100%;">
+                          <label class="font-weight-bold mb-0">Comments</label>
+                          <textarea
+                            type="text"
+                            class="form-control"
+                            [(ngModel)]="newRecord.commentText"
+                            rows="4"
+                          ></textarea>
+                        </div>
+                      </div>
+                      <div
+                        class="text-danger"
+                        style="width: 100%; white-space: pre-wrap"
+                        >
+                        {{ dateError }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn btn-xs btn-default" (click)="stopNewRecord()">
+                    Cancel
+                  </button>
+                  <button class="btn btn-xs btn-primary" (click)="createRecord()">
+                    {{ isNewWell && !editMode ? 'Save' : 'Update' }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal bd-example-modal-lg fade"
+            id="deliveryDelete"
+            tabindex="-1"
+            role="dialog"
+            aria-labelledby="deleteConfirmLabel"
+            aria-hidden="true"
+            >
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="deleteConfirmLabel">
+                    Delete Confirmation
+                  </h5>
+                  <button
+                    type="button"
+                    class="close"
+                    (click)="cancelDeleteRow()"
+                    data-dismiss="modal"
+                    aria-label="Close"
+                    >
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <div class="modal-body">
+                  <p>You are about to delete the record. Do you want to continue?</p>
+                </div>
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-primary"
+                    (click)="deleteRecord()"
+                    data-dismiss="modal"
+                    aria-label="Close"
+                    >
+                    Yes
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm  btn-default"
+                    data-dismiss="modal"
+                    aria-label="Close"
+                    >
+                    No
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>

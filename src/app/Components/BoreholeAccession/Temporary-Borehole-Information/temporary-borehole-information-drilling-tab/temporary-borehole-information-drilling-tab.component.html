@@ -1,0 +1,546 @@
+<fieldset [disabled]="loadInViewOrEdit ? true : null">
+  @if (service.inventoryWellData) {
+    <div class="container-fluid mb-3">
+      <h4 class="mt-3">
+        Drilling Information
+      </h4>
+      <div class="row mt-3">
+        <div class="col-md-12 col-sm-12">
+          <div class="row mt-3">
+            <div class="col-md-3 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Drill Completion Date:
+              </div>
+              <div class="col-md-12 col-sm-12">
+                @if (loadInViewOrEdit) {
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="service.inventoryWellData.drillingTab.drillDisplayDate"
+                    />
+                } @else {
+                  <my-date-picker
+                    [(options)]="DatePickerOptionsStartedOn"
+                    [(ngModel)]="service.inventoryWellData.drillingTab.drillDate"
+                    (dateChanged)="ondrillDateChanged($event)"
+                    [title]="appConstant.dateFormatTip"
+                  ></my-date-picker>
+                }
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold pl-0 pr-0">
+                Completion Year:
+              </div>
+              <div class="col-md-12 col-sm-12 pl-0 pr-0">
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="service.inventoryWellData.drillingTab.drillYearNbr"
+                  pattern="^\d{4}$"
+                  />
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold pr-0">
+                Total Depth (ft):
+              </div>
+              <div class="col-md-12 col-sm-12 pr-0">
+                <input
+                  type="number"
+                  class="form-control"
+                [(ngModel)]="
+                  service.inventoryWellData.drillingTab.totalDepthDrilledNbr
+                "
+                  />
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Permit Number:
+              </div>
+              <div class="col-md-12 col-sm-12">
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="service.inventoryWellData.drillingTab.permitNbr"
+                  />
+              </div>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-3 col-sm-12 pt-3">
+              <div
+                class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                >
+                <input
+                  name="drilledByFgs"
+                  id="drilledByFgs"
+                  type="checkbox"
+                [(ngModel)]="
+                  service.inventoryWellData.drillingTab.fgsDrillOpsInd
+                "
+                  class="custom-control-input"
+                  (ngModelChange)="disableDrillCoAndHq($event)"
+                  />
+                <label
+                  class="custom-control-label pt-1  font-weight-bold"
+                  for="drilledByFgs"
+                  >Drilled by FGS</label
+                  >
+                  <!-- //fgsDrillOpsInd -->
+                </div>
+              </div>
+              <div class="col-md-3 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12 font-weight-bold pl-0 pr-0">
+                  Drill Co./Agency:
+                </div>
+                <div class="col-md-12 col-sm-12 input-group pl-0 pr-0">
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="service.inventoryWellData.drillingTab.companyName"
+                    readonly
+                    />
+                  <div class="input-group-btn">
+                    <button
+                      class="btn btn-secondary btn-sm border"
+                      data-toggle="modal"
+                      data-target="#drillingCompanyDetailsModal"
+                      data-backdrop="static"
+                      [disabled]="driledByFgsChk"
+                      data-keyboard="false"
+                      >
+                      <i class="fa fa-table"></i>
+                    </button>
+                  </div>
+                  <div class="input-group-btn">
+                    <button
+                      class="btn btn-light btn-sm"
+                      [disabled]="driledByFgsChk"
+                      (click)="getDrillCompanyDetail('')"
+                      >
+                      <i class="fa fa-close"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-2 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12 font-weight-bold">
+                  Headquarters:
+                </div>
+                <div class="col-md-12 col-sm-12">
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="service.inventoryWellData.drillingTab.headQuarters"
+                    readonly
+                    />
+                </div>
+              </div>
+              <div class="col-md-1 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12">&nbsp;</div>
+                <div class="col-md-12 col-sm-12 font-weight-bold">
+                  And/Or
+                </div>
+              </div>
+              <div class="col-md-3 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12 font-weight-bold">
+                  Driller / Branch / Alt. Co.:
+                </div>
+                <div class="col-md-12 col-sm-12">
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="service.inventoryWellData.drillingTab.drillerName"
+                    />
+                </div>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <!-- <div class="col-md-3 col-sm-12 pt-3">
+              <div
+                class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                >
+                <input
+                  name="openHole"
+                  id="openHole"
+                  type="checkbox"
+                  class="custom-control-input"
+              [(ngModel)]="
+                service.inventoryWellData.drillingTab.fgsDrillOpsInd
+              "
+                  />
+                <label class="custom-control-label pt-1" for="openHole"
+                  >Open Hole</label
+                  >
+                </div>
+              </div> -->
+              <div class="col-md-3 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12 font-weight-bold">
+                  Stick Up Height (ft):
+                </div>
+                <div class="col-md-12 col-sm-12">
+                  <input
+                    type="text"
+                    class="form-control"
+                    pattern="^[0-9]{0,4}(\.[0-9]{0,2})?$"
+                    #stickUpHeightInFeetNbr="ngModel"
+                [(ngModel)]="
+                  service.inventoryWellData.drillingTab.stickUpHeightInFeetNbr
+                "
+                    />
+                  @if (stickUpHeightInFeetNbr.errors) {
+                    <div
+                      class="col-md-12 col-sm-12 p-0"
+                      >
+                      <div [hidden]="!stickUpHeightInFeetNbr.errors.pattern">
+                        <span class="text-danger">
+                          {{ appConstant.validation6_2Msg }}
+                        </span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+              <div class="col-md-3 col-sm-12 p-0">
+                <app-dropdown
+                  [optionConfig]="StickUpReferenceConfig"
+              [(ngModel)]="
+                service.inventoryWellData.drillingTab.verticalRefCodeStkupKey
+              "
+                ></app-dropdown>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <div class="col-md-3 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12 font-weight-bold">
+                  Static Water Level (Head) (ft):
+                </div>
+                <div class="col-md-12 col-sm-12">
+                  <input
+                    type="text"
+                    class="form-control"
+                    pattern="^[+-]?[0-9]{0,4}(\.[0-9]{0,2})?$"
+                    #staticWaterLevelFeetNbr="ngModel"
+                [(ngModel)]="
+                  service.inventoryWellData.drillingTab.staticWaterLevelFeetNbr
+                "
+                    />
+                  @if (staticWaterLevelFeetNbr.errors) {
+                    <div
+                      class="col-md-12 col-sm-12 p-0"
+                      >
+                      <div [hidden]="!staticWaterLevelFeetNbr.errors.pattern">
+                        <span class="text-danger">
+                          {{ appConstant.validation6_2Msg }}
+                        </span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+              <div class="col-md-3 col-sm-12 p-0">
+                <app-dropdown
+                  [optionConfig]="WalStickUpReferenceConfig"
+              [(ngModel)]="
+                service.inventoryWellData.drillingTab.verticalRefCodeWatlKey
+              "
+                ></app-dropdown>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <div class="col-md-3 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12 font-weight-bold">Yield (Gpm):</div>
+                <div class="col-md-12 col-sm-12">
+                  <input
+                    type="text"
+                    class="form-control"
+                    pattern="^[0-9]{0,6}(\.[0-9]{0,2})?$"
+                    #wellYieldCnt="ngModel"
+                    [(ngModel)]="service.inventoryWellData.drillingTab.wellYieldCnt"
+                    />
+                  @if (wellYieldCnt.errors) {
+                    <div class="col-md-12 col-sm-12 p-0">
+                      <div [hidden]="!wellYieldCnt.errors.pattern">
+                        <span class="text-danger">
+                          {{ appConstant.validation8_2Msg }}
+                        </span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+              <div class="col-md-9 col-sm-12 p-3">
+                <div class="clearfix">
+                  <div class="row form-group">
+                    <div class="mr-2 pt-2">
+                      <b>Ongoing Analysis:</b>
+                    </div>
+                    <div
+                      class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                      >
+                      <input
+                        class="custom-control-input"
+                        id="WaterQualityData"
+                        name="WaterQualityData"
+                        type="checkbox"
+                    [(ngModel)]="
+                      service.inventoryWellData.drillingTab.waterQualityDataInd
+                    "
+                        />
+                      <label
+                        class="custom-control-label mr-1 pt-1"
+                        for="WaterQualityData"
+                        >Water Quality Data</label
+                        >
+                      </div>
+                      <div
+                        class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                        >
+                        <input
+                          class="custom-control-input"
+                          id="WaterLevelData"
+                          name="WaterLevelData"
+                          type="checkbox"
+                    [(ngModel)]="
+                      service.inventoryWellData.drillingTab.waterLevelDataInd
+                    "
+                          />
+                        <label
+                          class="custom-control-label mr-1 pt-1"
+                          for="WaterLevelData"
+                          >Water Level Data</label
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-3">
+                  <div class="card border-0 w-100">
+                    <div
+                      class="card-header border-0 bg-white cursor-pointer"
+                      id="drillingDetailsHeader"
+                      data-toggle="collapse"
+                      data-target="#drillingDetails"
+                      aria-expanded="true"
+                      aria-controls="drillingDetails"
+                      >
+                      <h6 class="collapse-header collapse-icon">
+                        <u>Drilling Activity Details</u>
+                      </h6>
+                    </div>
+                    <div
+                      id="drillingDetails"
+                      class="collapse show"
+                      aria-labelledby="drillingDetailsHeader"
+                      >
+                      <div class="card-body pt-0 pb-1">
+                        <div class="col-md-12 col-sm-12">
+                          <div class="table-resposive">
+                            <table class="table table-bordered table-striped">
+                              <thead>
+                                <tr>
+                                  <th
+                          class="table-th {{
+                              'sort-' +
+                                (orderByItem == 'activityType'
+                                  ? orderBy
+                                  : 'both')
+                            }}"
+                          (click)="
+                              orderBy =
+                                orderByItem == 'activityType' &&
+                                orderBy == 'asc'
+                                  ? 'desc'
+                                  : 'asc';
+                              orderByItem = 'activityType';
+                              fetchDrillActivityDetailsList()
+                            "
+                                    >
+                                    Activity Type
+                                  </th>
+                                  <th class="table-th">Depth From (ft.)</th>
+                                  <th class="table-th">Depth To (ft.)</th>
+                                  <th class="table-th">Diameter</th>
+                                  <th class="table-th">Material</th>
+                                  <th
+                          class="table-th {{
+                              'sort-' +
+                                (orderByItem == 'drillMethodKey'
+                                  ? orderBy
+                                  : 'both')
+                            }}"
+                          (click)="
+                              orderBy =
+                                orderByItem == 'drillMethodKey' &&
+                                orderBy == 'asc'
+                                  ? 'desc'
+                                  : 'asc';
+                              orderByItem = 'drillMethodKey';
+                              fetchDrillActivityDetailsList()
+                            "
+                                    >
+                                    Method
+                                  </th>
+                                  <th
+                          class="table-th {{
+                              'sort-' +
+                                (orderByItem == 'completionDate'
+                                  ? orderBy
+                                  : 'both')
+                            }}"
+                          (click)="
+                              orderBy =
+                                orderByItem == 'completionDate' &&
+                                orderBy == 'asc'
+                                  ? 'desc'
+                                  : 'asc';
+                              orderByItem = 'completionDate';
+                              fetchDrillActivityDetailsList()
+                            "
+                                    >
+                                    Date Completed
+                                  </th>
+                                  <th class="table-th">Rig Used</th>
+                                  <th class="table-th">Open Hole</th>
+                                  <th class="table-th">Comments</th>
+                                  <th class="table-th">Action(s)</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                @if (
+                                  service.drillActivityDetailsList.length) {
+                                  @for (
+                                    drill of service.drillActivityDetailsList; track
+                                    drill; let i = $index) {
+                                    <tr
+                                      >
+                                      <td>{{ drill.drillActivityName }}</td>
+                                      <td>{{ drill.depthFrom }}</td>
+                                      <td>{{ drill.depthTo }}</td>
+                                      <td>{{ drill.diameter }}</td>
+                                      <td>{{ drill.drillMaterialName }}</td>
+                                      <td>{{ drill.drillMethodKey }}</td>
+                                      <td>{{ drill.completionDate }}</td>
+                                      <td>{{ drill.drillEquipmentKey }}</td>
+                                      <td>{{ drill.openHole ? drill.openHole : 'N' }}</td>
+                                      <td>{{ drill.comments }}</td>
+                                      <td>
+                                        <button
+                                          class="btn btn-sm p-0 mr-2 bg-transparent"
+                                          tooltip="View/Edit Activity Type Depth"
+                                          [attr.data-toggle]="showModal ? 'modal' : null"
+                                          data-target="#drillingActivityDetailModal"
+                                          data-backdrop="static"
+                                          data-keyboard="false"
+                                          (click)="checkStatus(i)"
+                                          >
+                                          <i class="fa fa-edit"></i>
+                                        </button>
+                                        <!-- Missing ToolTip Text in Doc -->
+                                        <button
+                                          class="btn btn-sm p-0 mr-2 bg-transparent"
+                                          tooltip="Delete Activity Type Depth"
+                                          data-toggle="modal"
+                                          data-target="#drillTabDeleteConfirmModal"
+                                          (click)="confirmDeleteModal(i)"
+                                          >
+                                          <i class="fa fa-trash"></i>
+                                        </button>
+                                      </td>
+                                    </tr>
+                                  }
+                                } @else {
+                                  <tr>
+                                    <td class="text-center" colspan="11">
+                                      {{ appConstant.NoDataFoundMsg }}
+                                    </td>
+                                  </tr>
+                                }
+                              </tbody>
+                            </table>
+                            @if (totalItems > appConstant.minRecordsPerPage) {
+                              <pagination
+                                [totalItems]="totalItems"
+                                pageBtnClass="btn btn-link"
+                                [itemsPerPage]="appConstant.minRecordsPerPage"
+                      (pageChanged)="
+                        page = $event.page; fetchDrillActivityDetailsList()
+                      "
+                                [(ngModel)]="page"
+                                [maxSize]="10"
+                                [boundaryLinks]="true"
+                                previousText="&lsaquo;"
+                                nextText="&rsaquo;"
+                                firstText="&laquo;"
+                                lastText="&raquo;"
+                              ></pagination>
+                            }
+                          </div>
+                          <div class="d-flex justify-content-end">
+                            <button
+                              class="btn btn-sm btn-primary"
+                              [attr.data-toggle]="showModal ? 'modal' : null"
+                              data-backdrop="static"
+                              data-keyboard="false"
+                              data-target="#drillingActivityDetailModal"
+                              (click)="checkStatus()"
+                              >
+                              Add New Activity
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="clearfix mt-3">
+              <span class="float-right">
+                @if (service.wellTypeKey != 0) {
+                  <button
+                    class="btn btn-primary btn-sm"
+                    appDebounceClick
+                    (debounceClick)="updateDrillingTab()"
+                    [debounceTime]="0"
+                    >
+                    {{ isNewWell ? 'Add' : 'Update' }}
+                  </button>
+                }
+                @if (service.wellTypeKey == 0) {
+                  <button
+                    class="btn btn-primary btn-sm"
+                    appDebounceClick
+                    (debounceClick)="updateDrillingTab()"
+                    [debounceTime]="0"
+                    >
+                    {{ isNewWell ? 'Add' : 'Update' }}
+                  </button>
+                }
+                <button
+                  class="btn btn-primary btn-sm"
+                  (click)="goBack(); location.back()"
+                  >
+                  Cancel
+                </button>
+              </span>
+            </div>
+          </div>
+        }
+        <app-temporary-borehole-information-drilling-activity-modal
+          [DrillDetailData]="DrillDetailData"
+          [drillEditData]="drillEditData"
+          (refreshSignal)="fetchDrillActivityDetailsList()"
+          [wellInfo]="wellInfo"
+        ></app-temporary-borehole-information-drilling-activity-modal>
+        <app-drilling-company-details-modal
+          (drillCompanyDetail)="getDrillCompanyDetail($event)"
+        ></app-drilling-company-details-modal>
+        <app-delete-confirm-modal
+          [ID]="'drillTab'"
+          (delete)="deleteActivityTypeDepth()"
+        ></app-delete-confirm-modal>
+      </fieldset>

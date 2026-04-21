@@ -1,0 +1,30 @@
+<!-- <div [formGroup]="dropdownFormGroup"> -->
+<!-- {{optionConfig | json}} -->
+@if (optionConfig) {
+  @if (optionConfig.controlLabel != '') {
+    <span class="font-weight-bold">{{ optionConfig.controlLabel }}:@if (optionConfig.isRequired) {
+      <span
+      class="req">*</span>
+    }
+  </span>
+}
+<select #dropDown_enabled [(ngModel)]="value" class="form-control" (blur)="onBlur()" [ngClass]="optionConfig.class"
+  [attr.disabled]="optionConfig.disabled">
+  @if (optionConfig.defaultText != '') {
+    <option value="">{{
+      optionConfig.defaultText
+    }}</option>
+  }
+  @if (optionConfig.defaultText != '') {
+    <option disabled hidden [value]="selectUndefinedOptionValue">{{
+      optionConfig.defaultText
+    }}</option>
+  }
+  @for (item of dataList; track item) {
+    <option value="{{ item[optionConfig.optionKey] }}"
+      >{{ item[optionConfig.optionValue] }}
+    </option>
+  }
+</select>
+}
+<!-- </div> -->

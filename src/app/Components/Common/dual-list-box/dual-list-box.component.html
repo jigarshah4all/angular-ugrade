@@ -1,0 +1,65 @@
+<div class="row pt-2">
+  <div class="col-md-4 col-sm-12 ">
+    <span class="font-weight-bold">
+      {{ listTitle }}
+    </span>
+    <select
+      [(ngModel)]="removedValue"
+      class="form-control"
+      (blur)="onBlur()"
+      multiple
+      >
+      <!-- <option value="" *ngIf="defaultText != ''">{{defaultText}}</option> -->
+      @for (item of dataList; track item) {
+        <option value="{{ item.id }}">{{
+          item.displayName
+        }}</option>
+      }
+    </select>
+  </div>
+  <div class="col-md-2 col-sm-12 p-0 text-center">
+    <div class="row pt-2">
+      <div class="col-md-12 col-sm-12 ">
+        <button class="btn p-0 bg-transparent" (click)="addList()">
+          <i
+            class="fa fa-angle-double-right fa-3x"
+            style="color: gray;"
+            aria-hidden="true"
+          ></i>
+        </button>
+      </div>
+    </div>
+    <div class="row pt-0">
+      <div class="col-md-12 col-sm-12 ">
+        <button class="btn p-0 bg-transparent" (click)="removeList()">
+          <i
+            class="fa fa-angle-double-left fa-3x"
+            style="color: gray;"
+            aria-hidden="true"
+          ></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 col-sm-12 p-0">
+    <span class="font-weight-bold">
+      {{ listIdentifiedTitle }}
+    </span>
+    <select [(ngModel)]="value" class="form-control" (blur)="onBlur()" multiple>
+      @for (item of selectedList; track item) {
+        <option value="{{ item.id }}">{{
+          item.displayName
+        }}</option>
+      }
+    </select>
+    @if (reorderable) {
+      <div>
+        <button class="btn btn-sm btn-default" (click)="moveUp()">Move Up</button>
+        <button class="btn btn-sm btn-default" (click)="moveDown()">
+          Move Down
+        </button>
+      </div>
+    }
+  </div>
+</div>

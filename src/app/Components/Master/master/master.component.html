@@ -1,0 +1,14 @@
+<app-header (changeSignal)="resetRoles()"></app-header>
+
+<div class="wrapper">
+  <app-menu
+    [changeSignal]="changeSignal"
+    [resetMenu]="resetMenu"
+    (changesAppliedSignal)="resetSignal()"
+  ></app-menu>
+  <div class="main">
+    <router-outlet></router-outlet>
+  </div>
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,206 @@
+<div class="container-fluid">
+  <div class="clearfix">
+    <h4 class="mt-3 float-left">Wells in FGS Inventory</h4>
+    <div class="control-group input-group w-auto float-right mt-3 mb-2 mr-3">
+      <span class="text-xs-cente mt-2 mr-2 font-weight-bold"> Search: </span>
+      <input
+        type="text"
+        [NumberZeroToNineOnly]
+        placeholder="W Number"
+        class="form-control mr-2"
+        [(ngModel)]="srchText"
+        (keyup.enter)="searchInventoryWell()"
+        />
+      <input
+        type="text"
+        placeholder="Well Name"
+        class="form-control"
+        [(ngModel)]="wellName"
+        (keyup.enter)="searchInventoryWell()"
+        />
+      <div>
+        <button
+          class="btn btn-primary btn-sm"
+          style="margin-left: 10px;"
+          (click)="searchInventoryWell()"
+          >
+          Filter
+        </button>
+        <span class="text-xs-cente mt-2 mr-2 font-weight-bold"> Go To: </span>
+        <button
+          class="btn btn-primary btn-sm"
+          (click)="btnGoTo()"
+          [disabled]="srchText != '' ? false : true"
+          >
+          <i class="fa fa-step-forward"></i>
+        </button>
+        <button
+          class="btn btn-primary btn-sm mr-1"
+          style="margin-left:10px;"
+          (click)="clearSearchText()"
+          >
+          Clear
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="table-response mb-5">
+    <table class="table table-striped table-bordered">
+      <thead>
+        <tr>
+          <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'wellNumber' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'wellNumber' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'wellNumber';
+              fetchInventoryWell()
+            "
+            >
+            W Number
+          </th>
+          <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'wellName' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'wellName' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'wellName';
+              fetchInventoryWell()
+            "
+            >
+            Well Name
+          </th>
+          <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'countyName' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'countyName' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'countyName';
+              fetchInventoryWell()
+            "
+            >
+            State/County
+          </th>
+          <th
+            class="table-th  {{
+              'sort-' +
+                (orderByItem == 'totalDepthDrilledNbr' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'totalDepthDrilledNbr' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'totalDepthDrilledNbr';
+              fetchInventoryWell()
+            "
+            >
+            Total Depth (ft)
+          </th>
+          <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'drillYearNbr' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'drillYearNbr' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'drillYearNbr';
+              fetchInventoryWell()
+            "
+            >
+            Drill Year
+          </th>
+          <!-- <th class="table-th">Elevation (ft)</th>-->
+          <th class="table-th">FGS Litho</th>
+          <th class="table-th">Is Verified</th>
+          <!-- <th class="table-th sort-both">Sample Avail.</th>
+          <th class="table-th sort-both">Location Accu.</th> -->
+          <th class="table-th">Action(s)</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (inventoryWellList.length) {
+          @for (inventoryWell of inventoryWellList; track inventoryWell; let i = $index) {
+            <tr>
+              <td>{{ inventoryWell.designation }}</td>
+              <td>{{ inventoryWell.wellName }}</td>
+              <td>{{ inventoryWell.locationInfo }}</td>
+              <td>{{ inventoryWell.totalDepthDrilledNbr }}</td>
+              <td>{{ inventoryWell.drillYearNbr }}</td>
+              <td>{{ inventoryWell.hasLitho }}</td>
+              <td>
+                {{ inventoryWell.hasLocVerified }}
+              </td>
+              <td>
+                <button
+                  class="btn btn-sm btn-default bg-transparent"
+                  tooltip="View Inventory Well Details"
+                routerLink="/BoreholeSummary/InventoryWell/{{
+                  inventoryWell.verifiedBhIndexKey
+                }}"
+                *disableControl="
+                  UserRoleEnum.InventoryWellsViewEditActionIconEdit
+                "
+                  >
+                  <i class="fa fa-file-text-o"></i>
+                </button>
+                <button
+                  class="btn btn-sm btn-default bg-transparent"
+                  tooltip="Open Summary Report"
+                  (click)="openSummaryReport(inventoryWell.verifiedBhIndexKey)"
+                  >
+                  <i class="fa fa-file-pdf-o text-red"></i>
+                </button>
+                <button
+                  class="btn btn-sm btn-default bg-transparent"
+                  tooltip="Box Record Query (xlsx)"
+                  (click)="getExcel(inventoryWell.verifiedBhIndexKey)"
+                *disableControl="
+                  UserRoleEnum.InventoryWellsViewInventoryActionIcon
+                "
+                  >
+                  <i class="fa fa-file-excel-o text-green"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        } @else {
+          <tr>
+            <td class="text-center" colspan="9">
+              {{ appConstant.NoDataFoundMsg }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <span class="float-right font-weight-bold pr-5 mr-5">
+      Total Records: {{ totalItems }}
+    </span>
+    @if (parseInt(totalItems) > parseInt(appConstant.recordsPerPage)) {
+      <pagination
+        [totalItems]="totalItems"
+        [itemsPerPage]="appConstant.recordsPerPage"
+        (pageChanged)="page = $event.page; fetchInventoryWell()"
+        [(ngModel)]="currentPage"
+        [maxSize]="10"
+        [boundaryLinks]="true"
+        previousText="&lsaquo;"
+        nextText="&rsaquo;"
+        firstText="&laquo;"
+        lastText="&raquo;"
+      ></pagination>
+    }
+  </div>
+</div>

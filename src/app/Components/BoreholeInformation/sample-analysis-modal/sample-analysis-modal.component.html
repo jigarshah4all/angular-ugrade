@@ -1,0 +1,345 @@
+<div
+  class="modal fade bd-example-modal-lg"
+  id="sampleAnalysisModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="sampleAnalysisModalLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg bd-modal" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="sampleAnalysisModalLabel">
+          Borehole Sample Analysis
+        </h5>
+        <div class="clearfix">
+          <div>
+            <button
+              aria-label="Close"
+              #btnClose
+              class="close"
+              data-dismiss="modal"
+              type="button"
+              >
+              <span aria-hidden="true">×</span>
+            </button>
+            <!-- <h5 id="wellNumber" style="float: right;">
+            W Number: {{ boreHoleNumber }}
+          </h5>-->
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <div class="col-md-3 col-sm-12">
+          <div class="col-md-12 col-sm-12 font-weight-bold">
+            Depth From (ft):<span class="req">*</span>
+          </div>
+
+          <div class="col-md-12 col-sm-12">
+            <input
+              class="form-control form-control-sm"
+              type="number"
+              [(ngModel)]="service.editSampleAnalysisObj.sampleTopInFeetNbr"
+              [appNumberGreterThanZeroWithDecimal]
+              />
+          </div>
+          <div class="col-md-12 col-sm-12">
+            @if (
+              btnSaveClick &&
+              (service.editSampleAnalysisObj.sampleTopInFeetNbr === null ||
+              service.editSampleAnalysisObj.sampleTopInFeetNbr === '')
+              ) {
+              <div
+                class="text-danger"
+                >
+                * Depth From {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+            }
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-12">
+          <div class="col-sm-12 col-md-12 font-weight-bold">
+            Depth To (ft):<span class="req">*</span>
+          </div>
+          <div class="col-sm-12 col-md-12">
+            <input
+              class="form-control form-control-sm"
+              type="number"
+              [(ngModel)]="service.editSampleAnalysisObj.sampleBottomDepthNbr"
+              [appNumberGreterThanZeroWithDecimal]
+              />
+          </div>
+          <div class="col-md-12 col-sm-12">
+            @if (
+              btnSaveClick &&
+              (service.editSampleAnalysisObj.sampleBottomDepthNbr ===
+              null ||
+              service.editSampleAnalysisObj.sampleBottomDepthNbr === '')
+              ) {
+              <div
+                class="text-danger"
+                >
+                *Depth To {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+            }
+            @if (
+              btnSaveClick &&
+              service.editSampleAnalysisObj.sampleTopInFeetNbr >=
+              service.editSampleAnalysisObj.sampleBottomDepthNbr &&
+              (service.editSampleAnalysisObj.sampleBottomDepthNbr !==
+              null ||
+              service.editSampleAnalysisObj.sampleBottomDepthNbr !== '')
+              ) {
+              <div
+                class="text-danger"
+                >
+                *Depth To should be greater than Depth From
+              </div>
+            }
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-12">
+          <div class="col-sm-12 col-md-12">
+            <app-dropdown
+              [optionConfig]="appConstant.SampleTypeConfig2"
+              name="sampleTypeCodeKey"
+              [(ngModel)]="service.editSampleAnalysisObj.sampleTypeCodeKey"
+            ></app-dropdown>
+          </div>
+          @if (
+            btnSaveClick && !service.editSampleAnalysisObj.sampleTypeCodeKey
+            ) {
+            <div
+              class="text-danger col-sm-12 col-md-12"
+              >
+              * Sample Type {{ appConstant.requiredFieldErrorMsg }}
+            </div>
+          }
+        </div>
+        <div class="col-md-3 col-sm-12">
+          <div class="col-sm-12 col-md-12 font-weight-bold">
+            Date Sampled:<span class="req">*</span>
+          </div>
+
+          <div class="col-sm-12 col-md-12">
+            <my-date-picker
+              [options]="DatePickerOptions"
+              placeholder="{{ dateFormatText }}"
+              [(ngModel)]="service.editSampleAnalysisObj.sampleDate"
+              [title]="appConstant.dateFormatTip"
+            ></my-date-picker>
+          </div>
+          <div class="col-md-12 col-sm-12">
+            @if (
+              btnSaveClick && !service.editSampleAnalysisObj.sampleDate
+              ) {
+              <div
+                class="text-danger"
+                >
+                * Date Sampled {{ appConstant.requiredFieldErrorMsg }}
+                {{ appConstant.isInvalidDate }}
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="row pt-3">
+        <div class="col-md-12 col-sm-12 font-weight-bold">
+          <div class="row pt-2">
+            <div class="col-md-12 col-sm-12">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Please Choose a Category, Then Select the Appropriate Analyses
+              </div>
+            </div>
+          </div>
+          <div class="row pt-2">
+            <div class="col-md-3 col-sm-12">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Date Analyzed:
+              </div>
+              <div class="col-md-12 col-sm-12">
+                <my-date-picker
+                  [options]="analysisDatePickerOptions"
+                  placeholder="{{ dateFormatText }}"
+                  [(ngModel)]="service.editSampleAnalysisObj.analysisDate"
+                  [title]="appConstant.dateFormatTip"
+                ></my-date-picker>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Analysis Category:
+              </div>
+              <div class="col-md-12 col-sm-12">
+                <select
+                  class="form-control pr-0"
+                  id="analysisCategory"
+                  name="analysisCategory"
+                    [(ngModel)]="
+                      service.editSampleAnalysisObj.analysisCategoryCodeKey
+                    "
+                    (change)="
+                      analysisCategorychange(
+                        service.editSampleAnalysisObj.analysisCategoryCodeKey
+                      )
+                    "
+                  #analysisCategory
+                  >
+                  <option selected="" value="0">Please Select</option>
+                  @for (item of analysisCategoryList; track item) {
+                    <option
+                      [ngValue]="item.id"
+                      >
+                      {{ item.displayName }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="row pt-2">
+            <div class="col-md-6 col-sm-12">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Analysis Type:
+              </div>
+              <div class="col-md-12 col-sm-12">
+                <select
+                  multiple
+                  class="form-control pr-0"
+                  id="analysistype"
+                  name="analysistype"
+                    [(ngModel)]="
+                      service.editSampleAnalysisObj.analysisTypeCodeKey
+                    "
+                  #analysistype
+                  >
+                  <option value="0">Please Select</option>
+                  @for (item of this.service.analysistypeList; track item) {
+                    <option
+                      [ngValue]="item.id"
+                      >
+                      {{ item.displayName }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+              <div class="col-sm-12 col-md-12 font-weight-bold">
+                Analysis List:
+              </div>
+              <div class="col-sm-12 col-md-12">
+                <input
+                  class="form-control form-control-sm"
+                  type="text"
+                    [(ngModel)]="
+                      service.editSampleAnalysisObj.selectedAnalysisList
+                    "
+                  disabled
+                  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-4">
+        <div class="card w-100">
+          <div
+            class="card-header border-0 bg-white cursor-pointer"
+            id="hyperLinkDocumentHeader"
+            data-toggle="collapse"
+            data-target="#hyperLinkDocument"
+            aria-expanded="false"
+            aria-controls="hyperLinkDocument"
+            >
+            <h6 class="mb-0 font-weight-bold">
+              - Add a Hyperlinked Document
+            </h6>
+          </div>
+          <span
+            id="hyperLinkDocument"
+            class="collapse show"
+            aria-labelledby="hyperLinkDocumentHeader"
+            >
+            <div class="card-body pt-0 pb-1">
+              <div class="row pt-2">
+                <div class="col-md-12 col-sm-12">
+                  <div class="row">
+                    <div class="col-md-4 col-sm-12">
+                      <div class="col-md-12 col-sm-12">
+                        <app-dropdown
+                          [optionConfig]="appConstant.FileLocationConfig"
+                            [(ngModel)]="
+                              service.editSampleAnalysisObj.fileStorePathCodeKey
+                            "
+                        ></app-dropdown>
+                      </div>
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                      <div class="col-sm-12 col-md-12 font-weight-bold">
+                        Subfolder:
+                      </div>
+                      <div class="col-sm-12 col-md-12">
+                        <input
+                          class="form-control form-control-sm"
+                          type="text"
+                            [(ngModel)]="
+                              service.editSampleAnalysisObj.subfolderPathText
+                            "
+                          />
+                      </div>
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                      <div class="col-sm-12 col-md-12 font-weight-bold">
+                        File Name:
+                      </div>
+                      <div class="col-sm-12 col-md-12">
+                        <input
+                          class="form-control form-control-sm"
+                            [(ngModel)]="
+                              service.editSampleAnalysisObj.analysisFileName
+                            "
+                          />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="clearfix mb-2 mt-2">
+              <button class="btn btn-primary btn-sm float-right">Save Document</button>
+            </div> -->
+          </div>
+        </span>
+      </div>
+    </div>
+    <div class="row pt-2 pl-0">
+      <div class="col-md-12 col-sm-12">
+        <div class="col-md-12 col-sm-12 font-weight-bold">Comments:</div>
+        <div class="col-md-12 col-sm-12">
+          <textarea
+            class="form-control form-control-sm"
+            rows="2"
+            [(ngModel)]="service.editSampleAnalysisObj.commentText"
+          ></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button
+      type="button"
+      class="btn btn-primary"
+      appDebounceClick
+      (debounceClick)="saveAnalysisData()"
+      [debounceTime]="0"
+      >
+      Save
+    </button>
+    <button type="button" class="btn btn-primary" (click)="clearModal()">
+      Cancel
+    </button>
+  </div>
+</div>
+</div>
+</div>

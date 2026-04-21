@@ -1,0 +1,253 @@
+<div class="container-fluid">
+  <div class="clearfix pb-2 mt-3">
+    <!-- <div class="control-group input-group w-auto float-right mt-3 mb-2 ">
+    <span class="text-xs-cente mt-2 mr-2 font-weight-bold"> Search: </span>
+    <input
+      type="text"
+      min="1"
+      placeholder="Search by Well Name"
+      class="form-control mr-2"
+      maxlength="30"
+      [(ngModel)]="srchText"
+      #wellName
+      (keyup.enter)="getRecentAdditionalWellList()"
+      />
+    <div class="input-group-btn">
+      <button
+        class="btn btn-primary btn-sm mr-1"
+        (click)="getRecentAdditionalWellList()"
+        >
+        <i class="fa fa-search" tooltip="Search by Well Name"></i>
+      </button>
+    </div>
+  </div> -->
+  <div class="row">
+    <div
+      class="col-sm-6"
+      style="display: flex; flex-direction: row; justify-content: flex-start;"
+      >
+      <div>
+        <div
+          class="control-group form-group"
+          style="display: flex; flex-direction: column"
+          >
+          <span>
+            <b>
+              Well Name:
+            </b>
+          </span>
+          <input
+            type="text"
+            min="1"
+            placeholder="Well Name"
+            class="form-control mr-2"
+            maxlength="30"
+            [(ngModel)]="srchText"
+            #wellName
+            (keyup.enter)="getRecentAdditionalWellList()"
+            />
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center;">
+        <div style="padding-left: 10px;">
+          <button
+            class="btn btn-primary btn-sm mr-1"
+            (click)="getRecentAdditionalWellList()"
+            >
+            Filter
+          </button>
+        </div>
+        <div style="padding-left: 10px;">
+          <button class="btn btn-sm btn-primary mr-2" (click)="clearFilter()">
+            Clear
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="table-response">
+  <table class="table table-striped table-bordered">
+    <thead>
+      <tr>
+        <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'delivery' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'delivery' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'delivery';
+              getRecentAdditionalWellList()
+            "
+          >
+          Document Delivery
+        </th>
+        <th
+            class="table-th {{
+              'sort-' + (orderByItem == 'wellName' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'wellName' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'wellName';
+              getRecentAdditionalWellList()
+            "
+          >
+          Well Name
+        </th>
+        <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'county' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'county' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'county';
+              getRecentAdditionalWellList()
+            "
+          >
+          County
+        </th>
+        <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'permitNbr' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'permitNbr' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'permitNbr';
+              getRecentAdditionalWellList()
+            "
+          >
+          PermitNbr
+        </th>
+        <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'drillerName' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'drillerName' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'drillerName';
+              getRecentAdditionalWellList()
+            "
+          >
+          Driller Company/Agency
+        </th>
+        <th
+            class="table-th {{
+              'sort-' + (orderByItem == 'type' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'type' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'type';
+              getRecentAdditionalWellList()
+            "
+          >
+          Borehole Type
+        </th>
+        <th
+            class="table-th {{
+              'sort-' + (orderByItem == 'drillYearNbr' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'drillYearNbr' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'drillYearNbr';
+              getRecentAdditionalWellList()
+            "
+          >
+          Drill Year
+        </th>
+
+        <th
+            class="table-th {{
+              'sort-' + (orderByItem == 'location' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'location' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'location';
+              getRecentAdditionalWellList()
+            "
+          >
+          Location
+        </th>
+
+        <th class="table-th">Action(s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (recentAddwellList.length) {
+        @for (item of recentAddwellList; track item; let i = $index) {
+          <tr>
+            <td>{{ item.delivery }}</td>
+            <td>{{ item.wellName }}</td>
+            <td>{{ item.county }}</td>
+            <td>{{ item.permitNbr }}</td>
+            <td>{{ item.drillerName }}</td>
+            <td>{{ item.type }}</td>
+            <td>{{ item.drillYearNbr }}</td>
+            @if (item.longLatInd == 'FALSE') {
+              <td>
+                <i class="fa fa-check"></i>
+              </td>
+            }
+            @if (item.longLatInd != 'FALSE') {
+              <td></td>
+            }
+            <td class="no-wrap">
+              <button
+                (click)="loadInViewOrEdit(true)"
+                class="btn btn-sm btn-default bg-transparent"
+                tooltip="View Recent Additional Well."
+                routerLink="/BoreholeInformation/AdditionalWell/{{
+                  item.verifiedBhQueueKey
+                }}"
+                >
+                <i class="fa fa-file-text-o"></i>
+              </button>
+              <button
+                (click)="loadInViewOrEdit(false)"
+                class="btn btn-sm btn-default bg-transparent"
+                tooltip="Edit Recent Additional Well."
+                routerLink="/BoreholeInformation/AdditionalWell/{{
+                  item.verifiedBhQueueKey
+                }}"
+                >
+                <i class="fa fa-edit"></i>
+              </button>
+            </td>
+          </tr>
+        }
+      } @else {
+        <tr>
+          <td class="text-center" colspan="9">
+            {{ appConstant.NoDataFoundMsg }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  @if (parseInt(totalItems) > parseInt(appConstant.recordsPerPage)) {
+    <pagination
+      [totalItems]="totalItems"
+      [itemsPerPage]="appConstant.recordsPerPage"
+      (pageChanged)="page = $event.page; getRecentAdditionalWellList(true)"
+      [maxSize]="10"
+      [boundaryLinks]="true"
+      previousText="&lsaquo;"
+      nextText="&rsaquo;"
+      firstText="&laquo;"
+      lastText="&raquo;"
+    ></pagination>
+  }
+</div>
+</div>

@@ -1,0 +1,62 @@
+<div
+  class="modal fade"
+  id="reassignmentModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="reassignmentModalLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog " role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="reassignmentModalLabel">
+          Reassignment Geophysical Document Menu
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          #reassignmentcloseModal
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!--<p>GPL Number is currently designated to <b>{{designation}}</b>. Would you like to create new one?</p>-->
+        <p [innerHTML]="message"></p>
+        <!--{{message}}-->
+      </div>
+      @if (isShowHideYesOrNo) {
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-sm btn-primary"
+            (click)="clickOnYes()"
+            [attr.data-toggle]="showDocModal ? 'modal' : null"
+            data-backdrop="static"
+            data-keyboard="false"
+            data-target="#geophysicalDocumentModal"
+            >
+            Yes
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-primary"
+            (click)="clickOnNo()"
+            data-toggle="modal"
+            data-backdrop="static"
+            data-keyboard="false"
+            data-target="#addGplCountyModal"
+            >
+            No
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+<!-- <app-add-county-modal [gplInfo]="gplInfo"></app-add-county-modal> -->
+<!-- <app-geophysical-document-modal-popup
+[logsDetailData]="logsDetailData"
+></app-geophysical-document-modal-popup> -->

@@ -1,0 +1,415 @@
+<div
+  class="modal bd-example-modal-lg fade "
+  id="ProductProcessing"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="okConfirmLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="okConfirmLabel">FGS Project Detail</h5>
+        <button
+          type="button"
+          (click)="cancel()"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <fieldset
+          [class]="loadInViewOrEdit ? 'hide-all-button' : ''"
+          [disabled]="loadInViewOrEdit ? 'disabled' : null"
+          >
+          <div class="row mt-4">
+            <div class="col-sm-4">
+              <label class="font-weight-bold mb-0"
+                >Short Project Name:<span class="req">*</span></label
+                >
+
+                <input
+                  type="text"
+                  min="1"
+                  placeholder="Project Name"
+                  id="Publication"
+                  class="form-control mr-2"
+                  maxlength="30"
+                  [(ngModel)]="objprojectdetail.projectName"
+                  />
+
+                @if (
+                  formSubmitStatus && objprojectdetail.projectName.trim() == ''
+                  ) {
+                  <div
+                    class="text-danger"
+                    >
+                    *Project Name {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+
+              <div class="col-sm-4">
+                <label class="font-weight-bold mb-0"
+                  >FGS Principal Investigators:<span class="req">*</span></label
+                  >
+                  <input
+                    type="text"
+                    min="1"
+                    placeholder="Principal Investigator"
+                    id="ISBN"
+                    class="form-control mr-2"
+                    maxlength="30"
+                    #ISBN
+                    [(ngModel)]="objprojectdetail.fgsPrincipalName"
+                    />
+
+                  @if (
+                    formSubmitStatus &&
+                    objprojectdetail.fgsPrincipalName.trim() == ''
+                    ) {
+                    <div
+                      class="text-danger"
+                      >
+                      *Principal Investigator {{ appConstant.requiredFieldErrorMsg }}
+                    </div>
+                  }
+                </div>
+
+                <div class="col-sm-4">
+                  <app-dropdown
+                    [optionConfig]="appConstant.FgsProgramConfig"
+                    [(ngModel)]="objprojectdetail.fgsProgramAreaKey"
+                  ></app-dropdown>
+                  @if (
+                    formSubmitStatus && objprojectdetail.fgsProgramAreaKey == ''
+                    ) {
+                    <div
+                      class="text-danger"
+                      >
+                      *Program Area {{ appConstant.requiredFieldErrorMsg }}
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="row mt-4">
+                <div class="col-sm-8">
+                  <label class="font-weight-bold mb-0"
+                    >Full Project/Deliverable Title:</label
+                    >
+                    <textarea
+                      type="text"
+                      id="AssignedNumbers"
+                      min="1"
+                      placeholder="Full Project/Deliverable Title"
+                      class="form-control mr-2"
+                      maxlength="40"
+                      rows="2"
+                      #AssignedNumbers
+                      [(ngModel)]="objprojectdetail.shortName"
+                    ></textarea>
+                  </div>
+                  <div class="col-sm-4">
+                    <label class="font-weight-bold mb-0"
+                      >Project ID:<span class="req">*</span></label
+                      >
+                      <input
+                        type="text"
+                        id="AssignedNumbers"
+                        min="1"
+                        placeholder="Project ID"
+                        class="form-control mr-2"
+                        maxlength="30"
+                        #AssignedNumbers
+                        [(ngModel)]="objprojectdetail.projectId"
+                        />
+                      @if (
+                        formSubmitStatus && objprojectdetail.projectId.trim() == ''
+                        ) {
+                        <div
+                          class="text-danger"
+                          >
+                          *Project Id {{ appConstant.requiredFieldErrorMsg }}
+                        </div>
+                      }
+                    </div>
+                  </div>
+                  <div class="row mt-4">
+                    <div class=" col-sm-3">
+                      <label class="font-weight-bold mb-0"
+                        >Start Year:<span class="req">*</span></label
+                        >
+                        <input
+                          type="number"
+                          id="PublicationDate"
+                          min="1"
+                          placeholder="Start Year"
+                          class="form-control mr-2"
+                          maxlength="30"
+                          #PublicationDate
+                          [(ngModel)]="objprojectdetail.startYearNbr"
+                          />
+                        @if (formSubmitStatus && objprojectdetail.startYearNbr == '') {
+                          <div
+                            class="text-danger"
+                            >
+                            *Start Year {{ appConstant.requiredFieldErrorMsg }}
+                          </div>
+                        }
+                        @if (
+                          objprojectdetail.projectEndYearNbr &&
+                          objprojectdetail.startYearNbr >
+                          objprojectdetail.projectEndYearNbr
+                          ) {
+                          <div
+                            class="text-danger"
+                            >
+                            *Start Year should be lesser than End Year
+                          </div>
+                        }
+                      </div>
+                      <div class="col-sm-4">
+                        <div class="col-sm-12 p-0">
+                          <label class="font-weight-bold mb-0"
+                            >End Year (or "Ongoing"):<span class="req">*</span></label
+                            >
+                          </div>
+                          <div class="col-sm-12 p-0">
+                            @if (!objprojectdetail.ongoingProjectInd) {
+                              <input
+                                type="number"
+                                id="PublicationYear"
+                                min="1"
+                                placeholder="End Year"
+                                (ngModelChange)="endyearChange($event)"
+                                class="form-control mr-2"
+                                maxlength="4"
+                                #PublicationYear
+                                [(ngModel)]="objprojectdetail.projectEndYearNbr"
+                                />
+                            }
+                          </div>
+
+                          <div class="col-sm-12 p-0">
+                            @if (objprojectdetail.ongoingProjectInd) {
+                              <input
+                                type="number"
+                                id="PublicationYear"
+                                min="1"
+                                placeholder="End Year"
+                                class="form-control mr-2"
+                                maxlength="4"
+                                #PublicationYear
+                                disabled
+                                />
+                            }
+                          </div>
+                          <div class="col-sm-12 text-danger p-0 pt-1">
+                            {{ endyearError }}
+                          </div>
+                          @if (formSubmitStatus && !endYearValid) {
+                            <div
+                              class="col-sm-12 text-danger p-0 pt-1"
+                              >
+                              *End Year {{ appConstant.requiredFieldErrorMsg }}
+                            </div>
+                          }
+                        </div>
+                        <div class=" col-sm-5">
+                          <div class="row">
+                            <div class="col-sm-6 p-3">
+                              <div
+                                class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                                >
+                                <input
+                                  type="checkbox"
+                                  min="1"
+                                  maxlength="30"
+                                  id="OutOfPrint"
+                                  (ngModelChange)="ongoingChange($event)"
+                                  [(ngModel)]="objprojectdetail.ongoingProjectInd"
+                                  class="custom-control-input"
+                                  id="ongoingProjectInd"
+                                  />
+                                <label
+                                  class="custom-control-label font-weight pt-1"
+                                  for="ongoingProjectInd"
+                                  >Ongoing</label
+                                  >
+                                </div>
+                              </div>
+                              <div class="col-sm-6 p-3">
+                                <div
+                                  class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                                  >
+                                  <input
+                                    type="checkbox"
+                                    min="1"
+                                    maxlength="30"
+                                    id="OutOfPrint"
+                                    [(ngModel)]="objprojectdetail.internalProjectInd"
+                                    class="custom-control-input"
+                                    id="internalProjectInd"
+                                    />
+                                  <label
+                                    class="custom-control-label font-weight pt-1"
+                                    for="internalProjectInd"
+                                    >Internal Project</label
+                                    >
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="row mt-4">
+                            <div class="col-sm-6">
+                              <label class="font-weight-bold mb-0">Coop Agencies:</label>
+                              <input
+                                type="text"
+                                min="1"
+                                placeholder="Coop Agencies"
+                                id="Authors"
+                                class="form-control mr-2"
+                                maxlength="30"
+                                #Authors
+                                [(ngModel)]="objprojectdetail.agencyName"
+                                />
+                            </div>
+                          </div>
+                          <div class="row mt-4">
+                            <div class="col-sm-6">
+                              <label class="font-weight-bold mb-0">Deliverable To:</label>
+                              <input
+                                type="text"
+                                min="1"
+                                placeholder="Deliverable To"
+                                id="processedBy"
+                                class="form-control mr-2"
+                                maxlength="30"
+                                #ProcessBy
+                                (ngModelChange)="deliverableChange($event)"
+                                [(ngModel)]="objprojectdetail.deliveredToName"
+                                />
+                              <!-- <div
+                              class="text-danger"
+                              *ngIf="formSubmitStatus && objprojectdetail.deliveredToName == ''"
+                              >
+                              *Deliverable To {{ appConstant.requiredFieldErrorMsg }}
+                            </div> -->
+                          </div>
+                          <div class="col-sm-6">
+                            <label class="font-weight-bold mb-0">Deliverable Year:</label>
+                            <input
+                              type="number"
+                              min="1"
+                              placeholder="Deliverable Year"
+                              id="Authors"
+                              class="form-control mr-2"
+                              maxlength="30"
+                              #Authors
+                              (ngModelChange)="deliverableYearChange($event)"
+                              [(ngModel)]="objprojectdetail.deliveryYearNbr"
+                              />
+                            @if (
+                              formSubmitStatus &&
+                              !objprojectdetail.deliveryYearNbr &&
+                              objprojectdetail.deliveredToName &&
+                              objprojectdetail.deliveredToName != ''
+                              ) {
+                              <div
+                                class="text-danger"
+                                >
+                                *Deliverable Year {{ appConstant.requiredFieldErrorMsg }}
+                              </div>
+                            }
+                            <!-- <div class="text-danger" *ngIf="formSubmitStatus && !deliverableYearValid && objprojectdetail.deliveryYearNbr != ''">
+                            *Enter a vaild year
+                          </div> -->
+                        </div>
+                      </div>
+                      <div class="row mt-4">
+                        <div class="form-group col-sm-6">
+                          <label class="font-weight-bold mb-0">FGS Publication(s):</label>
+                          <!-- <input
+                          type="text"
+                          class="form-control mr-2"
+                          placeholder="Publication Number"
+                          /> -->
+                          <!--[(ngModel)]="objproductdetail.inclusion1"-->
+                          <div class="input-group">
+                            <input
+                              type="text"
+                              class="form-control"
+                              [(ngModel)]="objprojectdetail.publicationType"
+                              disabled
+                              />
+                            <div class="input-group-btn">
+                              <button
+                                class="btn btn-secondary btn-sm"
+                                data-toggle="modal"
+                                data-target="#publicationsListModal"
+                                data-backdrop="static"
+                                data-keyboard="false"
+                                (click)="onPublicationsModalOpen()"
+                                >
+                                <i class="fa fa-table"></i>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="form-group col-sm-6">
+                          <label class="font-weight-bold mb-0">Grant(s):</label>
+                          <input
+                            type="text"
+                            class="form-control mr-2"
+                            placeholder="Grants"
+                            [(ngModel)]="objprojectdetail.fgsGrantNbr"
+                            />
+                        </div>
+
+                        <div class="col-sm-12">
+                          <label class="font-weight-bold mb-0">Comments:</label>
+                          <textarea
+                            rows="3"
+                            class="form-control"
+                            maxlength="255"
+                            [(ngModel)]="objprojectdetail.comments"
+                          ></textarea>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  <div class="modal-footer">
+                    @if (!loadInViewOrEdit) {
+                      <button
+                        type="button"
+                        class="btn btn-primary"
+                        appDebounceClick
+                        (debounceClick)="savedetail()"
+                        >
+                        Save
+                      </button>
+                    }
+                    <button
+                      type="button"
+                      class="btn btn-primary"
+                      (click)="cancel()"
+                      #btnSampleProcessingclose
+                      data-dismiss="modal"
+                      aria-label="Close"
+                      >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <app-publications-list-modal
+              (publicationDetail)="getPublicationDetail($event)"
+            ></app-publications-list-modal>

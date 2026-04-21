@@ -1,0 +1,1453 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12 col-sm-12 p-0">
+      <div class="card">
+        <div class="card-body">
+          <fieldset class="scheduler-border">
+            <legend class="scheduler-border font-weight-bold">
+              {{ screenname == 'AdditionalWell' ? 'wgi Number:' : 'W Number:' }}
+              {{ boreholeNbr }} | Well Name:
+              {{ wellName ? wellName : 'Not Assigned' }}
+            </legend>
+            <div class="control-group">
+              <div class="clearfix">
+                <h4 class="float-left mr-3">
+                  Borehole Description Entry Information
+                </h4>
+
+                <div class="float-right">
+                  <button
+                    class="btn btn-primary btn-sm"
+                    (click)="location.back()"
+                    >
+                    Back
+                  </button>
+                  <!--<button class="btn btn-primary btn-sm">Export DAT</button>-->
+                  <!-- <button class="btn btn-primary btn-sm" (click)="getReportPDF()">Export Code</button> -->
+                </div>
+                @if (bhDirectoryKey != 0) {
+                  <div class="float-right" style="padding-right: 10px;">
+                    @if (!readOnlyMode && canVerify) {
+                      <button
+                        class="btn btn-primary btn-sm"
+                        (click)="verify()"
+                        >
+                        Verify
+                      </button>
+                    }
+                  </div>
+                }
+                @if (bhDirectoryKey != 0) {
+                  <div class="float-right" style="padding-right: 10px;">
+                    @if (!readOnlyMode) {
+                      <button
+                        class="btn btn-primary btn-sm"
+                        data-target="#reassignmentModal"
+                        data-toggle="modal"
+                        data-backdrop="static"
+                        data-keyboard="false"
+                        >
+                        Reassign
+                      </button>
+                    }
+                  </div>
+                }
+              </div>
+              @if (objData.wellNumber) {
+                <div class="pt-2 pl-2">
+                  <span class="font-weight-bold">Entry By: </span
+                    >{{ objData.createUserName }}
+                    <span class="font-weight-bold">From: </span
+                      >{{ objData.entryStartDate }}
+                      <span class="font-weight-bold">To: </span
+                        >{{ objData.entryEndDate }}
+                      </div>
+                    }
+
+                    <div class="row pt-2">
+                      <div class="col-md-12 col-sm-12">
+                        <div class="row">
+                          <span class="pl-3 ml-3 pb-2 text-danger">{{ errMsg }}</span>
+                        </div>
+                        <div class="row">
+                          <div class="col-md-3 col-sm-12">
+                            <div class="col-md-12 col-sm-12 font-weight-bold">
+                              Geologist:<span class="req">*</span>
+                            </div>
+                            <div class="col-md-12 col-sm-12">
+                              @if (!readOnlyMode) {
+                                <app-dropdown
+                                  [optionConfig]="appConstant.GetgeologistConfig"
+                                  name="geologistConfig"
+                                  [(ngModel)]="objData.geologistKey"
+                                ></app-dropdown>
+                              }
+                              @if (readOnlyMode) {
+                                <input
+                                  class="form-control"
+                                  [(ngModel)]="objData.geologistKey"
+                                  disabled
+                                  />
+                              }
+                            </div>
+                            @if (objData.geologistKey == '' && formSubmitStatus) {
+                              <div
+                                class="col-md-12 col-sm-12 text-danger"
+                                >
+                                *Geologist {{ appConstant.requiredFieldErrorMsg }}
+                              </div>
+                            }
+                          </div>
+                          <div class="col-md-3 col-sm-12">
+                            <div class="col-sm-12 col-md-12 font-weight-bold">
+                              Depth Worked (ft):<!--<span class="req">*</span>-->
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                              <input
+                                [disabled]="readOnlyMode"
+                                class="form-control form-control-sm"
+                                type="text"
+                                [(ngModel)]="objData.lowestBottomDepthNbr"
+                                [appNumbereightdecimaltwo]
+                                />
+                            </div>
+                            <!-- <div
+                            class="col-md-12 col-sm-12 text-danger"
+                        *ngIf="
+                          objData.lowestBottomDepthNbr == '' && formSubmitStatus
+                        "
+                            >
+                            *Depth Worked (ft) {{ appConstant.requiredFieldErrorMsg }}
+                          </div> -->
+                        </div>
+                        <div class="col-md-3 col-sm-12">
+                          <div class="col-sm-12 col-md-12 font-weight-bold">
+                            Top of Rock (ft):<!--<span class="req">*</span>-->
+                          </div>
+                          <div class="col-sm-12 col-md-12">
+                            <input
+                              [disabled]="readOnlyMode"
+                              class="form-control form-control-sm"
+                              type="text"
+                              [(ngModel)]="objData.topOfRockDepthNbr"
+                              [appNumbersevendecimaltwo]
+                              />
+                          </div>
+                          <!-- <div
+                          class="col-md-12 col-sm-12 text-danger"
+                        *ngIf="
+                          objData.topOfRockDepthNbr == '' && formSubmitStatus
+                        "
+                          >
+                          *Top of Rock (ft) {{ appConstant.requiredFieldErrorMsg }}
+                        </div> -->
+                      </div>
+
+                      <!-- <div class="col-md-3 col-sm-12">
+                      <div class="col-sm-12 col-md-12">
+                        <app-dropdown [optionConfig]="appConstant.formationCodeConfig" name="formationCodeConfig" [(ngModel)]="objData.formationKey"></app-dropdown>
+                      </div>
+
+                    </div> -->
+                  </div>
+
+                  <div class="row pt-4">
+                    <div class="col-md-3 col-sm-12">
+                      <div
+                        class="col-md-12 col-sm-12 font-weight-bold"
+                        style="padding-right: 0px;"
+                        >
+                        Total Samples/Intervals Described:<!--<span class="req">*</span>-->
+                      </div>
+                      <div class="col-md-12 col-sm-12">
+                        <input
+                          [disabled]="true"
+                          class="form-control form-control-sm"
+                          type="text"
+                          [ngModel]="totalCount"
+                          [appNumbertendecimaltwo]
+                          />
+                      </div>
+                      <!-- <div
+                      class="col-md-12 col-sm-12 text-danger"
+                        *ngIf="
+                          objData.sampleDescriptionCnt == '' && formSubmitStatus
+                        "
+                      >
+                      *Total Samples/Intervals Described {{ appConstant.requiredFieldErrorMsg }}
+                    </div> -->
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Samples/Intervals From (ft):<!--<span class="req">*</span>-->
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      <input
+                        [disabled]="readOnlyMode"
+                        class="form-control form-control-sm"
+                        type="text"
+                        [(ngModel)]="objData.topDepthStartNbr"
+                        [appNumbereightdecimaltwo]
+                        />
+                    </div>
+                    <!-- <div
+                    class="col-md-12 col-sm-12 text-danger"
+                        *ngIf="
+                          objData.topDepthStartNbr == '' && formSubmitStatus
+                        "
+                    >
+                    *Samples/Intervals From (ft) {{ appConstant.requiredFieldErrorMsg }}
+                  </div> -->
+                </div>
+                <div class="col-md-3 col-sm-12">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Samples/Intervals To (ft):<!--<span class="req">*</span>-->
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <input
+                      [disabled]="readOnlyMode"
+                      class="form-control form-control-sm"
+                      type="text"
+                      [(ngModel)]="objData.bottomDepthNbr"
+                      [appNumbereightdecimaltwo]
+                      />
+                  </div>
+                  <!-- <div
+                  class="col-md-12 col-sm-12 text-danger"
+                        *ngIf="
+                          objData.bottomDepthNbr == '' && formSubmitStatus
+                        "
+                  >
+                  *Samples/Intervals To (ft) {{ appConstant.requiredFieldErrorMsg }}
+                </div> -->
+              </div>
+              <div class="col-md-3 col-sm-12">
+                <div class="col-sm-12 col-md-12 font-weight-bold">
+                  Description Year:<!--<span class="req">*</span>-->
+                </div>
+                <div class="col-sm-12 col-md-12">
+                  <input
+                    [disabled]="readOnlyMode"
+                    class="form-control form-control-sm"
+                    type="text"
+                    maxlength="4"
+                    [(ngModel)]="objData.descriptionYearNbr"
+                    [appNumbertendecimalzero]
+                    />
+                  <!-- <my-date-picker
+                  [options]="appConstant.globaldatePickerConfig"
+                  [(ngModel)]="objData.descriptionYearNbr"
+                  [title]="appConstant.dateFormatTip"
+                ></my-date-picker> -->
+              </div>
+              <!-- <div
+              class="col-md-12 col-sm-12 text-danger"
+                        *ngIf="
+                          objData.descriptionYearNbr == '' && formSubmitStatus
+                        "
+              >
+              *Description year {{ appConstant.requiredFieldErrorMsg }}
+            </div> -->
+          </div>
+        </div>
+        <div class="row pt-4">
+          <div class="col-md-12 col-sm-12">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Comments:
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <input
+                [disabled]="readOnlyMode"
+                class="form-control form-control-sm"
+                type="Notes"
+                [(ngModel)]="objData.commentText"
+                [appVarcharfourklimit]
+                />
+            </div>
+            <!-- <div
+            class="col-md-12 col-sm-12 text-danger"
+                        *ngIf="
+                          objData.commentText == '' && formSubmitStatus
+                        "
+            >
+            *Comments {{ appConstant.requiredFieldErrorMsg }}
+          </div> -->
+        </div>
+      </div>
+
+      <div class="row pt-4">
+        <div class="col-md-3 col-sm-12">
+          <div
+            class="col-md-12 col-sm-12 font-weight-bold"
+            style="padding-right: 0px;"
+            >
+            Entry Created By:<!--<span class="req">*</span>-->
+          </div>
+          <div class="col-md-12 col-sm-12">
+            <input
+              [disabled]="true"
+              class="form-control form-control-sm"
+              type="text"
+              [ngModel]="objData.createUserName"
+              />
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-12">
+          <div class="col-sm-12 col-md-12 font-weight-bold">
+            Entry Created On:<!--<span class="req">*</span>-->
+          </div>
+          <div class="col-sm-12 col-md-12">
+            <input
+              [disabled]="true"
+              class="form-control form-control-sm"
+              type="text"
+              [(ngModel)]="objData.createTsDis"
+              />
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-12">
+          <div class="col-sm-12 col-md-12 font-weight-bold">
+            Verified By:<!--<span class="req">*</span>-->
+          </div>
+          <div class="col-sm-12 col-md-12">
+            <input
+              [disabled]="true"
+              class="form-control form-control-sm"
+              type="text"
+              [(ngModel)]="objData.descriptionVerifiedBy"
+              />
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-12">
+          <div class="col-sm-12 col-md-12 font-weight-bold">
+            Verified On:<!--<span class="req">*</span>-->
+          </div>
+          <div class="col-sm-12 col-md-12">
+            <input
+              [disabled]="true"
+              class="form-control form-control-sm"
+              type="text"
+              [(ngModel)]="objData.descriptionVerifiedDate"
+              />
+          </div>
+        </div>
+      </div>
+
+      <div class="row pt-4">
+        <div class="col-md-3 col-sm-12">
+          <div
+            class="col-md-12 col-sm-12 font-weight-bold"
+            style="padding-right: 0px;"
+            >
+            Last Modified By:<!--<span class="req">*</span>-->
+          </div>
+          <div class="col-md-12 col-sm-12">
+            <input
+              [disabled]="true"
+              class="form-control form-control-sm"
+              type="text"
+              [ngModel]="objData.modifyUserName"
+              />
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-12">
+          <div class="col-sm-12 col-md-12 font-weight-bold">
+            Last Modified On:<!--<span class="req">*</span>-->
+          </div>
+          <div class="col-sm-12 col-md-12">
+            <input
+              [disabled]="true"
+              class="form-control form-control-sm"
+              type="text"
+              [(ngModel)]="objData.modifyTsDis"
+              />
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+  <div class="row pt-4">
+    <div class="col-md-12 col-sm-12">
+      <div class="row pl-3">
+        <div
+          class="col-md-9 col-sm-9 pb-2"
+          [display]="objData.wellNumber"
+          >
+          <span class="font-weight-bold">
+            Depth:
+          </span>
+          {{ objData.samplesDepthFrom }}-{{
+          objData.samplesDepthTo
+          }}
+          <span class=" pl-3 font-weight-bold">
+            Recovery Type:
+          </span>
+          {{ objData.sampleType }}
+          <span class="pl-3 font-weight-bold">
+            Boxes:
+          </span>
+          {{ objData.boxCnt }}
+        </div>
+        <div class="col-md-3 col-sm-3 pb-2">
+          <span class="clearfix mb-2">
+            @if (!readOnlyMode) {
+              <button
+                class="btn btn-primary btn-sm float-right"
+                appDebounceClick
+                (debounceClick)="addDescriptionEntry()"
+                [debounceTime]="0"
+                >
+                {{
+                objData.bhDirectoryKey
+                ? 'Update Description Entry'
+                : 'Add Description Entry'
+                }}
+              </button>
+            }
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="row pt-4" *ngIf="objData.descriptionVerifiedBy">
+  <div class="col-md-12 col-sm-12">
+    <div class="row pl-3">
+      <div class="col-sm-4">
+        <span class="font-weight-bold">Verified By:</span>
+        {{ objData.descriptionVerifiedBy }}
+      </div>
+      <div class="col-sm-4">
+        <span class="font-weight-bold">Verified On:</span>
+        {{ objData.descriptionVerifiedDate }}
+      </div>
+    </div>
+  </div>
+</div> -->
+
+@if (isLithologicDescEntExist) {
+  <div class="row mt-4">
+    <div class="card w-100">
+      <div
+        class="card-header border-0 bg-white cursor-pointer"
+        id="formationPicksHeader"
+        data-toggle="collapse"
+        data-target="#formationPicks"
+        aria-expanded="true"
+        aria-controls="formationPicks"
+        >
+        <h6 class="mb-0 font-weight-bold">
+          - Formation Picks
+        </h6>
+      </div>
+      <span
+        id="formationPicks"
+        class="collapse show"
+        aria-labelledby="formationPicksHeader"
+        >
+        <div class="card-body pt-0 pb-1">
+          <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+              <thead>
+                <tr>
+                  <th
+                                class="table-th {{
+                                  'sort-' +
+                                    (formationPickOrderByItem == 'interval'
+                                      ? orderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  orderBy =
+                                    formationPickOrderByItem == 'interval' &&
+                                    orderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  formationPickOrderByItem = 'interval';
+                                  getFormationPickList()
+                                "
+                    >
+                    Interval
+                  </th>
+                  <th>Code</th>
+                  <th
+                                class="table-th {{
+                                  'sort-' +
+                                    (formationPickOrderByItem == 'formationDsc'
+                                      ? orderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  orderBy =
+                                    formationPickOrderByItem ==
+                                      'formationDsc' && orderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  formationPickOrderByItem = 'formationDsc';
+                                  getFormationPickList()
+                                "
+                    >
+                    Formation
+                  </th>
+                  <th>Type</th>
+                  <th>Action(s)</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (
+                  formationPickList) {
+                  @for (
+                    item of formationPickList; track
+                    item; let i = $index) {
+                    <tr
+                      >
+                      <td>{{ item.interval }}</td>
+                      <td>{{ item.formationUnitCode }}</td>
+                      <td>{{ item.formationDsc }}</td>
+                      <td>
+                        @if (item.noFillInd == 'Y') {
+                          <div>
+                            Fill Material
+                          </div>
+                        }
+                        @if (item.noPickInd == 'Y') {
+                          <div>
+                            No Pick
+                          </div>
+                        }
+                        @if (item.noSampleInd == 'Y') {
+                          <div>
+                            No Sample
+                          </div>
+                        }
+                        @if (
+                          item.noSampleInd != 'Y' &&
+                          item.noPickInd != 'Y' &&
+                          item.noFillInd != 'Y'
+                          ) {
+                          <div
+                          ></div>
+                        }
+                      </td>
+                      <td>
+                        <div style="white-space: nowrap;">
+                          @if (!readOnlyMode) {
+                            <button
+                              data-target="#formationPickDetailsModal"
+                              data-toggle="modal"
+                              (click)="Update(item)"
+                              data-backdrop="static"
+                              data-keyboard="false"
+                              class="btn btn-sm btn-default bg-transparent"
+                              tooltip="View/Edit Well Picks Information"
+                              >
+                              <i class="fa fa-edit"></i>
+                            </button>
+                          }
+                          @if (!readOnlyMode) {
+                            <button
+                              class="btn btn-sm p-0 mr-2 bg-transparent"
+                              tooltip="Delete PickUp Data"
+                              data-toggle="modal"
+                              data-target="#verificationTabDeleteConfirmModal"
+                              (click)="confirmDeleteModal(i, 'PICKUP')"
+                              >
+                              <i class="fa fa-trash"></i>
+                            </button>
+                          }
+                          @if (item.indicator == 'Y') {
+                            <span
+                              class="font-weight-bold"
+                              >
+                              Verified
+                            </span>
+                          }
+                          @if (item.indicator != 'Y') {
+                            <span
+                              class="font-weight-bold"
+                              >
+                              Not Verified
+                            </span>
+                          }
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                } @else {
+                  <tr>
+                    <td class="text-center" colspan="5">
+                      {{ appConstant.NoDataFoundMsg }}
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+            @if (
+              formationPickTotalItems >
+              appConstant.minRecordsPerPage
+              ) {
+              <pagination
+                [totalItems]="formationPickTotalItems"
+                [itemsPerPage]="appConstant.minRecordsPerPage"
+                          (pageChanged)="
+                            formationPickintialPageNumber = $event.page;
+                            getFormationPickList()
+                          "
+                [boundaryLinks]="true"
+                previousText="&lsaquo;"
+                nextText="&rsaquo;"
+                firstText="&laquo;"
+                lastText="&raquo;"
+              ></pagination>
+            }
+          </div>
+          <div class="clearfix mb-2">
+            @if (!readOnlyMode) {
+              <button
+                class="btn btn-primary btn-sm float-right"
+                data-toggle="modal"
+                data-target="#formationPickDetailsModal"
+                #btnSampleProcessing
+                data-backdrop="static"
+                data-keyboard="false"
+                >
+                Add Formation Pick
+              </button>
+            }
+          </div>
+        </div>
+      </span>
+    </div>
+    <div class="card w-100">
+      <div
+        class="card-header border-0 bg-white cursor-pointer"
+        id="descriptionIntervalsHeader"
+        data-toggle="collapse"
+        data-target="#descriptionIntervals"
+        aria-expanded="true"
+        aria-controls="descriptionIntervals"
+        >
+        <h6 class="mb-0 font-weight-bold">
+          - Description Intervals
+        </h6>
+      </div>
+      <div
+        id="descriptionIntervals"
+        class="collapse show"
+        aria-labelledby="descriptionIntervalsHeader"
+        >
+        <div class="card-body pt-0 pb-1">
+          <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+              <thead>
+                <tr>
+                  <th
+                                class="table-th {{
+                                  'sort-' +
+                                    (descIntervalOrderByItem == 'interval'
+                                      ? orderBy
+                                      : 'both')
+                                }}"
+                                (click)="
+                                  orderBy =
+                                    descIntervalOrderByItem == 'interval' &&
+                                    orderBy == 'asc'
+                                      ? 'desc'
+                                      : 'asc';
+                                  descIntervalOrderByItem = 'interval';
+                                  getDescriptionIntervalList()
+                                "
+                    >
+                    Interval (ft)
+                  </th>
+                  <th>Rock Type</th>
+                  <th>Porosity Type</th>
+                  <!-- <th>Limestone Type</th> -->
+                  <th>Grain Size</th>
+                  <th>Accessory Minerals</th>
+                  <th>Features</th>
+                  <th>Fossils</th>
+                  <th>Action(s)</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (
+                  descIntervalPickList) {
+                  @for (
+                    item of descIntervalPickList; track
+                    item; let i = $index) {
+                    <tr
+                      >
+                      <td>{{ item.interval }}</td>
+                      <td>{{ item.type }}</td>
+                      <td>{{ item.porosity }}</td>
+                      <!-- <td>{{item.limestoneType}}</td>-->
+                      <td>{{ item.grainSize }}</td>
+                      <td>{{ item.accessoryMinerals }}</td>
+                      <td>{{ item.features }}</td>
+                      <td>{{ item.SPECIES_TEXT }}</td>
+                      <td>
+                        <div style="white-space: nowrap;">
+                          @if (!readOnlyMode) {
+                            <button
+                              data-target="#descriptionDetailsModal"
+                              data-toggle="modal"
+                                      (click)="
+                                        UpdateDiscription(
+                                          item.verifiedBhDescripKey,
+                                          false,
+                                          item
+                                        )
+                                      "
+                              data-backdrop="static"
+                              data-keyboard="false"
+                              class="btn btn-sm btn-default bg-transparent"
+                              tooltip="View/Edit Well Picks Information"
+                              >
+                              <i class="fa fa-edit"></i>
+                            </button>
+                          }
+                          @if (!readOnlyMode) {
+                            <button
+                              class="btn btn-sm p-0 mr-2 bg-transparent"
+                              tooltip="Delete description Data"
+                              data-toggle="modal"
+                              data-target="#verificationTabDeleteConfirmModal"
+                                      (click)="
+                                        confirmDeleteModal(i, 'DESCRIPTION')
+                                      "
+                              >
+                              <i class="fa fa-trash"></i>
+                            </button>
+                          }
+                          @if (item.isBhVerified == 'Y') {
+                            <span
+                              class="font-weight-bold"
+                              >
+                              Verified
+                            </span>
+                          }
+                          @if (item.isBhVerified != 'Y') {
+                            <span
+                              class="font-weight-bold"
+                              >
+                              Not Verified
+                            </span>
+                          }
+                          <!-- <ng-container
+                                    *ngIf="
+                                      item.isBhVerified == 'Y';
+                                      else verifyBh
+                                    "
+                          >
+                          <label class="font-weight-bold">
+                            (Verified)
+                          </label>
+                        </ng-container>  -->
+                        <ng-template #verifyBh>
+                          <!-- <button class="btn btn-primary btn-sm" *disableControl="UserRoleEnum.BHDescriptionVerifyDescriptionBTN"
+                          data-target="#descriptionDetailsModal" data-toggle="modal" (click)="UpdateDiscription(item.verifiedBhDescripKey,true, item)"
+                          data-backdrop="static" data-keyboard="false">
+                          Verify Description
+                        </button> -->
+                      </ng-template>
+                    </div>
+                  </td>
+                </tr>
+              }
+            } @else {
+              <tr>
+                <td class="text-center" colspan="8">
+                  {{ appConstant.NoDataFoundMsg }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (
+          descIntervalTotalItems >
+          appConstant.minRecordsPerPage
+          ) {
+          <pagination
+            [totalItems]="descIntervalTotalItems"
+            [itemsPerPage]="10"
+                          (pageChanged)="
+                            descIntervalintialPageNumber = $event.page;
+                            getDescriptionIntervalList()
+                          "
+            [maxSize]="10"
+            [boundaryLinks]="true"
+            previousText="&lsaquo;"
+            nextText="&rsaquo;"
+            firstText="&laquo;"
+            lastText="&raquo;"
+          ></pagination>
+        }
+      </div>
+      <div class="clearfix mb-2">
+        @if (!readOnlyMode) {
+          <button
+            class="btn btn-primary btn-sm float-right"
+            data-toggle="modal"
+            data-target="#descriptionDetailsModal"
+            #btnDescription
+            data-backdrop="static"
+            data-keyboard="false"
+            (click)="addDescription()"
+            >
+            Add Interval
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card w-100">
+  <div
+    class="card-header border-0 bg-white cursor-pointer"
+    id="lithologicEntryCorrectionsHeader"
+    data-toggle="collapse"
+    data-target="#lithologicEntryCorrections"
+    aria-expanded="true"
+    aria-controls="lithologicEntryCorrections"
+    >
+    <h6 class="mb-0 font-weight-bold">
+      - Lithologic Entry Corrections
+    </h6>
+  </div>
+  <div
+    id="lithologicEntryCorrections"
+    class="collapse show"
+    aria-labelledby="lithologicEntryCorrectionsHeader"
+    >
+    <div class="card-body pt-0 pb-1">
+      <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+          <thead>
+            <tr>
+              <th>Depth Range (ft)</th>
+              <th>Correction Notes</th>
+              <th>Picks or Description</th>
+              <th>Original Check</th>
+              <th class="sort-both">Entered By</th>
+              <th class="sort-asc">Entered On</th>
+              <th>Action(s)</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (lithologicList) {
+              @for (
+                item of lithologicList; track
+                item; let i = $index) {
+                <tr
+                  >
+                  <td>
+                    {{
+                    item.correctedRecordTopDepthNbr !== ''
+                    ? item.correctedRecordTopDepthNbr
+                    : ''
+                    }}{{
+                    item.correctedRecordTopDepthNbr ||
+                    item.bottomDepthEndNbr
+                    ? '-'
+                    : ''
+                    }}{{
+                    item.bottomDepthEndNbr !== ''
+                    ? item.bottomDepthEndNbr
+                    : ''
+                    }}
+                  </td>
+                  <td>{{ item.correctionDetailDsc }}</td>
+                  @if (
+                    item.picksDescriptionText &&
+                    item.picksDescriptionText != ''
+                    ) {
+                    <td
+                      >
+                      {{
+                      item.picksDescriptionText
+                      .charAt(0)
+                      .toUpperCase() +
+                      item.picksDescriptionText.slice(1)
+                      }}
+                    </td>
+                  }
+                  @if (
+                    item.picksDescriptionText == null ||
+                    item.picksDescriptionText == ''
+                    ) {
+                    <td
+                    ></td>
+                  }
+                  <td>{{ item.comparedToOriginalInd }}</td>
+                  <td>{{ item.enteredBy }}</td>
+                  <td>{{ item.enteredDate | dateFormatPipe }}</td>
+                  <td>
+                    @if (!readOnlyMode) {
+                      <button
+                        class="btn p-0 bg-transparent"
+                        tooltip="View/Edit Lithologic Entry Corrections Information"
+                        (click)="editLithologicCorrection(item)"
+                        data-target="#correctionsModal"
+                        data-toggle="modal"
+                        data-backdrop="static"
+                        data-keyboard="false"
+                        >
+                        <i class="fa fa-edit"></i>
+                      </button>
+                    }
+                    @if (!readOnlyMode) {
+                      <button
+                        class="btn btn-sm p-0 mr-2 bg-transparent"
+                        tooltip="Delete Lithologic Entry Corrections Information"
+                        data-toggle="modal"
+                        data-target="#entrycorrectionTabDeleteConfirmModal"
+                                    (click)="
+                                      confirmDeleteCorrectionId(
+                                        item.bhDescrCorrectionKey
+                                      )
+                                    "
+                        >
+                        <i class="fa fa-trash"></i>
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            } @else {
+              <tr>
+                <td class="text-center" colspan="7">
+                  {{ appConstant.NoDataFoundMsg }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (
+          lithologicTotalItems > appConstant.minRecordsPerPage
+          ) {
+          <pagination
+            [totalItems]="lithologicTotalItems"
+            [itemsPerPage]="appConstant.minRecordsPerPage"
+                          (pageChanged)="
+                            lithologicintialPageNumber = $event.page;
+                            getLithologicEntryCorrectionsList()
+                          "
+            [maxSize]="10"
+            [boundaryLinks]="true"
+            previousText="&lsaquo;"
+            nextText="&rsaquo;"
+            firstText="&laquo;"
+            lastText="&raquo;"
+          ></pagination>
+        }
+      </div>
+      <div class="row pt-2 pl-0">
+        <div class="col-md-12 col-sm-12"></div>
+      </div>
+      <div class="clearfix mt-2 mb-2 float-right">
+        @if (!readOnlyMode) {
+          <button
+            class="btn btn-primary btn-sm pr-2"
+            data-target="#correctionsModal"
+            data-toggle="modal"
+            data-backdrop="static"
+            data-keyboard="false"
+            >
+            Add Correction Notes
+          </button>
+        }
+        <!--*disableControl="UserRoleEnum.BHDescriptionVerifyDescriptionBTN"-->
+        <!--routerLink="/"-->
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card w-100">
+  <div
+    class="card-header border-0 bg-white cursor-pointer"
+    id="allLinkedDocumentsHeader"
+    data-toggle="collapse"
+    data-target="#allLinkedDocuments"
+    aria-expanded="true"
+    aria-controls="allLinkedDocuments"
+    >
+    <h6 class="mb-0 font-weight-bold">
+      - All Linked Documents
+    </h6>
+  </div>
+  <div
+    id="allLinkedDocuments"
+    class="collapse show"
+    aria-labelledby="allLinkedDocumentsHeader"
+    >
+    <div class="card-body pt-0 pb-1">
+      <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+          <thead>
+            <tr>
+              <th>File Location</th>
+              <th>Subfolder</th>
+              <th>File Name</th>
+              <th>Action(s)</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (
+              LinkDocumentList) {
+              @for (
+                item of LinkDocumentList; track
+                item; let i = $index) {
+                <tr
+                  >
+                  <td>{{ item.localServerPathText }}</td>
+                  <td>{{ item.subfolderArchivePathText }}</td>
+                  <td>{{ item.archiveFileName }}</td>
+                  <td>
+                    @if (!readOnlyMode) {
+                      <button
+                        class="btn p-0 bg-transparent"
+                        data-toggle="modal"
+                        tooltip="View/Edit Link Document"
+                                    (click)="
+                                      bindforEdit(item.fileStoreAssocKey)
+                                    "
+                        data-target="#docentryhyperlinkCDocModal"
+                        data-backdrop="static"
+                        data-keyboard="false"
+                        >
+                        <i class="fa fa-edit"></i>
+                      </button>
+                    }
+                    @if (!readOnlyMode) {
+                      <button
+                        class="btn btn-sm p-0 mr-2 bg-transparent"
+                        tooltip="Delete linked document details"
+                        data-toggle="modal"
+                        data-target="#LinkDocTabDeleteConfirmModal"
+                                    (click)="
+                                      confirmDeletefileStorePathKey(
+                                        item.fileStoreAssocKey
+                                      )
+                                    "
+                        >
+                        <i class="fa fa-trash"></i>
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            } @else {
+              <tr>
+                <td class="text-center" colspan="5">
+                  {{ appConstant.NoDataFoundMsg }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="clearfix mb-2">
+        @if (!readOnlyMode) {
+          <button
+            class="btn btn-primary btn-sm float-right"
+            data-toggle="modal"
+            data-target="#docentryhyperlinkCDocModal"
+            data-backdrop="static"
+            data-keyboard="false"
+            >
+            Add Document
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+}
+</div>
+</fieldset>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<app-formation-pick-details-modal
+  [verifiedDate]="objData.descriptionVerifiedDate"
+  [verifiedBhIndexKey]="verifiedBhIndexKey"
+  [bhDirectoryKey]="bhDirectoryKey"
+  [PickupKey]="service.PickupKey"
+  (refreshSignal)="initialLoad()"
+></app-formation-pick-details-modal>
+<app-borehole-description-details-modal
+  [descriptionVerifiedDate]="objData.descriptionVerifiedDate"
+  [DiscriptionKey]="service.DiscriptionKey"
+  [bhDirectoryKey]="bhDirectoryKey"
+  [wellName]="wellName"
+  [wellNumber]="boreholeNbr"
+  [fetchDescriptionTrigger]="service.fetchDescriptionTrigger"
+  (valueChangeDescription)="refreshPageAfterSave()"
+  #appBoreholeDesModal
+></app-borehole-description-details-modal>
+<app-color-index-chart-modal></app-color-index-chart-modal>
+<app-delete-confirm-modal
+  [ID]="'verificationTab'"
+  (delete)="deleteVerificationDetails()"
+  [message]="'Do you want to delete this record?'"
+></app-delete-confirm-modal>
+<app-delete-confirm-modal
+  [ID]="'entrycorrectionTab'"
+  (delete)="deleteEntryCorrectionData()"
+  [message]="'Do you want to delete this record?'"
+></app-delete-confirm-modal>
+<app-delete-confirm-modal
+  [ID]="'LinkDocTab'"
+  (delete)="deleteLinkDocData()"
+  [message]="'Do you want to delete this record?'"
+></app-delete-confirm-modal>
+
+<!-- <app-hyperlink-doc-modal></app-hyperlink-doc-modal> -->
+
+<div
+  class="modal bd-example-modal-lg fade"
+  id="docentryhyperlinkCDocModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="hyperlinkCDocModalLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog " role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="hyperlinkCDocModalLabel">
+          Hyperlink Document Form
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          (click)="ResetLinkDoc()"
+          #closeModal
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="col-md-12 col-sm-12">
+          <div class="row mt-2">
+            <div class="col-md-12 col-sm-12">
+              <app-dropdown
+                [optionConfig]="FileLocationConfig"
+                (selectedText)="getFileName($event)"
+                [(ngModel)]="fileLocation"
+              ></app-dropdown>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-12 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Subfolder:<span class="req">*</span>
+              </div>
+              <div class="col-md-12 col-sm-12 input-group">
+                <input
+                  class="form-control"
+                  type="text"
+                  [(ngModel)]="subFolder"
+                  />
+              </div>
+              @if (btnSaveClick && !subFolder) {
+                <div
+                  class="col-md-12 col-sm-12 text-danger"
+                  >
+                  *Subfolder {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-12 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                File Name:<span class="req">*</span>
+              </div>
+              <div class="col-md-12 col-sm-12 input-group">
+                <input
+                  class="form-control"
+                  type="text"
+                  [(ngModel)]="fileName"
+                  />
+              </div>
+              @if (btnSaveClick && !fileName) {
+                <div
+                  class="col-md-12 col-sm-12 text-danger"
+                  >
+                  *File Name {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+              <div class="col-md-12 col-sm-12 text-danger pb-2">
+                {{ message }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-between pt-1">
+        <!-- <button class="btn btn-sm btn-primary" (click)="viewFileExist()" type="button">View File
+      </button> -->
+      <div>
+        <button
+          aria-label="Close"
+          class="btn btn-sm btn-primary"
+          data-dismiss="modal"
+          appDebounceClick
+          (debounceClick)="saveRecord()"
+          [debounceTime]="0"
+          type="button"
+          >
+          Save
+        </button>
+        <button
+          aria-label="Close"
+          class="btn btn-sm btn-primary"
+          type="button"
+          data-dismiss="modal"
+          (click)="ResetLinkDoc()"
+          #CloseDoc
+          >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div
+  class="modal bd-example-modal-lg fade"
+  id="reassignmentModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="reassignmentModalLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog " role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="reassignmentModalLabel">
+          Reassign Borehole Description
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          #closeReassignmentModal
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        Please enter the W or wgi number of the inventory or additional well you
+        wish to reassign this description to.
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="reassignmentDesignation"
+          />
+        @if (
+          reassignmentDesignation &&
+          reassignmentModalSubmit &&
+          ((!reassignmentDesignation.toUpperCase().includes('W-') &&
+          !reassignmentDesignation.toUpperCase().includes('WGI-')) ||
+          (reassignmentDesignation.toUpperCase().includes('W-') &&
+          reassignmentDesignation.toUpperCase().includes('WGI-')))
+          ) {
+          <span
+            class="error text-danger"
+            >Well No Invalid</span
+            >
+          }
+        </div>
+        <div class="modal-footer justify-content-between pt-1">
+          <!-- <button class="btn btn-sm btn-primary" (click)="viewFileExist()" type="button">View File
+        </button> -->
+        <div>
+          <button
+            aria-label="Close"
+            class="btn btn-sm btn-primary"
+            data-dismiss="modal"
+            appDebounceClick
+            (debounceClick)="reassign()"
+            [debounceTime]="0"
+            type="button"
+            >
+            Reassign
+          </button>
+          <button
+            aria-label="Close"
+            class="btn btn-sm btn-primary"
+            type="button"
+            data-dismiss="modal"
+            #CancelReassignmentModal
+            >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- corrections modal -->
+<div
+  class="modal bd-example-modal-lg fade"
+  id="correctionsModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="correctionsModalLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog " role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="correctionsModalLabel">
+          Lithologic Entry Corrections
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          #closeCorrectionsModal
+          (click)="clearNewCorrection()"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-sm-12 col-md-6">
+            <span><b>Depth From:</b></span>
+            <input
+              type="number"
+              class="form-control"
+              [(ngModel)]="newCorrection.startInterval"
+              [appNumberGreterThanZeroWithDecimal]
+              />
+          </div>
+
+          <div class="col-sm-12 col-md-6">
+            <span><b>Depth To:</b></span>
+            <input
+              type="number"
+              class="form-control"
+              [(ngModel)]="newCorrection.endInterval"
+              [appNumberGreterThanZeroWithDecimal]
+              />
+          </div>
+
+          <div class="col-md-12 col-sm-12">
+            @if (
+              newCorrection.startInterval &&
+              newCorrection.endInterval &&
+              newCorrection.startInterval > newCorrection.endInterval
+              ) {
+              <span
+                class="text-danger"
+                >Depth To should be greater than Depth From</span
+                >
+              }
+            </div>
+
+            <div class="col-md-12 col-sm-12">
+              <span><b>Correction Notes:</b></span
+              ><span class="req">*</span>
+              <textarea
+                class="form-control form-control-sm"
+                rows="2"
+                [(ngModel)]="newCorrection.notes"
+              ></textarea>
+              @if (newCorrection.notes == '' && formSubmitStatus) {
+                <div
+                  class="text-danger"
+                  >
+                  *Correction Notes {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+
+            <div class="col-sm-12 col-md-6">
+              <span><b>Picks or Descriptions:</b></span
+              ><span class="req">*</span>
+              <select
+                class="form-control"
+                [(ngModel)]="newCorrection.picksOrDescriptions"
+                >
+                <option selected="true" value="">Please Select</option>
+                <option [value]="'picks'">Picks</option>
+                <option [value]="'descriptions'">Descriptions</option>
+              </select>
+              @if (
+                newCorrection.picksOrDescriptions == '' && formSubmitStatus
+                ) {
+                <div
+                  class="text-danger"
+                  >
+                  *Picks or Descriptions {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+
+            <div class="col-sm-12 col-md-6 pt-3">
+              <div class="custom-control custom-checkbox custom-control-inline">
+                <input
+                  type="checkbox"
+                  min="1"
+                  maxlength="30"
+                  class="custom-control-input"
+                  style="width: 100%;"
+                  id="originalCheck"
+                  [(ngModel)]="newCorrection.originalCheck"
+                  />
+                <label class="custom-control-label pt-1" for="originalCheck"
+                  ><b>Original Check</b></label
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer justify-content-between pt-1">
+            <!-- <button class="btn btn-sm btn-primary" (click)="viewFileExist()" type="button">View File
+          </button> -->
+          <div>
+            <button
+              aria-label="Close"
+              class="btn btn-sm btn-primary"
+              data-dismiss="modal"
+              appDebounceClick
+              (debounceClick)="saveCorrection()"
+              [debounceTime]="0"
+              type="button"
+              >
+              Save
+            </button>
+            <button
+              aria-label="Close"
+              class="btn btn-sm btn-primary"
+              type="button"
+              data-dismiss="modal"
+              #CancelCorrectionsModal
+              (click)="clearNewCorrection()"
+              >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,980 @@
+<div
+  class="modal fade "
+  #abc
+  id="AddANewArchiveDataSourceModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="AddANewArchiveDataSourceModalLabel"
+  aria-hidden="true"
+  [style.display]="done ? 'block' : 'none'"
+  [style.padding-right.px]="done ? 17 : 0"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="AddANewArchiveDataSourceModalLabel">
+          Archive Well Information
+        </h5>
+        <button hidden #abcd data-dismiss="modal" aria-label="Close"></button>
+        <button
+          type="button"
+          class="close"
+          aria-label="Close"
+          (click)="resetDefaultValues($event)"
+          #closeAddExpenseModal
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="text-danger mt-2">
+          {{ archiveValidationMsg }}
+        </div>
+
+        <div class="row mb-2">
+          <div class="col-md-9 col-sm-12 p-0 ">
+            <div class="font-weight-bold col-md-12">
+              Source:<span class="req">*</span>
+            </div>
+            <div class="row m-0">
+              <div class="col-md-12">
+                <input
+                  class="form-control mr-2"
+                  type="text"
+                  maxlength="255"
+                  [(ngModel)]="archiveDetails.sourceLocationText"
+                  />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row font-weight-bold mt-1">
+          <div class="col-md-12 col-sm-3 p-0 ">
+            <div class="font-weight-bold col-md-12">Comments:</div>
+            <div class="row m-0">
+              <div class="col-md-12">
+                <textarea
+                  class="form-control"
+                  rows="2"
+                  maxlength="4000"
+                  [(ngModel)]="archiveDetails.commentText"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+        <br />
+
+        <div class="row">
+          <div class="col-sm-12">
+            Please select one or more location formats and fill the selected
+            section(s) completely.
+          </div>
+        </div>
+
+        <div class="row font-weight-bold mt-2 mb-2">
+          <div
+            class="col-md-12"
+            style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start;"
+            >
+            <input type="checkbox" [(ngModel)]="trsSelected" />
+            <h5 style="margin-left: 5px;"><b>TRS Location:</b></h5>
+          </div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="col-md-6 col-sm-3 p-0 mb-2">
+            <div class="col-md-12">
+              <div class="row">
+                <div class="col-md-6 col-sm-12 pr-1">
+                  <b>Township:</b
+                    >@if (trsSelected) {
+                    <span class="text-danger">*</span>
+                  }
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="archiveDetails.townshipNbr"
+                    pattern="^[+-]?[0-9]{0,5}?$"
+                    #townshipNbr="ngModel"
+                    [disabled]="!trsSelected"
+                    />
+                  <div class="row">
+                    @if (townshipNbr.errors) {
+                      <div class="col-md-12 col-sm-12">
+                        <div [hidden]="!townshipNbr.errors.pattern">
+                          <span class="text-danger">
+                            {{ appConstant.validation5_0Msg }}
+                          </span>
+                        </div>
+                      </div>
+                    }
+                    @if (
+                      formSubmitStatus &&
+                      trsSelected &&
+                      !archiveDetails.townshipNbr
+                      ) {
+                      <div
+                        style="margin-left: 15px;"
+                        class="text-danger"
+                        >
+                        *Township is required
+                      </div>
+                    }
+                  </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 pl-2">
+                  @if (trsSelected) {
+                    <app-dropdown
+                      [optionConfig]="appConstant.LatitudeConfig"
+                      [(ngModel)]="archiveDetails.townshipNorthSouthInd"
+                    ></app-dropdown>
+                  }
+                  @if (!trsSelected) {
+                    <input
+                      type="text"
+                      class="form-control"
+                      [(ngModel)]="archiveDetails.townshipNorthSouthInd"
+                      disabled
+                      />
+                  }
+                  @if (
+                    formSubmitStatus &&
+                    trsSelected &&
+                    !archiveDetails.townshipNorthSouthInd
+                    ) {
+                    <div
+                      class="text-danger"
+                      >
+                      *Direction is required
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-sm-3 p-0  mb-2">
+            <div class="col-md-12">
+              <div class="row">
+                <div class="col-md-6 col-sm-12 pr-1">
+                  <b>Range:</b
+                    >@if (trsSelected) {
+                    <span class="text-danger">*</span>
+                  }
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="archiveDetails.rangeNbr"
+                    pattern="^[+-]?[0-9]{0,5}?$"
+                    #rangeNbr="ngModel"
+                    [disabled]="!trsSelected"
+                    />
+                  <div class="row">
+                    @if (rangeNbr.errors) {
+                      <div class="col-md-12 col-sm-12">
+                        <div [hidden]="!rangeNbr.errors.pattern">
+                          <span class="text-danger">
+                            {{ appConstant.validation5_0Msg }}
+                          </span>
+                        </div>
+                      </div>
+                    }
+                    @if (
+                      formSubmitStatus &&
+                      trsSelected &&
+                      !archiveDetails.rangeNbr
+                      ) {
+                      <div
+                        style="margin-left: 15px;"
+                        class="text-danger"
+                        >
+                        *Range is required
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-md-6 col-sm-12 pl-1">
+                  @if (trsSelected) {
+                    <app-dropdown
+                      [optionConfig]="appConstant.LongitudeConfig"
+                      [(ngModel)]="archiveDetails.rangeEastWestInd"
+                      [disabled]="!trsSelected"
+                    ></app-dropdown>
+                  }
+                  @if (!trsSelected) {
+                    <input
+                      type="text"
+                      class="form-control"
+                      [(ngModel)]="archiveDetails.rangeEastWestInd"
+                      disabled
+                      />
+                  }
+                  @if (
+                    formSubmitStatus &&
+                    trsSelected &&
+                    !archiveDetails.rangeEastWestInd
+                    ) {
+                    <div
+                      class="text-danger"
+                      >
+                      *Direction is required
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-sm-3 p-0 ">
+            <div class="font-weight-bold col-md-12">
+              Section:@if (trsSelected) {
+              <span class="text-danger">*</span>
+            }
+          </div>
+          <div class="col-md-12 col-sm-12 pr-1">
+            <input
+              class="form-control"
+              type="text"
+              [(ngModel)]="archiveDetails.sectionNbr"
+              pattern="^[+-]?[0-9]{0,5}?$"
+              #sectionNbr="ngModel"
+              [disabled]="!trsSelected"
+              />
+            <div class="row">
+              @if (sectionNbr.errors) {
+                <div class="col-md-12 col-sm-12 ">
+                  <div [hidden]="!sectionNbr.errors.pattern">
+                    <span class="text-danger">
+                      {{ appConstant.validation5_0Msg }}
+                    </span>
+                  </div>
+                </div>
+              }
+              @if (
+                formSubmitStatus &&
+                trsSelected &&
+                !archiveDetails.sectionNbr
+                ) {
+                <div
+                  style="margin-left: 15px;"
+                  class="text-danger"
+                  >
+                  *Section is required
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="col-md-3 col-sm-3 ">
+
+        <app-dropdown [optionConfig]="appConstant.QuadConfig" [(ngModel)]="archiveDetails.quarterCodeKey"></app-dropdown>
+
+      </div> -->
+    </div>
+    <hr />
+    <div class="row mb-2">
+      <div class="col-md-12 col-sm-12">
+        <div class="row font-weight-bold mt-3 mb-2">
+          <div class="col-md-12">
+            Quarters Code:
+          </div>
+        </div>
+        <div class="row mt-2">
+          <div class="col-md-3 col-sm-12">
+            <app-dropdown
+              [optionConfig]="quadConfig1"
+              [(ngModel)]="archiveDetails.quart1"
+            ></app-dropdown>
+          </div>
+          <div class="col-md-3 col-sm-12">
+            <app-dropdown
+              [optionConfig]="quadConfig2"
+              [(ngModel)]="archiveDetails.quart2"
+            ></app-dropdown>
+          </div>
+          <div class="col-md-3 col-sm-12">
+            <app-dropdown
+              [optionConfig]="quadConfig3"
+              [(ngModel)]="archiveDetails.quart3"
+            ></app-dropdown>
+          </div>
+          <div class="col-md-3 col-sm-12">
+            <app-dropdown
+              [optionConfig]="quadConfig4"
+              [(ngModel)]="archiveDetails.quart4"
+            ></app-dropdown>
+          </div>
+        </div>
+      </div>
+    </div>
+    <hr />
+    <br />
+    <div class="row font-weight-bold mt-3 mb-2">
+      <div
+        class="col-md-12"
+        style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start;"
+        >
+        <input type="checkbox" [(ngModel)]="geographicSelected" />
+        <h5 style="margin-left: 5px;"><b>Geographic Coordinate:</b></h5>
+      </div>
+    </div>
+
+    <div class="row mt-3 mb-2">
+      <div
+        class="col-md-6 col-sm-12 p-0"
+        style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center; padding: 15px;"
+        >
+        <div style="display: flex; flex-direction: column;">
+          <div class="font-weight-bold col-md-12">
+            Latitude:@if (geographicSelected) {
+            <span class="text-danger"
+              >*</span
+              >
+            }
+          </div>
+
+          <div
+            style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center; padding-left: 15px;"
+            >
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="archiveDetails.latitudeDegreesNbr"
+              pattern="^[+-]?[0-9]{0,2}?$"
+              #latitudeDegreesNbr="ngModel"
+              [disabled]="!geographicSelected"
+              />
+            <div class="input-group-btn">&deg;</div>
+
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="archiveDetails.latitudeMinutesNbr"
+              pattern="^[+-]?[0-9]{0,2}?$"
+              #latitudeMinutesNbr="ngModel"
+              [disabled]="!geographicSelected"
+              style="margin-left: 5px;"
+              />
+            <div class="input-group-btn">'</div>
+
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="archiveDetails.latitudeSecondsNbr"
+              pattern="^[+-]?[0-9]{0,2}(\.[0-9]{0,4})?$"
+              #latitudeSecondsNbr="ngModel"
+              [disabled]="!geographicSelected"
+              style="margin-left: 5px;"
+              />
+            <div class="input-group-btn">"</div>
+          </div>
+
+          @if (
+            formSubmitStatus &&
+            geographicSelected &&
+            (!archiveDetails.latitudeDegreesNbr ||
+            !archiveDetails.latitudeMinutesNbr ||
+            !archiveDetails.latitudeSecondsNbr)
+            ) {
+            <div
+              style="margin-left: 15px;"
+              class="text-danger"
+              >
+              *Latitude is required
+            </div>
+          }
+        </div>
+
+        <div
+          style="display: flex; flex-direction: column;"
+          style="margin-left: 5px;"
+          >
+          <div class="font-weight-bold col-md-12">
+            Direction:@if (geographicSelected) {
+            <span class="text-danger"
+              >*</span
+              >
+            }
+          </div>
+          @if (geographicSelected) {
+            <app-dropdown
+              [optionConfig]="appConstant.LatitudeConfig"
+              [(ngModel)]="archiveDetails.latitudeDirectionText"
+            ></app-dropdown>
+          }
+          @if (!geographicSelected) {
+            <input
+              class="form-control"
+              type="text"
+              [(ngModel)]="archiveDetails.latitudeSecondsNbr"
+              disabled
+              />
+          }
+          @if (
+            formSubmitStatus &&
+            geographicSelected &&
+            !archiveDetails.latitudeDirectionText
+            ) {
+            <div
+              class="text-danger"
+              >
+              *Direction is required
+            </div>
+          }
+        </div>
+
+        <div>
+          @if (latitudeDegreesNbr.errors) {
+            <div>
+              <div [hidden]="!latitudeDegreesNbr.errors.pattern">
+                <span class="text-danger">
+                  In Latitude Degree Number,
+                  {{ appConstant.validation2_0Msg }}
+                </span>
+              </div>
+            </div>
+          }
+          @if (latitudeMinutesNbr.errors) {
+            <div class="pt-1">
+              <div [hidden]="!latitudeMinutesNbr.errors.pattern">
+                <span class="text-danger ">
+                  In Latitude Minute Number,
+                  {{ appConstant.validation2_0Msg }}
+                </span>
+              </div>
+            </div>
+          }
+          @if (latitudeSecondsNbr.errors) {
+            <div class="pt-1">
+              <div [hidden]="!latitudeSecondsNbr.errors.pattern">
+                <span class="text-danger pt-1">
+                  In Latitude Seconds Number,
+                  {{ appConstant.validation6_4Msg }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div
+        class="col-md-6 col-sm-12 p-0"
+        style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center; padding: 15px;"
+        >
+        <div style="display: flex; flex-direction: column;">
+          <div class="font-weight-bold col-md-12">
+            Longitude:@if (geographicSelected) {
+            <span class="text-danger"
+              >*</span
+              >
+            }
+          </div>
+          <div
+            style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center; padding-left: 15px;"
+            >
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="archiveDetails.longitudeDegreesNbr"
+              pattern="^[+-]?[0-9]{0,3}?$"
+              #longitudeDegreesNbr="ngModel"
+              [disabled]="!geographicSelected"
+              />
+            <div class="input-group-btn">&deg;</div>
+
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="archiveDetails.longitudeMinutesNbr"
+              pattern="^[+-]?[0-9]{0,2}?$"
+              #longitudeMinutesNbr="ngModel"
+              [disabled]="!geographicSelected"
+              style="margin-left: 5px;"
+              />
+            <div class="input-group-btn">'</div>
+
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="archiveDetails.longitudeSecondsNbr"
+              pattern="^[+-]?[0-9]{0,2}(\.[0-9]{0,4})?$"
+              #longitudeSecondsNbr="ngModel"
+              [disabled]="!geographicSelected"
+              style="margin-left: 5px;"
+              />
+            <div class="input-group-btn">"</div>
+          </div>
+
+          @if (
+            formSubmitStatus &&
+            geographicSelected &&
+            (!archiveDetails.longitudeDegreesNbr ||
+            !archiveDetails.longitudeMinutesNbr ||
+            !archiveDetails.longitudeSecondsNbr)
+            ) {
+            <div
+              style="margin-left: 15px;"
+              class="text-danger"
+              >
+              *Longitude is required
+            </div>
+          }
+        </div>
+
+        <div
+          style="display: flex; flex-direction: column; margin-right: 15px;"
+          >
+          <div class="font-weight-bold col-md-12">
+            Direction:@if (geographicSelected) {
+            <span class="text-danger"
+              >*</span
+              >
+            }
+          </div>
+          <div
+            style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center; padding-left: 15px;"
+            >
+            @if (geographicSelected) {
+              <app-dropdown
+                [optionConfig]="appConstant.LongitudeConfig"
+                [(ngModel)]="archiveDetails.longitudeDirectionText"
+              ></app-dropdown>
+            }
+            @if (!geographicSelected) {
+              <input
+                class="form-control"
+                type="text"
+                [(ngModel)]="archiveDetails.longitudeDirectionText"
+                disabled
+                />
+            }
+          </div>
+          @if (
+            formSubmitStatus &&
+            geographicSelected &&
+            !archiveDetails.longitudeDirectionText
+            ) {
+            <div
+              style="margin-left: 15px;"
+              class="text-danger"
+              >
+              *Direction is required
+            </div>
+          }
+        </div>
+
+        <div>
+          @if (longitudeDegreesNbr.errors) {
+            <div>
+              <div [hidden]="!longitudeDegreesNbr.errors.pattern">
+                <span class="text-danger ">
+                  In Longitude Degree Number,
+                  {{ appConstant.validation3_0Msg }}
+                </span>
+              </div>
+            </div>
+          }
+          @if (longitudeMinutesNbr.errors) {
+            <div class="pt-1">
+              <div [hidden]="!longitudeMinutesNbr.errors.pattern">
+                <span class="text-danger ">
+                  In Longitude Minute Number,
+                  {{ appConstant.validation2_0Msg }}
+                </span>
+              </div>
+            </div>
+          }
+          @if (longitudeSecondsNbr.errors) {
+            <div class="pt-1">
+              <div [hidden]="!longitudeSecondsNbr.errors.pattern">
+                <span class="text-danger">
+                  In Longitude Seconds Number,
+                  {{ appConstant.validation6_4Msg }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-4 ">
+        @if (geographicSelected) {
+          <app-dropdown
+            [optionConfig]="appConstant.HorizDatum2"
+            [(ngModel)]="archiveDetails.fgsDatumCodeHorizKey"
+          ></app-dropdown>
+        }
+        @if (!geographicSelected) {
+          <span
+            ><b
+            >Horizontal Datum:@if (geographicSelected) {
+            <span
+              class="text-danger"
+              >*</span
+              >
+              }</b
+              ></span
+              >
+            }
+            @if (!geographicSelected) {
+              <input
+                class="form-control"
+                type="text"
+                [(ngModel)]="archiveDetails.fgsDatumCodeHorizKey"
+                disabled
+                />
+            }
+            @if (
+              formSubmitStatus &&
+              geographicSelected &&
+              !archiveDetails.fgsDatumCodeHorizKey
+              ) {
+              <div
+                class="text-danger"
+                >
+                *Horizontal Datum is required
+              </div>
+            }
+          </div>
+        </div>
+        <div class="row  mt-3">
+          <div class="col-md-4 col-sm-4 p-0 ">
+            <div class="font-weight-bold col-md-12">
+              Elevation (ft):@if (geographicSelected) {
+              <span
+                class="text-danger"
+                >*</span
+                >
+              }
+            </div>
+            <div class="row m-0">
+              <div class="col-md-12">
+                <input
+                  class="form-control"
+                  type="text"
+                  pattern="^[+-]?[0-9]{0,5}(\.[0-9]{0,2})?$"
+                  #documentedElevationNbr="ngModel"
+                  [(ngModel)]="archiveDetails.documentedElevationNbr"
+                  [disabled]="!geographicSelected"
+                  />
+              </div>
+              <div class="col-md-12 col-sm-12">
+                @if (documentedElevationNbr.errors) {
+                  <div>
+                    <div [hidden]="!documentedElevationNbr.errors.pattern">
+                      <span class="text-danger ">
+                        {{ appConstant.validation7_2Msg }}
+                      </span>
+                    </div>
+                  </div>
+                }
+                @if (
+                  formSubmitStatus &&
+                  geographicSelected &&
+                  !archiveDetails.documentedElevationNbr
+                  ) {
+                  <div
+                    class="text-danger"
+                    >
+                    *Elevation (ft) is required
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-4 p-0 ">
+            @if (geographicSelected) {
+              <app-dropdown
+                [optionConfig]="appConstant.VertDatum2"
+                [(ngModel)]="archiveDetails.fgsDatumCodeVertKey"
+              ></app-dropdown>
+            }
+            @if (!geographicSelected) {
+              <span><b>Vertical Datum:</b></span>
+            }
+            @if (!geographicSelected) {
+              <input
+                class="form-control"
+                type="text"
+                [(ngModel)]="archiveDetails.fgsDatumCodeVertKey"
+                disabled
+                />
+            }
+            @if (
+              formSubmitStatus &&
+              geographicSelected &&
+              !archiveDetails.fgsDatumCodeVertKey
+              ) {
+              <div
+                class="text-danger"
+                >
+                *Vertical Datum is required
+              </div>
+            }
+          </div>
+        </div>
+        <hr />
+        <br />
+
+        <div class="row  mt-3 mb-2">
+          <div
+            class="col-md-12 font-weight-bold"
+            style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start;"
+            >
+            <input type="checkbox" [(ngModel)]="alternateSelected" />
+            <h5 style="margin-left: 5px;">
+              <b>Alternate Coordinate System:</b>
+            </h5>
+          </div>
+        </div>
+        <div class="row  mt-1">
+          <div class="col-md-3 col-sm-3  ">
+            @if (alternateSelected) {
+              <app-dropdown
+                [optionConfig]="appConstant.TypeConfig"
+                [(ngModel)]="archiveDetails.altCoordSysCodeKey"
+              ></app-dropdown>
+            }
+            @if (!alternateSelected) {
+              <span><b>Type:</b></span>
+            }
+            @if (!alternateSelected) {
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="archiveDetails.altCoordSysCodeKey"
+                disabled
+                />
+            }
+            @if (
+              formSubmitStatus &&
+              alternateSelected &&
+              !archiveDetails.altCoordSysCodeKey
+              ) {
+              <div
+                class="text-danger"
+                >
+                *Type is required
+              </div>
+            }
+          </div>
+          <div class="col-md-3 col-sm-3 p-0 ">
+            <div class="font-weight-bold col-md-12">Easting (X):</div>
+            <div class="row m-0">
+              <div class="col-md-12">
+                <input
+                  class="form-control"
+                  type="text"
+                  pattern="^[+-]?[0-9]{0,6}(\.[0-9]{0,6})?$"
+                  #xCoordinateNbr="ngModel"
+                  [(ngModel)]="archiveDetails.xCoordinateNbr"
+                  [disabled]="!alternateSelected"
+                  />
+              </div>
+              <div class="col-md-12 col-sm-12">
+                @if (xCoordinateNbr.errors) {
+                  <div>
+                    <div [hidden]="!xCoordinateNbr.errors.pattern">
+                      <span class="text-danger ">
+                        {{ appConstant.validation12_6Msg }}
+                      </span>
+                    </div>
+                  </div>
+                }
+                @if (
+                  formSubmitStatus &&
+                  alternateSelected &&
+                  !archiveDetails.xCoordinateNbr
+                  ) {
+                  <div
+                    class="text-danger"
+                    >
+                    *Easting (X) is required
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-3 p-0 ">
+            <div class="font-weight-bold col-md-12">Northing (Y):</div>
+            <div class="row m-0">
+              <div class="col-md-12">
+                <input
+                  class="form-control"
+                  type="text"
+                  pattern="^[+-]?[0-9]{0,6}(\.[0-9]{0,6})?$"
+                  #yCoordinateNbr="ngModel"
+                  [(ngModel)]="archiveDetails.yCoordinateNbr"
+                  [disabled]="!alternateSelected"
+                  />
+              </div>
+              <div class="col-md-12 col-sm-12">
+                @if (yCoordinateNbr.errors) {
+                  <div>
+                    <div [hidden]="!yCoordinateNbr.errors.pattern">
+                      <span class="text-danger ">
+                        {{ appConstant.validation12_6Msg }}
+                      </span>
+                    </div>
+                  </div>
+                }
+                @if (
+                  formSubmitStatus &&
+                  alternateSelected &&
+                  !archiveDetails.yCoordinateNbr
+                  ) {
+                  <div
+                    class="text-danger"
+                    >
+                    *Northing (Y) is required
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-3 ">
+            @if (alternateSelected) {
+              <app-dropdown
+                [optionConfig]="appConstant.HorizDatum2"
+                [(ngModel)]="archiveDetails.fgsDatumCodeKey"
+              ></app-dropdown>
+            }
+            @if (!alternateSelected) {
+              <span><b>Horizontal Datum:</b></span>
+            }
+            @if (!alternateSelected) {
+              <input
+                class="form-control"
+                type="text"
+                [(ngModel)]="archiveDetails.fgsDatumCodeKey"
+                disabled
+                />
+            }
+            @if (
+              formSubmitStatus &&
+              alternateSelected &&
+              !archiveDetails.fgsDatumCodeKey
+              ) {
+              <div
+                class="text-danger"
+                >
+                *Horizontal Datum is required
+              </div>
+            }
+          </div>
+        </div>
+        <div class="row  mt-3">
+          <!-- <div class="col-md-3 col-sm-3 p-0 ">
+          <div class="font-weight-bold col-md-12">Drill Completion Date:</div>
+          <div class="row m-0">
+            <div class="col-md-12">
+              <my-date-picker
+                [options]="appConstant.GobalDatePickerConfig"
+                [(ngModel)]="archiveDetails.drillDate"
+                (inputFieldChanged)="validateDate($event)"
+              ></my-date-picker>
+            </div>
+            <div class="col-md-12 col-sm-12 text-danger">
+              {{ DateInvalidDateMsg }}
+            </div>
+          </div>
+        </div> -->
+        <!-- <div class="col-md-9 col-sm-12 p-0 ">
+        <div class="font-weight-bold col-md-12">Source:</div>
+        <div class="row m-0">
+          <div class="col-md-12">
+            <input
+              class="form-control mr-2"
+              type="text"
+              maxlength="255"
+              [(ngModel)]="archiveDetails.sourceLocationText"
+              />
+          </div>
+        </div>
+      </div> -->
+      <div class="col-md-6 col-sm-3 p-0">
+        <!-- <app-hyperlink-document [archiveDetails]="archiveDetails" (archiveDetails)="archiveDetails"></app-hyperlink-document> -->
+        <!--<app-hyperlink-doc-modal [ID]="'archiveDetail'" [archiveDetails]="archiveDetails" [documentData]="documentData" (geDocumentData)="getFileDocData($event)"></app-hyperlink-doc-modal>-->
+        <div class="font-weight-bold col-md-12">Hyperlinked Document:</div>
+        @if (archiveDetails) {
+          <div class="row m-0">
+            <div class="col-md-12 input-group">
+              <input
+                class="form-control mr-2"
+                type="text"
+                [(ngModel)]="archiveDetails.sourceDocumentHyperlinkText"
+                [disabled]="!alternateSelected"
+                />
+              <button
+                class="btn btn-sm p-0 mr-2 bg-transparent"
+                data-toggle="modal"
+                data-target="#archiveDetailhyperlinkCDocModal"
+                [disabled]="!alternateSelected"
+                data-keyboard="false"
+                data-backdrop="static"
+                >
+                <i
+                  class="fa fa-folder-open-o fa-2x mt-1"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </div>
+            <div class="col-md-12">
+              @if (
+                formSubmitStatus &&
+                alternateSelected &&
+                !archiveDetails.sourceDocumentHyperlinkText
+                ) {
+                <div
+                  class="text-danger"
+                  >
+                  *Hyperlinked Document is required
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- <div class="col-md-3 col-sm-3 p-0 ">
+      <div class="font-weight-bold col-md-12">Datum: </div>
+      <div class="row m-0">
+        <div class="col-md-12">
+          <app-dropdown [(ngModel)]="archiveDetails.selectedQuadrangle"></app-dropdown>
+        </div>
+      </div>
+    </div> -->
+  </div>
+</div>
+<div class="modal-footer">
+  <button
+    type="button"
+    class="btn btn-sm btn-primary"
+    appDebounceClick
+    (debounceClick)="saveArchiveDetail()"
+    [debounceTime]="0"
+    >
+    Save
+  </button>
+  <button
+    type="button"
+    class="btn btn-sm  btn-primary"
+    (click)="resetDefaultValues($event)"
+    >
+    Cancel
+  </button>
+</div>
+</div>
+</div>
+</div>
+<app-hyperlink-doc-modal
+  [ID]="'archiveDetail'"
+  (fileHyperLinkPath)="setHyperLinkPath($event)"
+  >
+</app-hyperlink-doc-modal>

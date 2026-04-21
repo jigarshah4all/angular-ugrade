@@ -1,0 +1,172 @@
+<div class="row">
+  <div
+    class="col-sm-8"
+    style="display: flex; flex-direction: row; justify-content: flex-start"
+    >
+    <div class="col-sm-5">
+      <div
+        class="control-group form-group"
+        style="display: flex; flex-direction: column"
+        >
+        <!-- <app-dropdown
+        [optionConfig]="appConstant.CountyConfig"
+        [(ngModel)]="selectedCounty"
+        (ngModelChange)="fetchUSGSQuad()"
+      ></app-dropdown> -->
+      <span>
+        <b>
+          County:
+        </b>
+      </span>
+      <div>
+        <select
+          class="form-control"
+          [(ngModel)]="selectedCounty"
+          (ngModelChange)="handleCountySelect()"
+          >
+          <option [value]="-1">Please Select</option>
+          @for (item of countyOptions; track item) {
+            <option [value]="item.id">{{
+              item.displayName
+            }}</option>
+          }
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-5">
+    <div
+      class="control-group form-group"
+      style="display: flex; flex-direction: column"
+      >
+      <span>
+        <b>
+          USGS Quadrangle:
+        </b>
+      </span>
+      <div>
+        <select class="form-control" [(ngModel)]="selectedQuadrangle">
+          <option [value]="-1">Please Select</option>
+          @for (item of quadOptions; track item) {
+            <option [value]="item.id">{{
+              item.displayName
+            }}</option>
+          }
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!--<div class="col-sm-3">
+  <div class="input-group" style="display: flex; flex-direction: column">
+    <app-dropdown
+      [optionConfig]="appConstant.formationConfig"
+      [(ngModel)]="selectedFormation"
+    ></app-dropdown>
+  </div>
+</div>-->
+<div style="display: flex; align-items: center;">
+  <div style="padding-left: 10px;">
+    <button class="btn btn-sm btn-primary" (click)="applyFilter()">
+      Filter
+    </button>
+  </div>
+  <div style="padding-left: 10px;">
+    <button class="btn btn-sm btn-primary" (click)="clearFilter()">
+      Clear
+    </button>
+  </div>
+</div>
+</div>
+<div
+  class="col-sm-4"
+  style="display: flex; align-items: center; justify-content: flex-end;"
+  >
+  <div class="d-flex  justify-content-end">
+    <button class="btn btn-sm btn-primary mr-2" (click)="exportExcel()">
+      Export to Excel
+    </button>
+    <button class="btn btn-sm btn-primary mr-2" (click)="viewReport()">
+      Export to PDF
+    </button>
+  </div>
+</div>
+</div>
+
+<div class="row mt-2">
+  <div class="col-md-8 col-sm-12">
+    @if (this.service.hideDrillFromTo) {
+      <div
+        class="col-sm-12 col-md-12 font-weight-bold"
+        >
+        <div class="row">
+          <div class="col-md-5 col-sm-12">
+            Drill/Collection Date From:
+          </div>
+          <div class="col-md-5 col-sm-12">
+            Drill/Collection Date To:
+          </div>
+        </div>
+      </div>
+    }
+    @if (this.service.hideDrillFromTo) {
+      <div class="col-sm-12 col-md-12">
+        <div class="row">
+          <div class="col-md-5 col-sm-12">
+            <!-- <my-date-picker
+              [options]="fromDatePickerOptions"
+              [selDate]="fromDate"
+              (dateChanged)="onFromDateChanged($event)"
+              [title]="appConstant.dateFormatTip"
+              >
+            </my-date-picker> -->            
+             <input
+                type="text"
+                class="form-control"
+                bsDatepicker
+                [(ngModel)]="fromDate"
+                (bsValueChange)="onFromDateChanged($event)"
+                [bsConfig]="{
+                  dateInputFormat: 'MM/DD/YYYY',
+                  containerClass: 'theme-blue'
+                }"
+            />
+            <!-- <input type="text" class="form-control" #dpFrom="bsDatepicker" [bsConfig]="bsConfig" [maxDate]="todayDate"
+            bsDatepicker [(ngModel)]="fromDate" />
+          <div class="input-group-btn">
+            <button class="btn btn-light btn-sm" (click)="dpFrom.show()" [attr.aria-expanded]="dpFrom.isOpen">
+              <i class="fa fa-calendar"></i>
+            </button>
+          </div> -->
+        </div>
+        <div class="col-md-5 col-sm-12">
+          <!-- <my-date-picker
+            [options]="ToDatePickerOptions"
+            [selDate]="toDate"
+            (dateChanged)="onToDateChanged($event)"
+            [title]="appConstant.dateFormatTip"
+          ></my-date-picker> -->
+         <input
+            type="text"
+            class="form-control"
+            bsDatepicker  
+            [(ngModel)]="toDate"
+            [minDate]="minToDate"
+            (bsValueChange)="onToDateChanged($event)"
+            [bsConfig]="{
+              dateInputFormat: 'MM/DD/YYYY',
+              containerClass: 'theme-blue'
+            }"
+          />
+        </div>
+        <!-- <div class="col-md-12 col-sm-12">
+        <span *ngIf="toDate && ((this.toDate - this.fromDate)/86400000) < 0" class="text-danger">
+          <b>To</b> Date should be greater than or equals to
+          <b>From</b> Date
+        </span>
+      </div> -->
+    </div>
+  </div>
+}
+</div>
+</div>

@@ -1,0 +1,323 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12 col-sm-12 p-0">
+      <div class="card">
+        <div class="card-body">
+          <fieldset class="scheduler-border">
+            <legend class="scheduler-border font-weight-bold">
+              Import File
+            </legend>
+            <div class="control-group">
+              <div class="row">
+                <div class="col-md-12 col-sm-12">
+                  <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                      <div class="font-weight">
+                        <p>
+                          Please select type of data to be Imported and then
+                          select the file to be Imported.
+                          <br />The file must be .xlsx Excel file.Please find
+                          the links below to get information on importing
+                          different types of files.
+                        </p>
+                      </div>
+                      <!--<div class="row">
+                      <div class="col-sm-12">
+                        <ul>
+                          <li><a href="javascript:void(0)" (click)="downloadInventoryWellData()" >Inventory Well Data</a></li>
+                          <img src="file:///D:/ImportExcelofBoreholeDescriptionSummary.xlsx" />
+                        </ul>
+                        <ul>
+                          <li><a href="javascript:void(0)"  >Borehole Description Data</a></li>
+                        </ul>
+                        <ul>
+                          <li><a href="javascript:void(0)">MSeries Description Data</a></li>
+                        </ul>
+                        <ul>
+                          <li><a href="javascript:void(0)">Borehole Data Updates</a></li>
+                        </ul>
+                      </div>
+                    </div>-->
+                    <div class="row">
+                      <div class="col-sm-4">
+                        <label class="font-weight-bold mb-0">
+                          Type:
+                          @if (Type == 0) {
+                            <span style="color:red">*</span>
+                          }
+                        </label>
+                        <select
+                          class="form-control pr-0"
+                          id="type"
+                          [(ngModel)]="Type"
+                          >
+                          <option selected="" value="0">Please Select</option>
+                          @for (item of TypeList; track item) {
+                            <option
+                              [ngValue]="item.id"
+                              >
+                              {{ item.displayName }}
+                            </option>
+                          }
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row">
+                      @if (formSubmit && Type == 0) {
+                        <div class="col-sm-6">
+                          <span class="text-danger">
+                            {{ selectType }}
+                          </span>
+                        </div>
+                      }
+                    </div>
+                    <br />
+                    <div class="row">
+                      <div class="col-sm-4">
+                        <label class="font-weight-bold mb-0">
+                          Select File to be Imported:
+                          @if (!Excel) {
+                            <span style="color:red">*</span>
+                          }
+                        </label>
+                        <input
+                          type="file"
+                          id="Excel"
+                          #fileInput
+                          name="Excel"
+                          [(ngModel)]="Excel"
+                          (change)="fileEvent($event)"
+                          />
+                        <!--<div class="custom-file">
+                        <input type="file" class="custom-file-input" id="customFile" [(ngModel)]="filename" >
+                        <label class="custom-file-label" for="customFile">Choose file</label>
+                      </div>-->
+                      @if (isImport && !Excel) {
+                        <div
+                          class="col-md-12 col-sm-12 text-danger"
+                          >
+                          *File is Required
+                        </div>
+                      }
+                    </div>
+                  </div>
+                  <div class="row">
+                    @if (formSubmit && !Excel) {
+                      <div class="col-sm-6">
+                        <span class="text-danger">
+                          Please Select File to import
+                        </span>
+                      </div>
+                    }
+                  </div>
+                  <br />
+                  <!-- <div class="row">
+                  <div class="col-sm-6">
+                    <input type="text" readonly [(ngModel)]="fileName" class="form-control pr-0" />
+                  </div>
+                </div> -->
+                <div class="row">
+                  @if (formSubmit) {
+                    <div class="col-sm-6">
+                      <span class="text-danger">
+                        {{ formMessage }}
+                      </span>
+                    </div>
+                  }
+                </div>
+                <br />
+                <div class="row">
+                  <div class="col-sm-4">
+                    <label></label>
+                    <button
+                      class="btn btn-sm btn-primary mr-2"
+                      (click)="onImport()"
+                      >
+                      Import File
+                    </button>
+                    <button
+                      class="btn btn-sm btn-primary mr-2"
+                      (click)="clear()"
+                      >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+</div>
+</div>
+</div>
+
+<div
+  class="modal bd-example-modal-lg fade"
+  id="lithoModal1"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="lithoModal1"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editModalLabel">
+          Lithologic File Import
+        </h5>
+        <button
+          type="button"
+          class="close"
+          aria-label="Close"
+          (click)="closeModal()"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- <p style="color: red; white-space: pre-wrap"> errorMessage </p> -->
+        <div class="container-fluid">
+          <div class="row">
+            <p class="font-weight-bold mb-0">
+              Have the Descriptions been Verified?
+            </p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-xs btn-primary" (click)="yesClick()">
+            Yes
+          </button>
+          <button class="btn btn-xs btn-primary" (click)="noClick()">
+            No
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal bd-example-modal-lg fade"
+  id="lithoModal2"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="lithoModal2"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editModalLabel">
+          Lithologic File Import
+        </h5>
+        <button
+          type="button"
+          class="close"
+          aria-label="Close"
+          (click)="closeModal()"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" style="height: 340px">
+        <div class="container-fluid" style="height: 75%">
+          <div
+            class="row"
+            style="display: flex; flex-direction: 'row'; align-items: flex-start; justify-content: space-around; flex-wrap: wrap;"
+            >
+            <div style="width: 225px;">
+              <label class="font-weight-bold mb-0">
+                Geologist:<span style="color:red">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                name="geologist"
+                [(ngModel)]="lithoImport.geologist"
+                (ngModelChange)="filterValues(lithoImport.geologist)"
+                (keydown)="handleAutosuggestKeypress($event)"
+                />
+              <div
+                style="position: absolute; display: inline-block; background-color: white; z-index: 999;"
+                >
+                @for (item of filteredValues; track item; let i = $index) {
+                  @if (i < MAX_AUTOSUGGEST_RESULTS) {
+                    @if (i == autoSuggestCursorIndex) {
+                      <div
+                        style="background-color: #007bff; color: white; padding: 10px; border: solid #cccccc 1px; cursor: pointer"
+                        (click)="setProcessedBy(item)"
+                        (mouseover)="handleAutosuggestMouseover($event, i)"
+                        >
+                        {{ item }}
+                      </div>
+                    }
+                    @if (i != autoSuggestCursorIndex) {
+                      <div
+                        style="background-color: white; color: black; padding: 10px; border: solid #cccccc 1px; cursor: pointer"
+                        (click)="setProcessedBy(item)"
+                        (mouseover)="handleAutosuggestMouseover($event, i)"
+                        >
+                        {{ item }}
+                      </div>
+                    }
+                  }
+                }
+              </div>
+              @if (isSave && !lithoImport.geologist) {
+                <div
+                  class="col-md-12 col-sm-12 text-danger"
+                  >
+                  *Geologist is Required
+                </div>
+              }
+            </div>
+            <div style="width: 225px;">
+              <label class="font-weight-bold mb-0">Date:</label
+                ><span style="color:red">*</span>
+                <!-- <my-date-picker
+                  [(options)]="geoDateOptions"
+                  (dateChanged)="onDateChanged($event)"
+                  [(ngModel)]="lithoImport.date"
+                  style="width: 100%;"
+                  [title]="appConstant.dateFormatTip"
+                ></my-date-picker> -->
+                <input
+                  type="text"
+                  class="form-control"
+                  bsDatepicker
+                  style="width: 100%;"
+                  [(ngModel)]="lithoImport.date"
+                  (bsValueChange)="onDateChanged($event)"
+                  [bsConfig]="{
+                    dateInputFormat: 'MM/DD/YYYY',
+                    containerClass: 'theme-blue'
+                  }"
+                  [attr.title]="appConstant.dateFormatTip"
+                />
+                @if (
+                  isSave &&
+                  (lithoImport.date == '' || lithoImport.date == null)
+                  ) {
+                  <div
+                    class="col-md-12 col-sm-12 text-danger"
+                    >
+                    *Date is Required
+                  </div>
+                }
+              </div>
+              <div style="width: 225px;"></div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-xs btn-primary" (click)="importClick()">
+              Import
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

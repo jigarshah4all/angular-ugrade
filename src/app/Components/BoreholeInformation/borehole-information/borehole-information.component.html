@@ -1,0 +1,512 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12 col-sm-12 p-0">
+      <div class="card">
+        <div class="card-body">
+          <fieldset class="scheduler-border">
+            @if (screenName) {
+              <legend
+                class="scheduler-border font-weight-bold"
+                >
+                @if (screenName === 'AdditionalWell') {
+                  <span
+                    >
+                    wgi Number: {{ wellInfo.boreholeNbr }}
+                  </span>
+                } @else {
+                  W Number: {{ wellInfo.boreholeNbr }}
+                }
+              </legend>
+            }
+            <!--<legend class="scheduler-border font-weight-bold">W Number: {{inventoryWellData != null? inventoryWellData.boreholeNbr :''}} </legend>-->
+            <div class="control-group">
+              <h4 class="mt-3">
+                Borehole Information
+              </h4>
+
+              <div class="clearfix mt-3">
+                <span class="float-left mt-2">
+                  <b>Initial Data Entry By: </b>
+                  <i>{{
+                    inventoryWellData != null
+                    ? inventoryWellData.createUserName
+                    : ''
+                  }}</i>
+                  <b>On: </b>
+                  <i>{{
+                    inventoryWellData != null
+                    ? inventoryWellData.createTs + ' EST'
+                    : ''
+                    }}</i
+                    ><br />
+                    @if (
+                      inventoryWellData &&
+                      inventoryWellData.modifyUserName != '' &&
+                      inventoryWellData.modifyUserName != null
+                      ) {
+                      <b
+                        >Last Modified By:
+                      </b>
+                    }
+                    @if (
+                      inventoryWellData &&
+                      inventoryWellData.modifyUserName != '' &&
+                      inventoryWellData.modifyUserName != null
+                      ) {
+                      <i
+                        >{{
+                        inventoryWellData != null
+                        ? inventoryWellData.modifyUserName
+                        : ''
+                        }}</i
+                        >
+                      }
+                      @if (
+                        inventoryWellData &&
+                        inventoryWellData.modifyTs != '' &&
+                        inventoryWellData.modifyTs != null
+                        ) {
+                        <b
+                          >On:
+                        </b>
+                      }
+                      @if (
+                        inventoryWellData &&
+                        inventoryWellData.modifyTs != '' &&
+                        inventoryWellData.modifyTs != null
+                        ) {
+                        <i
+                          >{{
+                          inventoryWellData != null
+                          ? inventoryWellData.modifyTs + ' EST'
+                          : ''
+                          }}</i
+                          >
+                        }
+                      </span>
+                      <button
+                        class="btn btn-primary btn-sm float-right"
+                        (click)="location.back()"
+                        >
+                        Back
+                      </button>
+                    </div>
+                    <fieldset
+                      [class]="loadInViewOrEdit ? 'hide-all-button' : ''"
+                      [disabled]="loadInViewOrEdit ? 'disabled' : null"
+                      >
+                      @if (generalTabError?.length > 0) {
+                        <div
+                          class="validation-summary text-danger"
+                          >
+                          <p>General Tab:</p>
+                          <ul>
+                            @for (error of generalTabError; track error) {
+                              <li>{{ error }}</li>
+                            }
+                          </ul>
+                        </div>
+                      }
+                      @if (locationTabError?.length > 0) {
+                        <div
+                          class="validation-summary text-danger"
+                          >
+                          <p>Location Tab:</p>
+                          <ul>
+                            @for (error of locationTabError; track error) {
+                              <li>{{ error }}</li>
+                            }
+                          </ul>
+                        </div>
+                      }
+
+                      @if (drillingTabError?.length > 0) {
+                        <div
+                          class="validation-summary text-danger"
+                          >
+                          <p>Drilling Tab:</p>
+                          <ul>
+                            @for (error of drillingTabError; track error) {
+                              <li>{{ error }}</li>
+                            }
+                          </ul>
+                        </div>
+                      }
+                      @if (logsTabError?.length > 0) {
+                        <div
+                          class="validation-summary text-danger"
+                          >
+                          <p>Logs Tab:</p>
+                          <ul>
+                            @for (error of logsTabError; track error) {
+                              <li>{{ error }}</li>
+                            }
+                          </ul>
+                        </div>
+                      }
+                      @if (conflictsTabError?.length > 0) {
+                        <div
+                          class="validation-summary text-danger"
+                          >
+                          <p>Conflicts Tab:</p>
+                          <ul>
+                            @for (error of conflictsTabError; track error) {
+                              <li>{{ error }}</li>
+                            }
+                          </ul>
+                        </div>
+                      }
+                      @if (archiveTabError?.length > 0) {
+                        <div
+                          class="validation-summary text-danger"
+                          >
+                          <p>Archive Tab:</p>
+                          <ul>
+                            @for (error of archiveTabError; track error) {
+                              <li>{{ error }}</li>
+                            }
+                          </ul>
+                        </div>
+                      }
+                      @if (samplesTabError?.length > 0) {
+                        <div
+                          class="validation-summary text-danger"
+                          >
+                          <p>Samples Tab:</p>
+                          <ul>
+                            @for (error of samplesTabError; track error) {
+                              <li>{{ error }}</li>
+                            }
+                          </ul>
+                        </div>
+                      }
+
+                      @if (inventoryWellData) {
+                        <div class="mt-3">
+                          <div class="row form-group justify-content-end">
+                            <div
+                              class="custom-control custom-checkbox custom-control-inline mr-1 pt-3"
+                              style="display: flex; align-items: center;"
+                              >
+                              <input
+                                [(ngModel)]="bhDataConfidentialInd"
+                                name="isConfidential"
+                                id="isConfidential"
+                                type="checkbox"
+                                class="custom-control-input"
+                                />
+                              <label
+                                class="custom-control-label pt-1"
+                                for="isConfidential"
+                                >
+                                Data is Confidential Until:
+                              </label>
+                            </div>
+                            <div class="col-md-2 col-sm-12">
+                              <b>Date</b>
+                              <my-date-picker
+                                [options]="DatePickerOptions"
+                                [(ngModel)]="confidentialityExpireDate"
+                                [title]="appConstant.dateFormatTip"
+                              ></my-date-picker>
+                              @if (
+                                bhDataConfidentialInd &&
+                                confidentialityExpireDate == null
+                                ) {
+                                <div
+                                  class="col-md-12 col-sm-12 text-danger"
+                                  >
+                                  *Date {{ appConstant.requiredFieldErrorMsg }}
+                                  {{ appConstant.isInvalidDate }}
+                                </div>
+                              }
+                            </div>
+                          </div>
+                        </div>
+                      }
+                      <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                          <ul class="nav nav-tabs" id="BHInfoTab" role="tablist">
+                            <li
+                              class="nav-item"
+                        *disableControl="
+                          UserRoleEnum.BHInformationLocationTabAccess
+                        "
+                              >
+                              <a
+                                class="nav-link font-weight-bold active"
+                                id="general-tab"
+                                data-toggle="tab"
+                                href="#general"
+                                role="tab"
+                                aria-controls="general"
+                                aria-selected="true"
+                                >General</a
+                                >
+                              </li>
+                              <li
+                                class="nav-item"
+                        *disableControl="
+                          UserRoleEnum.BHInformationLocationTabAccess
+                        "
+                                >
+                                <a
+                                  class="nav-link font-weight-bold"
+                                  id="location-tab"
+                                  data-toggle="tab"
+                                  href="#location"
+                                  role="tab"
+                                  aria-controls="location"
+                                  aria-selected="true"
+                                  >Location</a
+                                  >
+                                </li>
+                                <li
+                                  class="nav-item"
+                        *disableControl="
+                          UserRoleEnum.BHInformationVerificationTabAccess
+                        "
+                                  >
+                                  <a
+                                    class="nav-link font-weight-bold"
+                                    id="verification-tab"
+                                    data-toggle="tab"
+                                    href="#verification"
+                                    role="tab"
+                                    aria-controls="verification"
+                                    aria-selected="true"
+                                    >Verification</a
+                                    >
+                                  </li>
+                                  <li
+                                    class="nav-item"
+                        *disableControl="
+                          UserRoleEnum.BHInformationDrillingTabAccess
+                        "
+                                    >
+                                    <a
+                                      class="nav-link font-weight-bold"
+                                      id="drilling-tab"
+                                      data-toggle="tab"
+                                      href="#drilling"
+                                      role="tab"
+                                      aria-controls="drilling"
+                                      aria-selected="true"
+                                      >Drilling</a
+                                      >
+                                    </li>
+                                    <li
+                                      class="nav-item"
+                        *disableControl="
+                          UserRoleEnum.BHInformationLogsTabAccess
+                        "
+                                      >
+                                      <a
+                                        class="nav-link font-weight-bold"
+                                        id="logs-tab"
+                                        data-toggle="tab"
+                                        href="#logs"
+                                        role="tab"
+                                        aria-controls="logs"
+                                        aria-selected="true"
+                                        >Logs</a
+                                        >
+                                      </li>
+                                      @if (wellInfo.screenName != 'AdditionalWell') {
+                                        <li
+                                          class="nav-item"
+                          *disableControl="
+                            UserRoleEnum.BHInformationSamplesTabAccess
+                          "
+                                          >
+                                          <a
+                                            class="nav-link font-weight-bold"
+                                            id="samples-tab"
+                                            data-toggle="tab"
+                                            href="#samples"
+                                            role="tab"
+                                            aria-controls="samples"
+                                            aria-selected="true"
+                                            >Samples</a
+                                            >
+                                          </li>
+                                        }
+                                        <li
+                                          class="nav-item"
+                        *disableControl="
+                          UserRoleEnum.BHInformationConflictsTabAccess
+                        "
+                                          >
+                                          <a
+                                            class="nav-link font-weight-bold"
+                                            id="conflicts-tab"
+                                            data-toggle="tab"
+                                            href="#conflicts"
+                                            role="tab"
+                                            aria-controls="conflicts"
+                                            aria-selected="true"
+                                            >Conflicts</a
+                                            >
+                                          </li>
+                                          <li
+                                            class="nav-item"
+                        *disableControl="
+                          UserRoleEnum.BHInformationArchiveTabAccess
+                        "
+                                            >
+                                            <a
+                                              class="nav-link font-weight-bold"
+                                              id="archive-tab"
+                                              data-toggle="tab"
+                                              href="#archive"
+                                              role="tab"
+                                              aria-controls="archive"
+                                              aria-selected="true"
+                                              >Archive</a
+                                              >
+                                            </li>
+                                          </ul>
+                                          <div
+                                            class="tab-content border border-primary"
+                                            id="wellTabContent"
+                                            >
+                                            <div
+                                              class="tab-pane fade show active "
+                                              id="general"
+                                              role="tabpanel"
+                                              aria-labelledby="general-tab"
+                        *disableControl="
+                          UserRoleEnum.BHInformationLocationTabAccess
+                        "
+                                              >
+                                              <app-general-tab
+                                                [inventoryWellData]="inventoryWellData"
+                                                [wellInfo]="wellInfo"
+                                                (messageEvent)="receiveMessage($event)"
+                                              ></app-general-tab>
+                                            </div>
+                                            <div
+                                              class="tab-pane fade"
+                                              id="location"
+                                              role="tabpanel"
+                                              aria-labelledby="location-tab"
+                        *disableControl="
+                          UserRoleEnum.BHInformationLocationTabAccess
+                        "
+                                              >
+                                              <app-location-tab
+                                                [inventoryWellData]="inventoryWellData"
+                                                [wellInfo]="wellInfo"
+                                                (messageEvent)="receiveMessage($event)"
+                                                (refreshSignal)="fetchInventoryWellDetail()"
+                                              ></app-location-tab>
+                                            </div>
+                                            <div
+                                              class="tab-pane fade"
+                                              id="verification"
+                                              role="tabpanel"
+                                              aria-labelledby="verification-tab"
+                        *disableControl="
+                          UserRoleEnum.BHInformationVerificationTabAccess
+                        "
+                                              >
+                                              <app-verification-tab
+                                                [inventoryWellData]="inventoryWellData"
+                                                [wellInfo]="wellInfo"
+                                                (refreshSignal)="fetchInventoryWellDetail()"
+                                                (messageEvent)="receiveMessage($event)"
+                                              ></app-verification-tab>
+                                            </div>
+                                            <div
+                                              class="tab-pane fade"
+                                              id="drilling"
+                                              role="tabpanel"
+                                              aria-labelledby="drilling-tab"
+                        *disableControl="
+                          UserRoleEnum.BHInformationDrillingTabAccess
+                        "
+                                              >
+                                              <app-drilling-tab
+                                                [inventoryWellData]="inventoryWellData"
+                                                [wellInfo]="wellInfo"
+                                                (messageEvent)="receiveMessage($event)"
+                                                (refreshSignal)="fetchInventoryWellDetail()"
+                                              ></app-drilling-tab>
+                                            </div>
+                                            <div
+                                              class="tab-pane fade"
+                                              id="logs"
+                                              role="tabpanel"
+                                              aria-labelledby="logs-tab"
+                        *disableControl="
+                          UserRoleEnum.BHInformationLogsTabAccess
+                        "
+                                              >
+                                              <app-logs-tab
+                                                [inventoryWellData]="inventoryWellData"
+                                                [wellInfo]="wellInfo"
+                                                (messageEvent)="receiveMessage($event)"
+                                                (refreshSignal)="fetchInventoryWellDetail()"
+                                              ></app-logs-tab>
+                                            </div>
+                                            @if (wellInfo.screenName != 'AdditionalWell') {
+                                              <div
+                                                class="tab-pane fade"
+                                                id="samples"
+                                                role="tabpanel"
+                                                aria-labelledby="samples-tab"
+                          *disableControl="
+                            UserRoleEnum.BHInformationSamplesTabAccess
+                          "
+                                                >
+                                                <app-samples-tab
+                                                  [inventoryWellData]="inventoryWellData"
+                                                  [wellInfo]="wellInfo"
+                                                  (messageEvent)="receiveMessage($event)"
+                                                  (refreshSignal)="fetchInventoryWellDetail()"
+                                                ></app-samples-tab>
+                                              </div>
+                                            }
+                                            <div
+                                              class="tab-pane fade "
+                                              id="conflicts"
+                                              role="tabpanel"
+                                              aria-labelledby="conflicts-tab"
+                        *disableControl="
+                          UserRoleEnum.BHInformationConflictsTabAccess
+                        "
+                                              >
+                                              <app-conflicts-tab
+                                                [inventoryWellData]="inventoryWellData"
+                                                [wellInfo]="wellInfo"
+                                                (messageEvent)="receiveMessage($event)"
+                                                (refreshSignal)="fetchInventoryWellDetail()"
+                                              ></app-conflicts-tab>
+                                            </div>
+                                            <div
+                                              class="tab-pane fade"
+                                              id="archive"
+                                              role="tabpanel"
+                                              aria-labelledby="archive-tab"
+                        *disableControl="
+                          UserRoleEnum.BHInformationArchiveTabAccess
+                        "
+                                              >
+                                              <app-archive-tab
+                                                [inventoryWellData]="inventoryWellData"
+                                                [wellInfo]="wellInfo"
+                                                (messageEvent)="receiveMessage($event)"
+                                                (refreshSignal)="fetchInventoryWellDetail()"
+                                              ></app-archive-tab>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </fieldset>
+                                  </div>
+                                </fieldset>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>

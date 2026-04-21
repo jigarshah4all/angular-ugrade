@@ -1,0 +1,776 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12 col-sm-12 p-0">
+      <div class="card">
+        <div class="card-body">
+          <fieldset class="scheduler-border">
+            <legend class="scheduler-border font-weight-bold">
+              M Series Number: M-{{ mSeriesNbr }}
+            </legend>
+            @if (MseiessummaryInformation) {
+              <div class="control-group ">
+                <div class="row">
+                  <div class="col-sm-8">
+                    <h4>
+                      M Series Sample Summary(Project Sample ID:{{
+                      MseiessummaryInformation.projectSampleID
+                      }})
+                    </h4>
+                  </div>
+                  <div class="col-sm-4">
+                    <button
+                      class="btn btn-primary btn-sm float-right"
+                      (click)="location.back()"
+                      >
+                      Back
+                    </button>
+                    @if (loggedInStatus) {
+                      <button
+                        class="btn btn-primary btn-sm float-right ml-3 mr-3"
+                        (click)="openReport()"
+                      *disableControl="
+                        UserRoleEnum.MSeriesSampleSummaryPageSampleInfoSectionOpenReport
+                      "
+                        >
+                        Open Report
+                      </button>
+                      <!--button
+                      class="btn btn-primary btn-sm float-right ml-3 mr-3"
+                      (click)="verify()"
+                      *disableControl="
+                        UserRoleEnum.MSeriesSampleSummaryPageSampleInfoSectionOpenReport
+                      "
+                      >
+                      Verify
+                    </button-->
+                    @if (canVerify) {
+                      <button
+                        class="btn btn-primary btn-sm float-right ml-3 mr-3"
+                        data-toggle="modal"
+                        data-target="#verifyConfirmation"
+                        data-backdrop="static"
+                        data-keyboard="false"
+                        >
+                        Verify
+                      </button>
+                    }
+                  }
+                  @if (loggedInStatus && canEditOrAdd) {
+                    <button
+                      class="btn btn-primary btn-sm float-right"
+                      routerLink="/TemporaryMseriesSampleInformation/vhIndex/{{
+                        verifiedMsIndexKey
+                      }}"
+                      *disableControl="
+                        UserRoleEnum.MSeriesSampleSummaryPageSampleInfoSectionExposureInformationEditBTN
+                      "
+                      >
+                      Edit
+                    </button>
+                  }
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-12">
+                  <h6 class="font-weight-bold text-underline mb-3 mt-1">
+                    <u>Location Data</u>
+                  </h6>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-3 mb-1">
+                  <label class="font-weight-bold mb-0">County:</label>
+                  @if (MseiessummaryInformation.county) {
+                    <p>
+                      {{ MseiessummaryInformation.county }}
+                    </p>
+                  }
+                </div>
+                <div class="col-sm-3 mb-1">
+                  <label class="font-weight-bold mb-0">USGS 24K Quad:</label>
+                  <p>{{ MseiessummaryInformation.usgsQuadrangle }}</p>
+                </div>
+                <div class="col-sm-3 mb-1">
+                  <label class="font-weight-bold mb-0">Latitude:</label>
+                  <p>{{ MseiessummaryInformation.latitude }}</p>
+                </div>
+                <div class="col-sm-3 mb-1">
+                  <label class="font-weight-bold mb-0">Longitude:</label>
+                  <p>{{ MseiessummaryInformation.longitude }}</p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-3 mb-1">
+                  <label class="font-weight-bold mb-0">Elevation:</label>
+                  <p>{{ MseiessummaryInformation.elevation }}</p>
+                </div>
+                <div class="col-sm-3 mb-1">
+                  <label class="font-weight-bold mb-0">Datums:</label>
+                  <p>{{ MseiessummaryInformation.datums }}</p>
+                </div>
+                <div class="col-sm-3 mb-1">
+                  <label class="font-weight-bold mb-0"
+                    >Legal Description:</label
+                    >
+                    <p>{{ MseiessummaryInformation.legalDescripation }}</p>
+                  </div>
+                  <div class="col-sm-3 mb-1">
+                    <label class="font-weight-bold mb-0"
+                      >Accuracy Statement:</label
+                      >
+                      @if (
+                        MseiessummaryInformation.verifiedOn != '' &&
+                        MseiessummaryInformation.verifiedOn != null &&
+                        MseiessummaryInformation.locationAccuracy != '' &&
+                        MseiessummaryInformation.locationAccuracy != null
+                        ) {
+                        <p
+                          >
+                          Location last verified on
+                          {{ MseiessummaryInformation.verifiedOn }} with confidence
+                          that it is
+                          {{ MseiessummaryInformation.locationAccuracy }}
+                        </p>
+                      }
+                      @if (
+                        MseiessummaryInformation.verifiedOn == '' ||
+                        MseiessummaryInformation.verifiedOn == null ||
+                        MseiessummaryInformation.locationAccuracy == '' ||
+                        MseiessummaryInformation.locationAccuracy == null
+                        ) {
+                        <p
+                          >
+                          Not yet verified
+                        </p>
+                      }
+                    </div>
+                    <div class="col-sm-3 mb-1">
+                      <label class="font-weight-bold mb-0">Land Owner:</label>
+                      <p>{{ MseiessummaryInformation.landOwnerName }}</p>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-sm-3 mb-2">
+                      <label class="font-weight-bold mb-0">Collected On:</label>
+                      <p>{{ MseiessummaryInformation.collectedOn }}</p>
+                    </div>
+                    <div class="col-sm-3 mb-2">
+                      <label class="font-weight-bold mb-0">Collected By:</label>
+                      <p>{{ MseiessummaryInformation.collectedBy }}</p>
+                    </div>
+                    <div class="col-sm-3 mb-2">
+                      <label class="font-weight-bold mb-0">Verified By:</label>
+                      <p>{{ MseiessummaryInformation.lithologyVerifiedByName }}</p>
+                    </div>
+                    <div class="col-sm-3 mb-2">
+                      <label class="font-weight-bold mb-0">Verified On:</label>
+                      <p>{{ MseiessummaryInformation.lithologyVerifiedDate }}</p>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-sm-12">
+                      <h6 class="font-weight-bold text-underline mb-3">
+                        <u>Lithology</u>
+                      </h6>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-sm-3 mb-2">
+                      <label class="font-weight-bold mb-0">Formation:</label>
+                      <p>{{ MseiessummaryInformation.formation }}</p>
+                    </div>
+                    <div class="col-sm-3 mb-2">
+                      <label class="font-weight-bold mb-0">Index Fossils:</label>
+                      <p>{{ MseiessummaryInformation.indexFossilDisplay }}</p>
+                    </div>
+                    <div class="col-sm-3 mb-2">
+                      <label class="font-weight-bold mb-0">Comments:</label>
+                      <p>{{ MseiessummaryInformation.lithology }}</p>
+                    </div>
+                    <div class="col-sm-3 mb-2"></div>
+                  </div>
+                  <div class="row">
+                    <div class="col-sm-8">
+                      <h4>Exposure Information</h4>
+                    </div>
+                    <div class="col-sm-4">
+                      <!--<button class="btn btn-primary btn-sm float-right"
+                      data-toggle="modal" data-target="#exposureConfirmation"
+                      data-backdrop="static" data-keyboard="false"
+                      *disableControl="UserRoleEnum.MSeriesSampleSummaryPageSampleInfoSectionExposureInformationEditBTN">
+                      Edit
+                    </button>-->
+                    @if (loggedInStatus) {
+                      @if (exposureId) {
+                        <!--<button
+                        class="btn btn-primary btn-sm float-right"
+                        routerLink="/GeologicExposureSummary/{{ exposureId }}"
+                        *disableControl="
+                          UserRoleEnum.MSeriesSampleSummaryPageSampleInfoSectionExposureInformationEditBTN
+                        "
+                        >
+                        Edit
+                      </button>-->
+                    } @else {
+                      <button
+                        class="btn btn-primary btn-sm float-right"
+                        data-toggle="modal"
+                        data-target="#exposureConfirmation"
+                        data-backdrop="static"
+                        data-keyboard="false"
+                        *disableControl="
+                          UserRoleEnum.MSeriesSampleSummaryPageSampleInfoSectionExposureInformationEditBTN
+                        "
+                        >
+                        Add
+                      </button>
+                    }
+                    @if (canEditOrAdd) {
+                    }
+                  }
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-3 mb-2">
+                  <label class="font-weight-bold mb-0">Exposure ID:</label>
+                  <p>{{ MseiessummaryInformation.exposureId }}</p>
+                </div>
+                <div class="col-sm-3 mb-2">
+                  <label class="font-weight-bold mb-0">Name:</label>
+                  <p>{{ MseiessummaryInformation.name }}</p>
+                </div>
+                <div class="col-sm-3 mb-2">
+                  <label class="font-weight-bold mb-0">Exposure Type:</label>
+                  <p>{{ MseiessummaryInformation.exposureType }}</p>
+                </div>
+                <div class="col-sm-3 mb-2">
+                  <label class="font-weight-bold mb-0">Status:</label>
+                  <p>{{ MseiessummaryInformation.status }}</p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-3 mb-2">
+                  <label class="font-weight-bold mb-0"
+                    >Location Comments:</label
+                    >
+                    <p>{{ MseiessummaryInformation.locationComments }}</p>
+                  </div>
+                  <div class="col-sm-3 mb-2"></div>
+                  <div class="col-sm-3 mb-2">
+                    <label class="font-weight-bold mb-0">Comments:</label>
+                    <!--<p>{{MseiessummaryInformation.comments}}</p>-->
+                  </div>
+                  <div class="col-sm-3 mb-2"></div>
+                </div>
+                <hr />
+                <div
+                  class="row"
+                *disableControl="
+                  UserRoleEnum.MSeriesSampleSummaryPageSamplePicks
+                "
+                  >
+                  <div class="col-sm-12">
+                    <h6 class="font-weight-bold text-underline mb-3">
+                      <u>Sample Picks</u>
+                    </h6>
+                    <div class="table-response mt-1">
+                      <table class="table table-striped table-bordered">
+                        <thead>
+                          <tr>
+                            <th class="table-th">Geologist</th>
+                            <th class="table-th">Date</th>
+                            <th class="table-th">Elevation</th>
+                            <th class="table-th">Formation</th>
+                            @if (loggedInStatus) {
+                              <th class="table-th">
+                                Action(s)
+                              </th>
+                            }
+                          </tr>
+                        </thead>
+                        <tbody>
+                          @if (picklist.contents.length) {
+                            @for (objpicklist of picklist.contents; track objpicklist) {
+                              <tr>
+                                <td>{{ objpicklist.geologist }}</td>
+                                <td>{{ objpicklist.pickDate }}</td>
+                                <td>{{ objpicklist.depth }}</td>
+                                <td>{{ objpicklist.formation }}</td>
+                                @if (loggedInStatus) {
+                                  <td>
+                                    <div style="white-space: nowrap;">
+                                      <button
+                                        data-target="#PickmseriesProcessingModal"
+                                        data-toggle="modal"
+                                        (click)="Update(objpicklist)"
+                                        data-backdrop="static"
+                                        data-keyboard="false"
+                                        class="btn btn-sm btn-default bg-transparent"
+                                        tooltip="Edit Info"
+                                        >
+                                        <i class="fa fa-edit"></i>
+                                      </button>
+                                      <button
+                                        data-target="#DeleteConfirmModal"
+                                        data-toggle="modal"
+                                        data-backdrop="static"
+                                        data-keyboard="false"
+                                        (click)="deletepick(objpicklist)"
+                                        class="btn btn-sm btn-default bg-transparent"
+                                        tooltip="delete Info"
+                                        >
+                                        <i class="fa fa-trash"></i>
+                                      </button>
+                                      @if (
+                                        objpicklist.indicator == 'verifiedRecord'
+                                        ) {
+                                        <span
+                                          class="font-weight-bold"
+                                          >
+                                          Verified
+                                        </span>
+                                      }
+                                      @if (
+                                        objpicklist.indicator != 'verifiedRecord'
+                                        ) {
+                                        <span
+                                          class="font-weight-bold"
+                                          >
+                                          Not Verified
+                                        </span>
+                                      }
+                                    </div>
+                                  </td>
+                                }
+                              </tr>
+                            }
+                          } @else {
+                            <tr>
+                              <td class="text-center" colspan="8">
+                                {{ appConstant.NoDataFoundMsg }}
+                              </td>
+                            </tr>
+                          }
+                        </tbody>
+                      </table>
+                      <pagination
+                        [totalItems]="totalItems"
+                        pageBtnClass="btn btn-link"
+                        [itemsPerPage]="appConstant.recordsPerPage"
+                        (pageChanged)="pageChanged($event)"
+                        [maxSize]="10"
+                        [boundaryLinks]="true"
+                        previousText="&lsaquo;"
+                        nextText="&rsaquo;"
+                        firstText="&laquo;"
+                        lastText="&raquo;"
+                      ></pagination>
+                      @if (loggedInStatus) {
+                        <div class="clearfix mb-2">
+                          @if (canEditOrAdd) {
+                            <button
+                              class="btn btn-primary btn-sm float-right"
+                              data-toggle="modal"
+                              data-target="#PickmseriesProcessingModal"
+                              (click)="Update({ key: -1 })"
+                              data-backdrop="static"
+                              data-keyboard="false"
+                              >
+                              Add Pick
+                            </button>
+                          }
+                        </div>
+                      }
+                    </div>
+                  </div>
+                  <div class="col-sm-3"></div>
+                </div>
+                <div class="row">
+                  <div class="col-sm-12">
+                    <h6 class="font-weight-bold text-underline mb-3">
+                      <u>Sample Description</u>
+                    </h6>
+                    <div class="table-response mt-1">
+                      <table class="table table-striped table-bordered">
+                        <thead>
+                          <tr>
+                            <th class="table-th">Geologist</th>
+                            <th class="table-th">Date</th>
+                            <th class="table-th">Rock Type</th>
+                            <th class="table-th">Accessory Minerals</th>
+                            <th class="table-th" style="display:none;">
+                              Verified MsDescripKey
+                            </th>
+                            @if (loggedInStatus) {
+                              <th class="table-th">
+                                Action(s)
+                              </th>
+                            }
+                          </tr>
+                        </thead>
+                        @if (descriptionlist) {
+                          <tbody>
+                            @for (
+                              objdescriptionlist of descriptionlist.contents
+                              ; track
+                              objdescriptionlist) {
+                              <tr
+                                >
+                                <td>{{ objdescriptionlist.geologist }}</td>
+                                <td>{{ objdescriptionlist.descriptionDate }}</td>
+                                <td>{{ objdescriptionlist.type }}</td>
+                                <td>{{ objdescriptionlist.accessoryMinerals }}</td>
+                                <td style="display:none;">
+                                  {{ objdescriptionlist.verifiedMsDescripKey }}
+                                </td>
+                                @if (loggedInStatus) {
+                                  <td
+                                    style="white-space: nowrap;"
+                                    >
+                                    <!-- <button
+                                    class="btn btn-primary btn-sm float-right ml-3 mr-3"
+                                    (click)="verifySampleDescription(objdescriptionlist)"
+                                    >
+                                    Verify
+                                  </button> -->
+                                  <button
+                                    data-target="#desmseriesdescriptionProModal"
+                                    data-toggle="modal"
+                              (click)="
+                                UpdateDescription(
+                                  objdescriptionlist.verifiedMsDescripKey,
+                                  objdescriptionlist
+                                )
+                              "
+                                    data-backdrop="static"
+                                    data-keyboard="false"
+                                    class="btn btn-sm btn-default bg-transparent"
+                                    tooltip="Edit Info"
+                                    >
+                                    <i class="fa fa-edit"></i>
+                                  </button>
+                                  <button
+                                    data-target="#DeleteConfirmModal"
+                                    data-toggle="modal"
+                                    data-backdrop="static"
+                                    data-keyboard="false"
+                                    (click)="deletedescription(objdescriptionlist)"
+                                    class="btn btn-sm btn-default bg-transparent"
+                                    tooltip="delete Info"
+                                    >
+                                    <i class="fa fa-trash"></i>
+                                  </button>
+                                  @if (objdescriptionlist.indicator == 'Y') {
+                                    <span
+                                      class="font-weight-bold"
+                                      >
+                                      Verified
+                                    </span>
+                                  }
+                                  @if (objdescriptionlist.indicator != 'Y') {
+                                    <span
+                                      class="font-weight-bold"
+                                      >
+                                      Not Verified
+                                    </span>
+                                  }
+                                </td>
+                              }
+                            </tr>
+                          }
+                        </tbody>
+                      }
+                    </table>
+                    <pagination
+                      [totalItems]="totalItemsdescription"
+                      pageBtnClass="btn btn-link"
+                      [itemsPerPage]="appConstant.recordsPerPage"
+                      (pageChanged)="pageChangeddesc($event)"
+                      [maxSize]="10"
+                      [boundaryLinks]="true"
+                      previousText="&lsaquo;"
+                      nextText="&rsaquo;"
+                      firstText="&laquo;"
+                      lastText="&raquo;"
+                    ></pagination>
+                    @if (loggedInStatus) {
+                      <div class="clearfix mb-2">
+                        @if (canEditOrAdd) {
+                          <button
+                            class="btn btn-primary btn-sm float-right"
+                            data-toggle="modal"
+                            data-target="#desmseriesdescriptionProModal"
+                            (click)="UpdateDescription(-1)"
+                            data-backdrop="static"
+                            data-keyboard="false"
+                            >
+                            Add Description
+                          </button>
+                        }
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-sm-3"></div>
+              </div>
+            </div>
+          }
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+@if (
+  verifiedMsDescripKey != 0 &&
+  verifiedMsPickKey != 0 &&
+  modifyUserName != null
+  ) {
+  <div
+    >
+    <app-delete-confirm-modal
+      [ID]="'delterecord'"
+      [geophysicalLogIndexKey]=""
+      [list]=""
+      [index]=""
+      [modifyUserName]="modifyUserNamedata"
+      [verifiedMsDescripKey]="verifiedMsDescripKey"
+      [verifiedMsPickKey]="verifiedMsPickKey"
+    ></app-delete-confirm-modal>
+  </div>
+}
+@if (verifiedMsPickKeydata) {
+  <div>
+    <app-m-series-pick-modal
+      [ID]="'Pick'"
+      [verifiedMsPickKey]="verifiedMsPickKeydata"
+      [verifiedMsIndexKey]="verifiedMsIndexKey"
+      [mSeriesNbr]="mSeriesNbr"
+      (valueChange)="displayCounter($event)"
+      [indicator]="editPickIndicator"
+      >
+    </app-m-series-pick-modal>
+  </div>
+}
+@if (service.verifiedMsDescriptionKey) {
+  <div>
+    <app-m-series-description-modal
+      [ID]="'des'"
+      [verifiedMsDescripKey]="service.verifiedMsDescriptionKey"
+      [mSeriesNbr]="mSeriesNbr"
+      [fetchDescriptionTrigger]="service.fetchDescriptionTrigger"
+      [verifiedMsIndexKey]="verifiedMsIndexKey"
+      (valueChangeDescription)="refreshPageData()"
+      [indicator]="editDescriptionIndicator"
+      >
+    </app-m-series-description-modal>
+  </div>
+}
+<div
+  class="modal bd-example-modal-lg fade"
+  id="DeleteConfirmModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="deleteConfirmLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteConfirmLabel">Delete Confirmation</h5>
+        <button
+          type="button"
+          class="close"
+          (click)="cancelDeleteRow()"
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>You are about to delete the record. Do you want to continue?</p>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-sm btn-primary"
+          (click)="deleterow()"
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          Yes
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm  btn-default"
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          No
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div
+  class="modal bd-example-modal-lg fade"
+  id="exposureConfirmation"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="exposureConfirmationLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exposureConfirmationLabel">
+          Add Exposure ID
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>
+          This sample is not yet associated with an Exposure. Would you like to
+          now?
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-sm btn-primary"
+          data-toggle="modal"
+          [attr.data-target]="exposureId ? '' : '#exposureSetAssociation'"
+          data-backdrop="static"
+          data-keyboard="false"
+          >
+          Yes
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm  btn-default"
+          data-dismiss="modal"
+          (click)="closeModal()"
+          aria-label="Close"
+          #exposureConfirmationClose
+          >
+          No
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div
+  class="modal bd-example-modal-lg fade"
+  id="exposureSetAssociation"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="exposureSetAssociationLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exposureSetAssociationLabel">
+          Exposure ID
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>What is the Exposure ID?</p>
+        <input
+          class="form-control"
+          type="text"
+          [(ngModel)]="exposureIdNumber"
+          [ngModelOptions]="{ standalone: true }"
+          />
+        @if (exposureExistError) {
+          <span class="error text-danger"
+            >Exposure ID does not exist, please re-enter.</span
+            >
+          }
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-sm btn-primary"
+            (click)="isExposureExist()"
+            >
+            Save
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm  btn-default"
+            data-dismiss="modal"
+            (click)="closeModal()"
+            aria-label="Close"
+            #exposureSetAssociationclose
+            >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="modal bd-example-modal-lg fade"
+    id="verifyConfirmation"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="verifyConfirmationLabel"
+    aria-hidden="true"
+    >
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="verifyConfirmationLabel">
+            Verify Confirmation
+          </h5>
+          <button
+            type="button"
+            class="close"
+            data-dismiss="modal"
+            aria-label="Close"
+            >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>You are about to verify the record. Do you want to continue?</p>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            (click)="verify()"
+            class="btn btn-sm btn-primary"
+            data-dismiss="modal"
+            aria-label="Close"
+            >
+            Yes
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm  btn-default"
+            data-dismiss="modal"
+            aria-label="Close"
+            >
+            No
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>

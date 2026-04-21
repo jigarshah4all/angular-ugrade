@@ -1,0 +1,152 @@
+<div class="container-fluid mb-3">
+  <h4 class="mt-3">Known Data Conflicts</h4>
+
+  <div class="row mt-3">
+    <div class="col-md-12 col-sm-12">
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th
+                class="table-th {{
+                  'sort-' + (orderByItem == 'type' ? orderBy : 'both')
+                }}"
+                (click)="
+                  orderBy =
+                    orderByItem == 'type' && orderBy == 'asc' ? 'desc' : 'asc';
+                  orderByItem = 'type';
+                  fetchConflictTabList()
+                "
+                >
+                Conflict Type
+              </th>
+              <th
+                class="table-th {{
+                  'sort-' + (orderByItem == 'reportedBy' ? orderBy : 'both')
+                }}"
+                (click)="
+                  orderBy =
+                    orderByItem == 'reportedBy' && orderBy == 'asc'
+                      ? 'desc'
+                      : 'asc';
+                  orderByItem = 'reportedBy';
+                  fetchConflictTabList()
+                "
+                >
+                Reported By
+              </th>
+              <th class="table-th ">Remarks</th>
+              <th
+                class="table-th {{
+                  'sort-' + (orderByItem == 'resolvedBy' ? orderBy : 'both')
+                }}"
+                (click)="
+                  orderBy =
+                    orderByItem == 'resolvedBy' && orderBy == 'asc'
+                      ? 'desc'
+                      : 'asc';
+                  orderByItem = 'resolvedBy';
+                  fetchConflictTabList()
+                "
+                >
+                Resolved By
+              </th>
+              <th class="table-th">Resolution</th>
+              <th class="table-th">Action(s)</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (conflictTabDataList.length) {
+              @for (conflict of conflictTabDataList; track conflict; let i = $index) {
+                <tr>
+                  <td>{{ conflict.type }}</td>
+                  <td>{{ conflict.reportedBy }}</td>
+                  <td>{{ conflict.remarks }}</td>
+                  <td>{{ conflict.resolvedBy }}</td>
+                  <td>{{ conflict.resolutionText }}</td>
+                  <td>
+                    <!-- Missing ToolTip Text in Doc -->
+                    <button
+                      class="btn btn-sm p-0 mr-2 bg-transparent"
+                      tooltip="View/Edit"
+                      data-toggle="modal"
+                      data-backdrop="static"
+                      data-keyboard="false"
+                      data-target="#conflictsDetailsModal"
+                      (click)="checkStatus(i)"
+                      >
+                      <i class="fa fa-edit"></i>
+                    </button>
+                    <button
+                      class="btn btn-sm p-0 mr-2 bg-transparent"
+                      tooltip="Delete"
+                      data-toggle="modal"
+                      data-target="#conflictTabDeleteConfirmModal"
+                      (click)="confirmDeleteModal(i)"
+                      >
+                      <i class="fa fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              }
+            } @else {
+              <tr>
+                <td class="text-center" colspan="6">
+                  {{ appConstant.NoDataFoundMsg }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (parseInt(totalItems) > parseInt(appConstant.minRecordsPerPage)) {
+          <pagination
+            [totalItems]="totalItems"
+            pageBtnClass="btn btn-link"
+            [itemsPerPage]="appConstant.minRecordsPerPage"
+            (pageChanged)="page = $event.page; fetchConflictTabList()"
+            [(ngModel)]="page"
+            [maxSize]="10"
+            [boundaryLinks]="true"
+            previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+          ></pagination>
+        }
+      </div>
+      <div class="d-flex justify-content-end">
+        <button
+          class="btn btn-sm btn-primary"
+          data-toggle="modal"
+          data-target="#conflictsDetailsModal"
+          data-backdrop="static"
+          data-keyboard="false"
+          (click)="checkStatus()"
+          >
+          Add New Conflict
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="clearfix mt-3">
+    <span class="float-right">
+      <button
+        class="btn btn-primary btn-sm"
+        appDebounceClick
+        (debounceClick)="update()"
+        [debounceTime]="3000"
+        >
+        Update
+      </button>
+      <button class="btn btn-primary btn-sm" (click)="location.back()">
+        Cancel
+      </button>
+    </span>
+  </div>
+</div>
+<app-conflicts-details-modal
+  [InventoryQaData]="InventoryQaData"
+  (refreshSignal)="fetchConflictTabList()"
+></app-conflicts-details-modal>
+<app-delete-confirm-modal
+  [ID]="'conflictTab'"
+  (delete)="deleteConflictDetails()"
+  [message]="deleteMessage"
+></app-delete-confirm-modal>

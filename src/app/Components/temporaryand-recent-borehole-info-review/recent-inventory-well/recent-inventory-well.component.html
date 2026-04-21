@@ -1,0 +1,221 @@
+<div class="container-fluid">
+  <div class="clearfix pb-2 mt-3">
+    <div class="row">
+      <div
+        class="col-sm-6"
+        style="display: flex; flex-direction: row; justify-content: flex-start;"
+        >
+        <div>
+          <div
+            class="control-group form-group"
+            style="display: flex; flex-direction: column"
+            >
+            <span>
+              <b>
+                Well Name:
+              </b>
+            </span>
+            <input
+              type="text"
+              min="1"
+              placeholder="Well Name"
+              class="form-control mr-2"
+              maxlength="30"
+              [(ngModel)]="srchText"
+              #wellName
+              (keyup.enter)="getRecentInventoryWells()"
+              />
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center;">
+          <div style="padding-left: 10px;">
+            <button
+              class="btn btn-primary btn-sm mr-1"
+              (click)="getRecentInventoryWells()"
+              >
+              Filter
+            </button>
+          </div>
+          <div style="padding-left: 10px;">
+            <button class="btn btn-sm btn-primary mr-2" (click)="clearFilter()">
+              Clear
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="table-response">
+    <table class="table table-striped table-bordered">
+      <thead>
+        <tr>
+          <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'delivery' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'delivery' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'delivery';
+              getRecentInventoryWells()
+            "
+            >
+            Delivery
+          </th>
+          <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'wellName' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'wellName' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'wellName';
+              getRecentInventoryWells()
+            "
+            >
+            Well Name
+          </th>
+          <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'county' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'county' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'county';
+              getRecentInventoryWells()
+            "
+            >
+            County
+          </th>
+          <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'permitNbr' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'permitNbr' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'permitNbr';
+              getRecentInventoryWells()
+            "
+            >
+            Permit Number
+          </th>
+          <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'drillerName' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'drillerName' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'drillerName';
+              getRecentInventoryWells()
+            "
+            >
+            Driller Company/Agency
+          </th>
+          <th
+            class="table-th {{
+              'sort-' + (orderByItem == 'type' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'type' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'type';
+              getRecentInventoryWells()
+            "
+            >
+            Borehole Type
+          </th>
+          <th
+            class="table-th {{
+              'sort-' + (orderByItem == 'drillYearNbr' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'drillYearNbr' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'drillYearNbr';
+              getRecentInventoryWells()
+            "
+            >
+            Drill Year
+          </th>
+
+          <th
+            class="table-th {{
+              'sort-' + (orderByItem == 'location' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'location' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'location';
+              getRecentInventoryWells()
+            "
+            >
+            Location
+          </th>
+
+          <th class="table-th">Action(s)</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (recentInventoryWellList.length) {
+          @for (
+            recentInventoryWell of recentInventoryWellList; track
+            recentInventoryWell; let i = $index) {
+            <tr
+              >
+              <td>{{ recentInventoryWell.delivery }}</td>
+              <td>{{ recentInventoryWell.wellName }}</td>
+              <td>{{ recentInventoryWell.county }}</td>
+              <td>{{ recentInventoryWell.permitNbr }}</td>
+              <td>{{ recentInventoryWell.drillerName }}</td>
+              <td>{{ recentInventoryWell.type }}</td>
+              <td>{{ recentInventoryWell.drillYearNbr }}</td>
+              @if (recentInventoryWell.longLatInd == 'FALSE') {
+                <td>
+                  <i class="fa fa-check"></i>
+                </td>
+              }
+              @if (recentInventoryWell.longLatInd != 'FALSE') {
+                <td></td>
+              }
+              <td>
+                <button
+                  class="btn btn-sm btn-default bg-transparent"
+                  tooltip="View - Non Designated Inventory Well Information"
+                routerLink="/BoreholeInformation/InventoryWell/{{
+                  recentInventoryWell.verifiedBhIndexKey
+                }}"
+                  >
+                  <i class="fa fa-edit"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        } @else {
+          <tr>
+            <td class="text-center" colspan="9">
+              {{ appConstant.NoDataFoundMsg }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (parseInt(totalItems) > parseInt(appConstant.recordsPerPage)) {
+      <pagination
+        [totalItems]="totalItems"
+        [itemsPerPage]="appConstant.recordsPerPage"
+        (pageChanged)="page = $event.page; getRecentInventoryWells(true)"
+        [maxSize]="10"3
+        [boundaryLinks]="true"
+        previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+      ></pagination>
+    }
+  </div>
+</div>

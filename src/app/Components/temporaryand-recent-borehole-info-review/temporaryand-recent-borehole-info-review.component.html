@@ -1,0 +1,101 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12 col-sm-12 p-0">
+      <div class="card">
+        <div class="card-body">
+          <fieldset class="scheduler-border">
+            <legend class="scheduler-border font-weight-bold">
+              Temporary & Recent Borehole Information Review
+            </legend>
+            <div class="control-group mt-3">
+              <div class="row">
+                <div class="col-sm-12 col-md-12">
+                  <ul
+                    class="nav nav-tabs nav-justified"
+                    id="tmpRecentBoreTab"
+                    role="tablist"
+                  >
+                    <li class="nav-item">
+                      <a
+                        class="nav-link font-weight-bold"
+                        [ngClass] = "{'active show':activetab == 'Non-Designated-Inventory-Well-tab'}"
+                        id="Non-Designated-Inventory-Well-tab"
+                        data-toggle="tab"
+                        href="#Non-Designated-Inventory-Well"
+                        role="tab"
+                        aria-controls="Non-Designated-Inventory-Well"
+                        aria-selected="true"
+                        (click) = "setActiveTab('Non-Designated-Inventory-Well-tab','boreholes')"
+                        >Non-Designated Inventory Wells</a
+                      >
+                    </li>
+                    <li class="nav-item">
+                      <a
+                        class="nav-link font-weight-bold"
+                        [ngClass] = "{'active show':activetab == 'Non-Designated-Additional-Well-tab'}"
+                        id="Non-Designated-Additional-Well-tab"
+                        data-toggle="tab"
+                        href="#Non-Designated-Additional-Well"
+                        role="tab"
+                        aria-controls="Non-Designated-Additional-Well"
+                        aria-selected="true"
+                        (click) = "setActiveTab('Non-Designated-Additional-Well-tab','boreholed')"
+                        >Non-Designated Additional Wells</a
+                      >
+                    </li>
+
+                    <li class="nav-item">
+                      <a
+                        class="nav-link font-weight-bold"
+                        [ngClass] = "{'active show':activetab == 'Recent-Additional-Well-tab'}"
+                        id="Recent-Additional-Well-tab"
+                        data-toggle="tab"
+                        href="#Recent-Additional-Well"
+                        role="tab"
+                        aria-controls="Recent-Additional-Well-tab"
+                        aria-selected="true"
+                        (click) = "setActiveTab('Recent-Additional-Well-tab','boreholer')"
+                        >Recent Additional Wells</a
+                      >
+                    </li>
+
+                  </ul>
+                  <div class="tab-content border border-primary" id="temptab">
+                    <div
+                      class="tab-pane fade "
+                      [ngClass] = "{'active show':activetab == 'Non-Designated-Inventory-Well-tab'}"
+                      id="Non-Designated-Inventory-Well"
+                      role="tabpanel"
+                      aria-labelledby="Non-Designated-Inventory-Well-tab"
+                    >
+                      <app-non-designated-inventory-well-tab></app-non-designated-inventory-well-tab>
+                    </div>
+                    <div
+                      class="tab-pane fade"
+                      [ngClass] = "{'active show':activetab == 'Non-Designated-Additional-Well-tab'}"
+                      id="Non-Designated-Additional-Well"
+                      role="tabpanel"
+                      aria-labelledby="Non-Designated-Additional-Well-tab"
+                    >
+                      <app-non-designated-additional-well-tab></app-non-designated-additional-well-tab>
+                    </div>
+
+                    <div
+                      class="tab-pane fade"
+                      [ngClass] = "{'active show':activetab == 'Recent-Additional-Well-tab'}"
+                      id="Recent-Additional-Well"
+                      role="tabpanel"
+                      aria-labelledby="Recent-Additional-Well-tab"
+                    >
+                      <app-recent-additional-well-tab></app-recent-additional-well-tab>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

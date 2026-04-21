@@ -1,0 +1,698 @@
+<div class="container-fluid mb-3">
+  <h4 class="mt-3">
+    Location Information
+  </h4>
+  <div class="row mt-3">
+    <div class="col-md-12 col-sm-12">
+      <div class="row mt-3">
+        <div class="col-md-3 col-sm-12">
+          <app-dropdown
+            [optionConfig]="CountryConfig"
+            [(ngModel)]="
+              this.service.geologicExposureData.locationTab.countryKey
+            "
+            (ngModelChange)="changeCountry($event)"
+          ></app-dropdown>
+        </div>
+        <div class="col-md-3 col-sm-12">
+          <app-dropdown
+            [optionConfig]="stateConfig"
+            [(ngModel)]="
+              this.service.geologicExposureData.locationTab.apiStateCodeKey
+            "
+            (ngModelChange)="fetchCounty($event)"
+          ></app-dropdown>
+          @if (
+            formSubmitStatus &&
+            this.service.geologicExposureData.locationTab.apiStateCodeKey ==
+            '' &&
+            this.service.geologicExposureData.locationTab.countryKey == 'USA'
+            ) {
+            <div
+              class="col-md-12 col-sm-12 text-danger"
+              >
+              *State/Territory {{ appConstant.requiredFieldErrorMsg }}
+            </div>
+          }
+        </div>
+        <div class="col-md-3 col-sm-12">
+          <!-- <app-dropdown
+          [optionConfig]="County250Config"
+            [(ngModel)]="
+              this.service.geologicExposureData.locationTab.apiCountyKey
+            "
+          (ngModelChange)="fetchQuad24k($event)"
+        ></app-dropdown> -->
+        <span><b>County / 250K Quad: </b></span>
+        <select
+          class="form-control"
+            [(ngModel)]="
+              this.service.geologicExposureData.locationTab.apiCountyKey
+            "
+          (ngModelChange)="fetchQuad24k($event)"
+          [disabled]="countyDisable"
+          >
+          <option [value]="-1">Please Select</option>
+          @for (item of countyList; track item) {
+            <option [value]="item.id">{{
+              item.displayName
+            }}</option>
+          }
+        </select>
+        <!-- <app-dropdown
+        [optionConfig]="County250Config"
+            [(ngModel)]="
+              this.service.geologicExposureData.locationTab.apiCountyKey
+            "
+        (ngModelChange)="fetchQuad24k($event)"
+      ></app-dropdown> -->
+      @if (
+        formSubmitStatus &&
+        this.service.geologicExposureData.locationTab.apiCountyKey ==
+        '-1' &&
+        countyIsRequired
+        ) {
+        <div
+          class="col-md-12 col-sm-12 text-danger"
+          >
+          *County / 250K Quad {{ appConstant.requiredFieldErrorMsg }}
+        </div>
+      }
+    </div>
+
+    <!-- <div class="col-md-3 col-sm-12">
+    <span><b>24K Quad:</b></span>
+    <select
+      class="form-control"
+            [(ngModel)]="
+              this.service.geologicExposureData.locationTab.quadrangleMapKey
+            "
+      [disabled]="true"
+      >
+      <option [value]="-1">Please Select</option>
+      <option *ngFor="let item of quadsList" [value]="item.id">{{
+        item.displayName
+      }}</option>
+    </select>
+  </div> -->
+  <div class="col-md-3 col-sm-12">
+    <app-dropdown
+      [optionConfig]="Quad24KConfig"
+            [(ngModel)]="
+              this.service.geologicExposureData.locationTab.quadrangleMapKey
+            "
+    ></app-dropdown>
+  </div>
+</div>
+<div class="row mt-3">
+  <div class="card border-0 w-100">
+    <div
+      class="card-header border-0 bg-white cursor-pointer"
+      id="geographicLocationHeader"
+      data-toggle="collapse"
+      data-target="#geographicLocation"
+      aria-expanded="true"
+      aria-controls="geographicLocation"
+      >
+      <h6 class="collapse-header collapse-icon">
+        <u>Geographic Location</u>
+      </h6>
+    </div>
+    <div
+      id="geographicLocation"
+      class="collapse show"
+      aria-labelledby="geographicLocationHeader"
+      >
+      <div class="card-body pt-0 pb-1">
+        <div class="row mt-3">
+          <div class="col-md-4 col-sm-12 p-0">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Latitude:
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <div class="row">
+                <div class="col-md-3 col-sm-12 pr-1 input-group">
+                  <input
+                    type="text"
+                    class="form-control"
+                    pattern="^[0-9]{0,2}?$"
+                    #latitudeDegreesNbr="ngModel"
+                          [(ngModel)]="
+                            this.service.geologicExposureData.locationTab
+                              .latitudeDegreesNbr
+                          "
+                          [disabled]="
+                            this.service.geologicExposureData
+                              .geologicExposIndexKey != ''
+                          "
+                    />
+                  <div class="input-group-btn">&deg;</div>
+                </div>
+                <div class="col-md-3 col-sm-12 pl-1 pr-1 input-group">
+                  <input
+                    type="text"
+                    class="form-control"
+                    pattern="^[0-9]{0,2}(\.[0-9]{0,6})?$"
+                    #latitudeMinutesNbr="ngModel"
+                          [(ngModel)]="
+                            this.service.geologicExposureData.locationTab
+                              .latitudeMinutesNbr
+                          "
+                          [disabled]="
+                            this.service.geologicExposureData
+                              .geologicExposIndexKey != ''
+                          "
+                    />
+                  <div class="input-group-btn">'</div>
+                </div>
+                <div class="col-md-3 col-sm-12 pl-1 pr-1 input-group">
+                  <input
+                    type="text"
+                    class="form-control"
+                    #latitudeSecondsNbr="ngModel"
+                    pattern="^[+-]?[0-9]{0,2}(\.[0-9]{0,6})?$"
+                          [(ngModel)]="
+                            this.service.geologicExposureData.locationTab
+                              .latitudeSecondsNbr
+                          "
+                          [disabled]="
+                            this.service.geologicExposureData
+                              .geologicExposIndexKey != ''
+                          "
+                    />
+                  <div class="input-group-btn">"</div>
+                </div>
+                <div
+                  class="col-md-3 col-sm-12 pl-1 pr-1"
+                  style="margin-top: -18px;"
+                  >
+                  @if (
+                    this.service.geologicExposureData
+                    .geologicExposIndexKey != '') {
+                    <app-dropdown
+                      [optionConfig]="appConstant.LatitudeConfigDisabled"
+                            [(ngModel)]="
+                              this.service.geologicExposureData.locationTab
+                                .latitudeDirectionText
+                            "
+                    ></app-dropdown>
+                  } @else {
+                    <app-dropdown
+                      [optionConfig]="appConstant.LatitudeConfig"
+                            [(ngModel)]="
+                              this.service.geologicExposureData.locationTab
+                                .latitudeDirectionText
+                            "
+                    ></app-dropdown>
+                  }
+                </div>
+              </div>
+              <!--div class="row">
+              <div class="col-md-12 col-sm-12">
+                <div
+                  class="col-md-12 col-sm-12 text-danger"
+                          *ngIf="
+                            formSubmitStatus &&
+                            (this.service.geologicExposureData.locationTab
+                              .latitudeDegreesNbr == '' ||
+                              this.service.geologicExposureData.locationTab
+                                .latitudeMinutesNbr == '' ||
+                              this.service.geologicExposureData.locationTab
+                                .latitudeSecondsNbr == '' ||
+                              this.service.geologicExposureData.locationTab
+                                .latitudeDirectionText == '')
+                          "
+                  >
+                  *Latitude {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+                <div *ngIf="latitudeDegreesNbr.errors">
+                  <div [hidden]="!latitudeDegreesNbr.errors.pattern">
+                    <span class="text-danger p-0">
+                      In Latitude Degree Number,
+                      {{ appConstant.validation2_0Msg }}
+                    </span>
+                  </div>
+                </div>
+                <div *ngIf="latitudeMinutesNbr.errors" class="pt-0">
+                  <div [hidden]="!latitudeMinutesNbr.errors.pattern">
+                    <span class="text-danger p-0">
+                      In Latitude Minute Number,
+                      {{ appConstant.validation2_0Msg }}
+                    </span>
+                  </div>
+                </div>
+                <div *ngIf="latitudeSecondsNbr.errors">
+                  <div [hidden]="!latitudeSecondsNbr.errors.pattern">
+                    <span class="text-danger">
+                      In Latitude Seconds Number,
+                      {{ appConstant.validation6_4Msg }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div-->
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-12 p-0">
+          <div class="col-md-12 col-sm-12 font-weight-bold">
+            Longitude:
+          </div>
+          <div class="col-md-12 col-sm-12">
+            <div class="row">
+              <div class="col-md-3 col-sm-12 pr-1 input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  #longitudeDegreesNbr="ngModel"
+                  pattern="^[+-]?[0-9]{0,3}?$"
+                          [(ngModel)]="
+                            this.service.geologicExposureData.locationTab
+                              .longitudeDegreesNbr
+                          "
+                          [disabled]="
+                            this.service.geologicExposureData
+                              .geologicExposIndexKey != ''
+                          "
+                  />
+                <div class="input-group-btn">&deg;</div>
+              </div>
+              <div class="col-md-3 col-sm-12 pl-1 pr-1 input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  #longitudeMinutesNbr="ngModel"
+                  pattern="^[+-]?[0-9]{0,2}(\.[0-9]{0,6})?$"
+                          [(ngModel)]="
+                            this.service.geologicExposureData.locationTab
+                              .longitudeMinutesNbr
+                          "
+                          [disabled]="
+                            this.service.geologicExposureData
+                              .geologicExposIndexKey != ''
+                          "
+                  />
+                <div class="input-group-btn">'</div>
+              </div>
+              <div class="col-md-3 col-sm-12 pl-1 pr-1 input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  #longitudeSecondsNbr="ngModel"
+                  pattern="^[+-]?[0-9]{0,2}(\.[0-9]{0,6})?$"
+                          [(ngModel)]="
+                            this.service.geologicExposureData.locationTab
+                              .longitudeSecondsNbr
+                          "
+                          [disabled]="
+                            this.service.geologicExposureData
+                              .geologicExposIndexKey != ''
+                          "
+                  />
+                <div class="input-group-btn">"</div>
+              </div>
+              <div
+                class="col-md-3 col-sm-12 pl-1 pr-1"
+                style="margin-top: -18px;"
+                >
+                @if (
+                  this.service.geologicExposureData
+                  .geologicExposIndexKey != '') {
+                  <app-dropdown
+                    [optionConfig]="appConstant.LongitudeConfigDisabled"
+                            [(ngModel)]="
+                              this.service.geologicExposureData.locationTab
+                                .longitudeDirectionText
+                            "
+                  ></app-dropdown>
+                } @else {
+                  <app-dropdown
+                    [optionConfig]="appConstant.LongitudeConfig"
+                            [(ngModel)]="
+                              this.service.geologicExposureData.locationTab
+                                .longitudeDirectionText
+                            "
+                  ></app-dropdown>
+                }
+              </div>
+            </div>
+            <!--div class="row">
+            <div class="col-md-12 col-sm-12">
+              <div
+                class="col-md-12 col-sm-12 text-danger"
+                          *ngIf="
+                            formSubmitStatus &&
+                            (this.service.geologicExposureData.locationTab
+                              .longitudeDegreesNbr == '' ||
+                              this.service.geologicExposureData.locationTab
+                                .longitudeMinutesNbr == '' ||
+                              this.service.geologicExposureData.locationTab
+                                .longitudeSecondsNbr == '' ||
+                              this.service.geologicExposureData.locationTab
+                                .longitudeDirectionText == '')
+                          "
+                >
+                *Longitude {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+
+              <div *ngIf="longitudeDegreesNbr.errors">
+                <div [hidden]="!longitudeDegreesNbr.errors.pattern">
+                  <span class="text-danger">
+                    In Longitude Degree Number,
+                    {{ appConstant.validation3_0Msg }}
+                  </span>
+                </div>
+              </div>
+              <div *ngIf="longitudeMinutesNbr.errors">
+                <div [hidden]="!longitudeMinutesNbr.errors.pattern">
+                  <span class="text-danger">
+                    In Longitude Minute Number,
+                    {{ appConstant.validation2_0Msg }}
+                  </span>
+                </div>
+              </div>
+              <div *ngIf="longitudeSecondsNbr.errors">
+                <div [hidden]="!longitudeSecondsNbr.errors.pattern">
+                  <span class="text-danger">
+                    In Longitude Seconds Number,
+                    {{ appConstant.validation6_4Msg }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div-->
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-12 ">
+        @if (
+          this.service.geologicExposureData.geologicExposIndexKey !=
+          '') {
+          <app-dropdown
+            [optionConfig]="appConstant.HorDatumConfigDisabled"
+                      [(ngModel)]="
+                        this.service.geologicExposureData.locationTab
+                          .fgsDatumCodeKeyHoriz
+                      "
+          ></app-dropdown>
+        } @else {
+          <app-dropdown
+            [optionConfig]="horDatumConfig"
+                      [(ngModel)]="
+                        this.service.geologicExposureData.locationTab
+                          .fgsDatumCodeKeyHoriz
+                      "
+          ></app-dropdown>
+        }
+        @if (
+          formSubmitStatus &&
+          this.service.geologicExposureData.locationTab
+          .fgsDatumCodeKeyHoriz == '0'
+          ) {
+          <div
+            class="col-md-12 col-sm-12 text-danger"
+            >
+            *Horizontal Datum {{ appConstant.requiredFieldErrorMsg }}
+          </div>
+        }
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-md-12 col-sm-12">
+        <button
+          class="btn btn-sm btn-primary"
+          (click)="calculateDecimalDegrees()"
+          >
+          Recalculate Decimal Degrees
+        </button>
+        <span class="text-muted font-weight-bold">
+          Latitude:
+          {{
+          this.service.geologicExposureData.locationTab
+          .latitudeDecimalDegreesNbr
+          }}
+          &deg; Longitude:
+          {{
+          this.service.geologicExposureData.locationTab
+          .longitudeDecimalDegreesNbr
+          }}
+          &deg;
+        </span>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-md-12 col-sm-12 font-weight-bold">
+        Location Comments:
+      </div>
+      <div class="col-md-12 col-sm-12">
+        <textarea
+          class="form-control"
+                    [(ngModel)]="
+                      this.service.geologicExposureData.locationTab
+                        .locationCommentText
+                    "
+          rows="4"
+        ></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<div class="row mt-3">
+  <div class="card border-0 w-100">
+    <div
+      class="card-header border-0 bg-white cursor-pointer"
+      id="trsLocationHeader"
+      data-toggle="collapse"
+      data-target="#trsLocation"
+      aria-expanded="true"
+      aria-controls="trsLocation"
+      >
+      <h6 class="collapse-header collapse-icon">
+        <u>TRS Location</u>
+      </h6>
+    </div>
+    <div
+      id="trsLocation"
+      class="collapse show"
+      aria-labelledby="trsLocationHeader"
+      >
+      <div class="card-body pt-0 pb-1">
+        <div class="row mt-3">
+          <div class="col-md-4 col-sm-12">
+            <div class="font-weight-bold">
+              Township:
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <div class="row">
+                <div class="pr-1">
+                  <input
+                    type="number"
+                    class="form-control"
+                          [(ngModel)]="
+                            this.service.geologicExposureData.locationTab
+                              .townshipNbr
+                          "
+                    />
+                </div>
+                <div class="pl-1" style="margin-top: -18px;">
+                  <app-dropdown
+                    [optionConfig]="appConstant.LatitudeConfig"
+                          [(ngModel)]="
+                            this.service.geologicExposureData.locationTab
+                              .townshipNorthSouthInd
+                          "
+                  ></app-dropdown>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-12">
+            <div class="col-md-12 col-sm-12 font-weight-bold">Range:</div>
+            <div class="col-md-12 col-sm-12">
+              <div class="row">
+                <div class="col-md-6 col-sm-12 pr-1">
+                  <input
+                    type="number"
+                    class="form-control"
+                          [(ngModel)]="
+                            this.service.geologicExposureData.locationTab
+                              .rangeNbr
+                          "
+                    />
+                </div>
+                <div
+                  class="col-md-6 col-sm-12 pl-1"
+                  style="margin-top: -18px;"
+                  >
+                  <app-dropdown
+                    [optionConfig]="appConstant.LongitudeConfig"
+                          [(ngModel)]="
+                            this.service.geologicExposureData.locationTab
+                              .rangeEastWestInd
+                          "
+                  ></app-dropdown>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-2 col-sm-12">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Section:
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <input
+                type="number"
+                class="form-control"
+                      [(ngModel)]="
+                        this.service.geologicExposureData.locationTab.sectionNbr
+                      "
+                />
+            </div>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-md-3 col-sm-12">
+            <span class="font-weight-bold">Quarter 1:</span>
+            <select
+              class="form-control"
+                    [(ngModel)]="
+                      this.service.geologicExposureData.locationTab.quart1
+                    "
+                    (ngModelChange)="
+                      validateQuarters();
+                      setCardinalDirectionAndOilGasCodeText($event, 'quart1')
+                    "
+              >
+              <option value="">Please Select</option>
+              @for (option of quarterDropdownOptions; track option) {
+                <option
+                  [value]="option.id"
+                  >{{ option.displayName }}</option
+                  >
+                }
+              </select>
+            </div>
+            <div class="col-md-3 col-sm-12">
+              <span class="font-weight-bold">Quarter 2:</span>
+              <select
+                class="form-control"
+                    [(ngModel)]="
+                      this.service.geologicExposureData.locationTab.quart2
+                    "
+                    (ngModelChange)="
+                      validateQuarters();
+                      setCardinalDirectionAndOilGasCodeText($event, 'quart2')
+                    "
+                [disabled]="isQuart2Disabled"
+                >
+                <option value="">Please Select</option>
+                @for (option of quarterDropdownOptions; track option) {
+                  <option
+                    [value]="option.id"
+                    >{{ option.displayName }}</option
+                    >
+                  }
+                </select>
+              </div>
+              <div class="col-md-3 col-sm-12">
+                <span class="font-weight-bold">Quarter 3:</span>
+                <select
+                  class="form-control"
+                    [(ngModel)]="
+                      this.service.geologicExposureData.locationTab.quart3
+                    "
+                    (ngModelChange)="
+                      validateQuarters();
+                      setCardinalDirectionAndOilGasCodeText($event, 'quart3')
+                    "
+                  [disabled]="isQuart3Disabled"
+                  >
+                  <option value="">Please Select</option>
+                  @for (option of quarterDropdownOptions; track option) {
+                    <option
+                      [value]="option.id"
+                      >{{ option.displayName }}</option
+                      >
+                    }
+                  </select>
+                </div>
+                <div class="col-md-3 col-sm-12">
+                  <span class="font-weight-bold">Quarter 4:</span>
+                  <select
+                    class="form-control"
+                    [(ngModel)]="
+                      this.service.geologicExposureData.locationTab.quart4
+                    "
+                    (ngModelChange)="
+                      validateQuarters();
+                      setCardinalDirectionAndOilGasCodeText($event, 'quart4')
+                    "
+                    [disabled]="isQuart4Disabled"
+                    >
+                    <option value="">Please Select</option>
+                    @for (option of quarterDropdownOptions; track option) {
+                      <option
+                        [value]="option.id"
+                        >{{ option.displayName }}</option
+                        >
+                      }
+                    </select>
+                  </div>
+                </div>
+                <div class="row mt-3">
+                  <div class="col-md-12 col-sm-12">
+                    <button
+                      class="btn btn-primary btn-sm mr-3"
+                      data-toggle="modal"
+                      data-target="#ExplanationModal"
+                      >
+                      Explanation
+                    </button>
+                    <span class="text-muted font-weight-bold">
+                      FGS Qtrs (small to large): {{ quart4OilGasCodeText
+                      }}{{ quart3OilGasCodeText }}{{ quart2OilGasCodeText
+                      }}{{ quart1OilGasCodeText }} Legal Description:
+                      {{ quart4CardinalDirectionText }}¼
+                      {{ quart3CardinalDirectionText }}¼
+                      {{ quart2CardinalDirectionText }}¼
+                      {{ quart1CardinalDirectionText }}¼, sec
+                      {{
+                      this.service.geologicExposureData.locationTab.sectionNbr
+                      }}, T.
+                      {{
+                      this.service.geologicExposureData.locationTab.townshipNbr
+                      }}{{
+                      this.service.geologicExposureData.locationTab
+                      .townshipNorthSouthInd
+                      }}., R.
+                      {{ this.service.geologicExposureData.locationTab.rangeNbr
+                      }}{{
+                      this.service.geologicExposureData.locationTab
+                      .rangeEastWestInd
+                      }}.
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="clearfix mt-3">
+      <span class="float-right">
+        <button
+          class="btn btn-primary btn-sm"
+          appDebounceClick
+          (debounceClick)="updateLocationTab()"
+          [debounceTime]="0"
+          >
+          {{ geologicExposureData.geologicExposIndexKey ? 'Update' : 'Add' }}
+        </button>
+        <button class="btn btn-primary btn-sm" (click)="location.back()">
+          Cancel
+        </button>
+      </span>
+    </div>
+  </div>
+  <app-explanation-modal></app-explanation-modal>

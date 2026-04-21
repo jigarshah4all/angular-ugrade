@@ -1,0 +1,120 @@
+<div class="sidenav">
+  <div id="menu-accordion">
+    <div class="card">
+      <div
+        routerLink=""
+        class="menu-header-2 card-header menu-header p-2"
+        data-toggle="collapse"
+        data-target="#HomeMenu"
+        aria-expanded="true"
+        aria-controls="HomeMenu"
+        id="HomeMenuHeader"
+        >
+        Home
+      </div>
+
+      <span
+        id="HomeMenu"
+        class="collapse show"
+        aria-labelledby="HomeMenuHeader"
+        data-parent="#menu-accordion"
+        >
+
+      </span>
+    </div>
+    <div class="card">
+      <div
+        (click)="openMapDirect()"
+        class="menu-header-2 card-header menu-header p-2"
+        data-toggle="collapse"
+        data-target="#MapMenu"
+        aria-expanded="true"
+        aria-controls="MapMenu"
+        id="MapMenuHeader"
+        >
+        Map
+      </div>
+
+      <span
+        id="MapMenu"
+        class="collapse show"
+        aria-labelledby="MapMenuHeader"
+        data-parent="#menu-accordion"
+        >
+
+      </span>
+    </div>
+    @if (!loggedInStatus) {
+      <div class="card">
+        <div
+          routerLink="/AdvanceWellQuery"
+          class="menu-header-2 card-header menu-header p-2"
+          data-toggle="collapse"
+          data-target="#ReportsMenu"
+          aria-expanded="true"
+          aria-controls="ReportsMenu"
+          id="ReportsMenuHeader"
+          >
+          Reports
+        </div>
+        <span
+          id="ReportsMenu"
+          class="collapse show"
+          aria-labelledby="ReportsMenuHeader"
+          data-parent="#menu-accordion"
+          >
+        </span>
+      </div>
+    }
+    @if (loggedInStatus) {
+      <div class="card">
+        @for (block of toArray(menu); track block; let i = $index) {
+          <div
+            class="menu-header-2 card-header menu-header btn menu-icon p-2"
+            data-toggle="collapse"
+            [attr.data-target]="'#' + block"
+            aria-expanded="true"
+            aria-controls="{{ block }}"
+            id="{{ block }}Header"
+            >
+            {{ block }}
+          </div>
+          <div
+            id="{{ block }}"
+            class="menu-container collapse scroller-view show"
+            aria-labelledby="{{ block }}Header"
+            >
+            <div class="card-body pt-1 pb-1">
+              <ul class="list-unstyled components m-0" id="sub-menu">
+                @for (menuGroup of toArray(menu[block]); track menuGroup; let j = $index) {
+                  <li class="text-nowrap" >
+                    <a
+                      class="btn menu-icon menu-group"
+                      aria-expanded="true"
+                      data-toggle="collapse"
+                      [attr.data-target]="'#' + Util.removeSpace(menuGroup)"
+                      >{{ menuGroup }}</a
+                      >
+                      <ul
+                        class="list-unstyled collapse show"
+                        id="{{ Util.removeSpace(menuGroup) }}"
+                        >
+                        @for (menuItem of (menu[block][menuGroup] | keys); track menuItem) {
+                          <li class="text-nowrap"
+                            >
+                            <a [routerLink]="menu[block][menuGroup][menuItem].path">{{
+                              menuItem
+                            }}</a>
+                          </li>
+                        }
+                      </ul>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>

@@ -1,0 +1,392 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12 col-sm-12 p-0">
+      <div class="card">
+        <div class="card-body">
+          <fieldset class="scheduler-border">
+            <legend class="scheduler-border font-weight-bold">
+              Projects Information
+            </legend>
+            <div class="control-group">
+              <div class="row">
+                <div class="col-sm-12">
+                  <h4>
+                    FGS Projects
+                  </h4>
+                </div>
+              </div>
+              <div class="row">
+                <div
+                  class="col-sm-8"
+                  style="display: flex; flex-direction: row; justify-content: space-between"
+                  >
+                  @if (fgsProjectList) {
+                    <div
+                      class="col-sm-4 pr-1 pl-0"
+                      style="display: flex; flex-direction: column;"
+                      >
+                      <span class="font-weight-bold">
+                        Search:
+                      </span>
+                      <div class="input-group">
+                        <input
+                          type="text"
+                          min="1"
+                          placeholder="Project Name"
+                          class="form-control mr-2"
+                          maxlength="30"
+                          [(ngModel)]="projectNameText"
+                          #searchText
+                          (keyup.enter)="searchFGSProjectList(searchText.value)"
+                          />
+                      </div>
+                    </div>
+                  }
+                  <div
+                    class="col-sm-4 control-group form-group pr-3 pl-0"
+                    style="display: flex; flex-direction: column;"
+                    >
+                    <app-dropdown
+                      [optionConfig]="FgsProgramConfig"
+                      [(ngModel)]="type"
+                    ></app-dropdown>
+                  </div>
+
+                  <div class="col-sm-2 pr-0 pl-0">
+                    <label class="font-weight-bold mb-0">
+                      Year:<!--<span class="text-danger">*</span>-->
+                    </label>
+                    <input
+                      type="text"
+                      maxlength="4"
+                      max="4"
+                      placeholder="Deliverable Year"
+                      [NumberOneToNineOnly]
+                      class="form-control mr-2"
+                      [(ngModel)]="year"
+                      />
+                    @if (
+                      this.year.length < 4 &&
+                      this.year.length > 0 &&
+                      hasApplyFilter
+                      ) {
+                      <span
+                        class="text-danger"
+                        >Please Enter Valid year</span
+                        >
+                      }
+                    </div>
+                    <div
+                      class="col-sm-2"
+                      style="display:flex; align-items: center;"
+                      >
+                      <!--<button class="btn btn-sm btn-primary mr-2" (click)="getPDF()">Add New Project</button>-->
+                      <!--<button data-toggle="modal" #btnSampleProcessing data-target="#okcancelMOkConfirmModal" data-dismiss="modal" aria-label="Close" data-keyboard="false" hidden></button>-->
+                      <div style="padding-left: 10px;">
+                        <button
+                          class="btn btn-sm btn-primary mr-2"
+                          (click)="searchFGSProjectList(searchText)"
+                          >
+                          Filter
+                        </button>
+                      </div>
+                      <div>
+                        <button
+                          class="btn btn-sm btn-primary mr-2"
+                          (click)="clearFilter()"
+                          >
+                          Clear
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="col-sm-4"
+                    style="display: flex; flex-direction: row; justify-content: flex-end; align-items: center;"
+                    >
+                    <div>
+                      <button
+                        class="btn btn-sm btn-primary"
+                        data-toggle="modal"
+                        data-target="#okcancelMOkConfirmModal"
+                        data-dismiss="modal"
+                        aria-label="Close"
+                        data-keyboard="false"
+                        >
+                        Export to Excel
+                      </button>
+                    </div>
+                  </div>
+                  <!--<div class="col-md-2 col-sm-12">
+                  <label class="font-weight-bold mb-0">
+                    Sort Level 2:
+                  </label>
+                  <select class="form-control pr-0" id="sortLevel2Id" #sortLevel2Id="ngModel" [(ngModel)]="selectedSortLevel2" name="sortLevel2Id" (change)="selectSortLevel2();">
+                    <option selected="" value="0">Please Select</option>
+                    <option [ngValue]="item.id" *ngFor="let item of selectSortList2">
+                      {{item.displayName}}
+                    </option>
+                  </select>
+                </div>-->
+              </div>
+              <div
+                class="row"
+                style="display: flex; flex-direction: row; justify-content: space-between; align-items: center;"
+                >
+                <div class="col-sm-6"></div>
+                <div class="col-sm-6">
+                  @if (canEdit) {
+                    <div class="clearfix">
+                      <button
+                        class="btn btn-primary btn-sm float-right"
+                        data-toggle="modal"
+                        data-target="#ProductProcessing"
+                        (click)="setinternalProjectKey(-1)"
+                        data-dismiss="modal"
+                        aria-label="Close"
+                        data-keyboard="false"
+                      *disableControl="
+                        UserRoleEnum.ProjectInformationEditDeleteandAddNewProjectActionIcon
+                      "
+                        >
+                        Add New Project
+                      </button>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <br />
+
+              @if (fgsProjectList) {
+                <div class="table-response">
+                  <table class="table table-striped table-bordered thead-nowrap">
+                    <thead>
+                      <tr>
+                        <th
+                        class="no-wrap table-th  {{
+                          'sort-' + (orderByItem == 'years' ? orderBy : 'both')
+                        }}"
+                        (click)="
+                          orderBy =
+                            orderByItem == 'years' && orderBy == 'asc'
+                              ? 'desc'
+                              : 'asc';
+                          orderByItem = 'years';
+                          getFGSProjectList()
+                        "
+                          >
+                          Year
+                        </th>
+                        <th
+                        class="table-th  {{
+                          'sort-' +
+                            (orderByItem == 'projectName' ? orderBy : 'both')
+                        }}"
+                        (click)="
+                          orderBy =
+                            orderByItem == 'projectName' && orderBy == 'asc'
+                              ? 'desc'
+                              : 'asc';
+                          orderByItem = 'projectName';
+                          getFGSProjectList()
+                        "
+                          >
+                          Short Project Name
+                        </th>
+                        <th class="table-th">
+                          Coop Agencies
+                        </th>
+                        <th class="table-th">
+                          Principal
+                        </th>
+                        <th class="table-th">
+                          FGS Pub Indicator
+                        </th>
+                        <th
+                        class="table-th  {{
+                          'sort-' +
+                            (orderByItem == 'publicationIds' ? orderBy : 'both')
+                        }}"
+                        (click)="
+                          orderBy =
+                            orderByItem == 'publicationIds' && orderBy == 'asc'
+                              ? 'desc'
+                              : 'asc';
+                          orderByItem = 'publicationIds';
+                          getFGSProjectList()
+                        "
+                          >
+                          Pub ID
+                        </th>
+                        <th
+                          class="table-th"
+                        *disableControl="
+                          UserRoleEnum.ProjectInformationEditDeleteandAddNewProjectActionIcon
+                        "
+                          >
+                          Action(s)
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @if (fgsProjectList.length > 0) {
+                        @for (fgsProject of fgsProjectList; track fgsProject) {
+                          <tr>
+                            <td>{{ fgsProject.year }}</td>
+                            <td>{{ fgsProject.projectName }}</td>
+                            <td>{{ fgsProject.coopAgencies }}</td>
+                            <td>{{ fgsProject.principalInvestigator }}</td>
+                            <td>{{ fgsProject.publishedind }}</td>
+                            <td>{{ fgsProject.publicationIds }}</td>
+                            <!-- <td>{{ fgsProject.publicationIds }}</td> -->
+                            <td
+                          *disableControl="
+                            UserRoleEnum.ProjectInformationEditDeleteandAddNewProjectActionIcon
+                          "
+                              class="no-wrap"
+                              >
+                              <!--<button [routerLink]="['/BoreholeSampleProcessingSummary',sampleLog.designation]" class="btn btn-sm btn-default bg-transparent" tooltip="View/Edit Borehole Sample Information">
+                              <i class="fa fa-edit"></i>
+                            </button>-->
+                            <button
+                              data-toggle="modal"
+                              class="btn btn-sm btn-default bg-transparent"
+                              data-target="#ProductProcessing"
+                              tooltip="View Project Information"
+                            (click)="
+                              setinternalProjectKey(
+                                fgsProject.internalProjectKey,
+                                true
+                              )
+                            "
+                              data-dismiss="modal"
+                              aria-label="Close"
+                              data-keyboard="false"
+                              >
+                              <i class="fa fa-file-text-o"></i>
+                            </button>
+                            @if (canEdit) {
+                              <button
+                                data-toggle="modal"
+                                class="btn btn-sm btn-default bg-transparent"
+                                tooltip="Edit Project Information"
+                                data-target="#ProductProcessing"
+                            (click)="
+                              setinternalProjectKey(
+                                fgsProject.internalProjectKey,
+                                false
+                              )
+                            "
+                                data-dismiss="modal"
+                                aria-label="Close"
+                                data-keyboard="false"
+                                >
+                                <i class="fa fa-edit"></i>
+                              </button>
+                            }
+                            @if (canDelete) {
+                              <button
+                                class="btn btn-sm p-0 mr-2 bg-transparent"
+                                tooltip="Delete Project Information"
+                                data-toggle="modal"
+                                data-target="#projectInfoDeleteConfirmModal"
+                            (click)="
+                              confirmDeleteModal(fgsProject.internalProjectKey)
+                            "
+                                >
+                                <i class="fa fa-trash"></i>
+                              </button>
+                            }
+                            <!--<button class="btn btn-sm btn-default bg-transparent" tooltip="View/Edit Borehole Sample Information">
+                            <i class="fa fa-edit"></i>
+                          </button>-->
+                        </td>
+                      </tr>
+                    }
+                  } @else {
+                    <tr>
+                      <td class="text-center" colspan="8">
+                        {{ appConstant.NoDataFoundMsg }}
+                      </td>
+                    </tr>
+                  }
+                  <!--<tr *ngIf="fgsProjectList.length <= 0">
+                  No Record Found
+                </tr>-->
+              </tbody>
+            </table>
+            <div class="row mb-2">
+              <div class="col-md-12 col-sm-12 pr-5 mr-5">
+                <span class="float-right font-weight-bold">
+                  Total Records: {{ totalItems }}
+                </span>
+              </div>
+            </div>
+            <pagination
+              [totalItems]="totalItems"
+              pageBtnClass="btn btn-link"
+              [itemsPerPage]="appConstant.recordsPerPage"
+              [(ngModel)]="currentPage"
+              (pageChanged)="pageChanged($event)"
+              [maxSize]="10"
+              [boundaryLinks]="true"
+              previousText="&lsaquo;"
+              nextText="&rsaquo;"
+              firstText="&laquo;"
+              lastText="&raquo;"
+            ></pagination>
+            @if (canEdit) {
+              <div class="clearfix mb-2">
+                <button
+                  class="btn btn-primary btn-sm float-right"
+                  data-toggle="modal"
+                  data-target="#ProductProcessing"
+                  (click)="setinternalProjectKey(-1, false)"
+                  data-dismiss="modal"
+                  aria-label="Close"
+                  data-keyboard="false"
+                    *disableControl="
+                      UserRoleEnum.ProjectInformationEditDeleteandAddNewProjectActionIcon
+                    "
+                  >
+                  Add New Project
+                </button>
+              </div>
+            }
+            <!--<ng-template #fgsProjectListElse>
+            No FGS Project List available currently
+          </ng-template>-->
+        </div>
+      }
+
+      <!--<div *ngIf="fgsProjectList?.contents?.length == 0"><h5>No FGS Project List available currently.</h5></div>-->
+    </div>
+  </fieldset>
+</div>
+</div>
+</div>
+</div>
+</div>
+<app-ok-confirm-modal
+  [ID]="'okcancelM'"
+  [hasdownload]="true"
+  [filName]="filName"
+  [hasURL]="downloadURL"
+  [message]="'Are you sure you want to save this file?'"
+  (onOkEvent)="getExcel()"
+></app-ok-confirm-modal>
+<!--<app-verify-borehole-designation-modal [Id]="'sampleProcessing'"></app-verify-borehole-designation-modal>-->
+@if (internalProjectKey) {
+  <div>
+    <app-project-detail-modal
+      [scrollTop]="scrollTop"
+      [internalProjectKey]="internalProjectKey"
+      (valueChange)="displayCounter($event)"
+    ></app-project-detail-modal>
+  </div>
+}
+<app-delete-confirm-modal
+  [ID]="'projectInfo'"
+  (delete)="deleteProjectInformation()"
+></app-delete-confirm-modal>

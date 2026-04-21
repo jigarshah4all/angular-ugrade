@@ -1,0 +1,625 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12 col-sm-12 p-0">
+      <div class="card">
+        <div class="card-body">
+          <fieldset class="scheduler-border">
+            <legend class="scheduler-border font-weight-bold">
+              Generic Reports
+            </legend>
+
+            <div class="control-group">
+              <div class="row">
+                <div class="col-md-12 col-sm-12">
+                  <!-- <div class="col-md-12 col-sm-12">
+                  <span>
+                    Please select any of the generic reports of the Rocstar
+                    application to be generated.Please enter the report
+                    criteria to get more specific report.
+                  </span>
+                </div> -->
+                <br />
+
+                <div class="row">
+                  <div class="col-md-4 col-sm-12">
+                    <div class="col-md-12 col-sm-12 font-weight-bold">
+                      Reports :
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <select
+                        class="form-control"
+                        name="status"
+                        [(ngModel)]="iReportDetailsModel.ReportChoose"
+                          (change)="
+                            ReportChanges(iReportDetailsModel.ReportChoose)
+                          "
+                        >
+                        <option
+                          [value]="-1"
+                            [selected]="
+                              parseInt(iReportDetailsModel.ReportChoose) == -1
+                            "
+                          >Please Select</option
+                          >
+                          <option
+                            [value]="12"
+                            [selected]="
+                              parseInt(iReportDetailsModel.ReportChoose) == 12
+                            "
+                            >Accession Report</option
+                            >
+                            <option
+                              [value]="1"
+                            [selected]="
+                              parseInt(iReportDetailsModel.ReportChoose) == 1
+                            "
+                              >Location Verification Report</option
+                              >
+                              <option
+                                [value]="13"
+                            [selected]="
+                              parseInt(iReportDetailsModel.ReportChoose) == 13
+                            "
+                                >Lithologic Entry Report</option
+                                >
+                                <option
+                                  [value]="3"
+                            [selected]="
+                              parseInt(iReportDetailsModel.ReportChoose) == 3
+                            "
+                                  >Geophysical Log Report</option
+                                  >
+                                  <option
+                                    [value]="2"
+                            [selected]="
+                              parseInt(iReportDetailsModel.ReportChoose) == 2
+                            "
+                                    >Inventory Report</option
+                                    >
+
+                                    <!-- <option
+                                    [value]="4"
+                            [selected]="
+                              parseInt(iReportDetailsModel.ReportChoose) == 4
+                            "
+                                    >County Borehole Report</option
+                                    > -->
+                                    <!--<option [value]="5" [selected]="iReportDetailsModel.ReportChoose==5">Borehole Summary Report</option>
+                                    <option [value]="6" [selected]="iReportDetailsModel.ReportChoose==6">Borehole Processing Report</option>-->
+                                    <option
+                                      [value]="7"
+                            [selected]="
+                              parseInt(iReportDetailsModel.ReportChoose) == 7
+                            "
+                                      >Conflict Report</option
+                                      >
+                                      <option
+                                        [value]="14"
+                            [selected]="
+                              parseInt(iReportDetailsModel.ReportChoose) == 14
+                            "
+                                        >Comparison Report</option
+                                        >
+                                        <option
+                                          [value]="15"
+                            [selected]="
+                              parseInt(iReportDetailsModel.ReportChoose) == 15
+                            "
+                                          >Inventory Box Report</option
+                                          >
+                                          <option
+                                            [value]="16"
+                            [selected]="
+                              parseInt(iReportDetailsModel.ReportChoose) == 16
+                            "
+                                            >Inventory Footage Report</option
+                                            >
+                                            <!--<option [value]="8" [selected]="iReportDetailsModel.ReportChoose==8">M-Series Sample Summary Report</option>
+                                            <option [value]="9" [selected]="iReportDetailsModel.ReportChoose==9">Exposure Report</option>-->
+                                            <!--<option [value]="10" [selected]="iReportDetailsModel.ReportChoose==10">Document processing Report</option>-->
+                                            <!--<option [value]="11" [selected]="iReportDetailsModel.ReportChoose==11">Borehole Description Report</option>-->
+                                          </select>
+                                        </div>
+                                        @if (
+                                          iReportDetailsModel.ReportChoose == '-1' &&
+                                          formSubmitStatus
+                                          ) {
+                                          <div
+                                            class="col-md-12 col-sm-12 text-danger"
+                                            >
+                                            *Reports {{ appConstant.requiredFieldErrorMsg }}
+                                          </div>
+                                        }
+                                      </div>
+                                    </div>
+
+                                    <br />
+
+                                    <div class="row">
+                                      <div class="col-md-4 col-sm-12">
+                                        <div class="col-md-12 col-sm-12 font-weight-bold">
+                                          Reports Criteria
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <br />
+
+                                    <!-- <div class="row">
+                                    <div class="col-sm-12">
+                                      <app-dropdown
+                                        [optionConfig]="appConstant.StateConfig"
+                                        (ngModelChange)="handleStateChange($event)"
+                                        [(ngModel)]="stateInput"
+                                      ></app-dropdown>
+                                    </div>
+                                  </div>
+
+                                  <div class="row">
+                                    <div class="col-sm-12">
+                                      <app-dropdown
+                                        [optionConfig]="County250Config2"
+                                        (ngModelChange)="handleCountyChange($event)"
+                                        [(ngModel)]="countyInput"
+                                      ></app-dropdown>
+                                      <div class="text-danger">
+                                        *County
+                                        {{ appConstant.requiredFieldErrorMsg }}
+                                      </div>
+                                    </div>
+                                  </div> -->
+                                  @if (comparisonDropdown) {
+                                    <div class="row" id="divCounty">
+                                      <div class="col-md-4 col-sm-12">
+                                        <div class="col-md-12 col-sm-12">
+                                          <select
+                                            class="form-control"
+                                            name="status"
+                                            [(ngModel)]="selectedComparison"
+                                            >
+                                            <option
+                                              [value]="-1"
+                                              [selected]="selectedComparison == -1"
+                                              >Select Comparison Type</option
+                                              >
+                                              <option
+                                                [value]="1"
+                                                [selected]="selectedComparison == 1"
+                                                >Inventory Wells</option
+                                                >
+                                                <option
+                                                  [value]="2"
+                                                  [selected]="selectedComparison == 2"
+                                                  >Additional Wells</option
+                                                  >
+                                                </select>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        }
+                                        @if (comparisonDropdown) {
+                                          <div class="row mt-3">
+                                            <div class="col-md-4 col-sm-12">
+                                              @if (selectedComparison == 1) {
+                                                <div
+                                                  class="col-md-12 col-sm-12 font-weight-bold"
+                                                  >
+                                                  W comparison
+                                                </div>
+                                              }
+                                              @if (selectedComparison == 2) {
+                                                <div
+                                                  class="col-md-12 col-sm-12 font-weight-bold"
+                                                  >
+                                                  wgi comparison
+                                                </div>
+                                              }
+                                            </div>
+                                          </div>
+                                        }
+                                        @if (comparisonDropdown && selectedComparison != '-1') {
+                                          <div
+                                            class="row"
+                                            >
+                                            <div class="col-md-4 col-sm-12">
+                                              <div class="col-md-12 col-sm-12">
+                                                <input
+                                                  type="text"
+                                                  class="form-control mr-2"
+                                                  style="width: 100%;"
+                                                  [(ngModel)]="verified"
+                                                  />
+                                              </div>
+                                            </div>
+                                            <div class="ccol-sm-1">
+                                              To
+                                            </div>
+                                            <div class="col-md-4 col-sm-12">
+                                              <div class="col-md-12 col-sm-12">
+                                                <input
+                                                  type="text"
+                                                  class="form-control mr-2"
+                                                  [(ngModel)]="comparisonVerified"
+                                                  style="width: 100%;"
+                                                  />
+                                              </div>
+                                            </div>
+                                          </div>
+                                        }
+                                        @if (showAccessionM) {
+                                          <div class="row" id="divCounty">
+                                            <div class="col-md-4 col-sm-12">
+                                              <div class="col-md-12 col-sm-12">
+                                                <select
+                                                  class="form-control"
+                                                  name="status"
+                                                  [(ngModel)]="selectedAccession"
+                                                  (change)="changeAccession(selectedAccession)"
+                                                  >
+                                                  <option
+                                                    [value]="-1"
+                                                    [selected]="selectedAccession == -1"
+                                                    >Select Accession Type</option
+                                                    >
+                                                    <option
+                                                      [value]="1"
+                                                      [selected]="selectedAccession == 1"
+                                                      >Inventory Wells</option
+                                                      >
+                                                      <option
+                                                        [value]="2"
+                                                        [selected]="selectedAccession == 2"
+                                                        >Additional Wells</option
+                                                        >
+                                                        <option
+                                                          [value]="3"
+                                                          [selected]="selectedAccession == 3"
+                                                          >M Series Sample</option
+                                                          >
+                                                        </select>
+                                                      </div>
+                                                    </div>
+                                                  </div>
+                                                }
+                                                @if (showAccessionNoM) {
+                                                  <div class="row" id="divCounty">
+                                                    <div class="col-md-4 col-sm-12">
+                                                      <div class="col-md-12 col-sm-12">
+                                                        <select
+                                                          class="form-control"
+                                                          name="status"
+                                                          [(ngModel)]="selectedAccession"
+                                                          (change)="changeAccession(selectedAccession)"
+                                                          >
+                                                          <option
+                                                            [value]="-1"
+                                                            [selected]="selectedAccession == -1"
+                                                            >Select Accession Type</option
+                                                            >
+                                                            <option
+                                                              [value]="1"
+                                                              [selected]="selectedAccession == 1"
+                                                              >Borehole Sample Processing</option
+                                                              >
+                                                              <option
+                                                                [value]="2"
+                                                                [selected]="selectedAccession == 2"
+                                                                >Borehole Document Processing</option
+                                                                >
+                                                              </select>
+                                                            </div>
+                                                          </div>
+                                                        </div>
+                                                      }
+                                                      @if (showcounty) {
+                                                        <div class="row mt-3" id="divCounty">
+                                                          <!-- <div class="col-md-4 col-sm-12">
+                                                          County
+                                                        </div> -->
+                                                        <div class="col-md-4 col-sm-12">
+                                                          <div class="col-md-12 col-sm-12 font-weight-bold">
+                                                            County
+                                                          </div>
+                                                          <div class="col-md-12 col-sm-12">
+                                                            <ng-multiselect-dropdown
+                                                              [placeholder]="'Please Select'"
+                                                              [data]="CountyList"
+                                                              [(ngModel)]="iReportDetailsModel.CountyMulti"
+                                                              [settings]="dropdownSettings"
+                                                              (onSelect)="onItemSelect($event)"
+                                                              (onSelectAll)="onSelectAll($event)"
+                                                              >
+                                                            </ng-multiselect-dropdown>
+                                                            <!-- <select
+                                                            id="drpCountyMulti"
+                                                            class="form-control"
+                                                            multiple="multiple"
+                                                            [(ngModel)]="iReportDetailsModel.CountyMulti"
+                                                            >
+                                                            <option
+                                                              *ngFor="let obj of CountyList"
+                                                              value="{{ obj.id }}"
+                                                              >{{ obj.displayName }}</option
+                                                              >
+                                                            </select> -->
+                                                          </div>
+                                                        </div>
+                                                      </div>
+                                                    }
+                                                    @if (showAccession) {
+                                                      <div class="row mt-3" id="divCounty">
+                                                        <div class="col-md-4 col-sm-12">
+                                                          <div class="col-md-12 col-sm-12">
+                                                            <div class="input-group" style="display:flex">
+                                                              <label
+                                                                class="font-weight-bold mb-0"
+                                                                style="width: 120px;"
+                                                                >
+                                                                Date From:
+                                                              </label>
+                                                              <my-date-picker
+                                                                (dateChanged)="onStartDate($event)"
+                                                                [options]="appConstant.globaldatePickerConfig"
+                                                                [(ngModel)]="startDateModel"
+                                                                style="width: 100%;"
+                                                                [title]="appConstant.dateFormatTip"
+                                                                >
+                                                              </my-date-picker>
+                                                            </div>
+                                                          </div>
+                                                        </div>
+                                                        <div class="col-md-4 col-sm-12">
+                                                          <div class="col-md-12 col-sm-12">
+                                                            <div class="input-group">
+                                                              <label
+                                                                class="font-weight-bold mb-0"
+                                                                style="width: 120px;"
+                                                                >
+                                                                Date To:
+                                                              </label>
+                                                              <my-date-picker
+                                                                (dateChanged)="onEndDate($event)"
+                                                                [options]="appConstant.globaldatePickerConfig"
+                                                                [(ngModel)]="endDateModel"
+                                                                style="width: 100%;"
+                                                                [title]="appConstant.dateFormatTip"
+                                                                >
+                                                              </my-date-picker>
+                                                            </div>
+                                                          </div>
+                                                        </div>
+                                                      </div>
+                                                    }
+                                                    @if (showAccession) {
+                                                      <div class="row mt-3" id="divCounty">
+                                                        <div class="col-md-4 col-sm-12">
+                                                          <div class="col-md-12 col-sm-12">
+                                                            <div
+                                                              class="custom-control custom-radio custom-control-inline"
+                                                              >
+                                                              <input
+                                                                name="chkForDuplicate"
+                                                                id="chkForDuplicate"
+                                                                type="checkbox"
+                                                                class="custom-control-input"
+                                                                [(ngModel)]="currentMonth"
+                                                                (change)="changeCurrent(currentMonth)"
+                                                                style="width: 100%;"
+                                                                />
+                                                              <label
+                                                                class="custom-control-label pt-1"
+                                                                for="chkForDuplicate"
+                                                                >Current month report</label
+                                                                >
+                                                              </div>
+                                                            </div>
+                                                          </div>
+                                                          <div class="col-md-4 col-sm-12">
+                                                            <div class="col-md-12 col-sm-12">
+                                                              <div
+                                                                class="custom-control custom-radio custom-control-inline"
+                                                                >
+                                                                <input
+                                                                  name="chkForDuplicate2"
+                                                                  id="chkForDuplicate2"
+                                                                  type="checkbox"
+                                                                  class="custom-control-input"
+                                                                  [(ngModel)]="previousMonth"
+                                                                  (change)="changePrevious(previousMonth)"
+                                                                  style="width: 100%;"
+                                                                  />
+                                                                <label
+                                                                  class="custom-control-label pt-1"
+                                                                  for="chkForDuplicate2"
+                                                                  >Previous month report</label
+                                                                  >
+                                                                </div>
+                                                              </div>
+                                                            </div>
+                                                          </div>
+                                                        }
+                                                        @if (showcountysingle) {
+                                                          <div
+                                                            class="row"
+                                                            id="divCountysingle"
+                                                            >
+                                                            <div class="col-md-4 col-sm-12">
+                                                              <div class="col-md-12 col-sm-12">
+                                                                <app-dropdown
+                                                                  [optionConfig]="appConstant.CountyConfig"
+                                                                  name="selectedCounty"
+                                                                  [(ngModel)]="selectedCounty"
+                                                                ></app-dropdown>
+                                                              </div>
+                                                            </div>
+                                                          </div>
+                                                        }
+                                                        @if (IsBoreHoleConflictReport) {
+                                                          <div
+                                                            class="row ml-1 mt-2"
+                                                            id="dvDateFilter"
+                                                            >
+                                                            <div class="col-lg-3 col-md-3 col-sm-3">
+                                                              <my-date-picker
+                                                                [options]="appConstant.GobalDatePickerConfig"
+                                                                [(ngModel)]="FromDt"
+                                                                [placeholder]="'From'"
+                                                                [title]="appConstant.dateFormatTip"
+                                                              ></my-date-picker>
+                                                            </div>
+                                                            <div class="col-lg-3 col-md-3 col-sm-3">
+                                                              <my-date-picker
+                                                                [options]="appConstant.GobalDatePickerConfig"
+                                                                [(ngModel)]="ToDt"
+                                                                [placeholder]="'To'"
+                                                                [title]="appConstant.dateFormatTip"
+                                                              ></my-date-picker>
+                                                            </div>
+                                                          </div>
+                                                        }
+
+                                                        @if (requiredAccession) {
+                                                          <div class="row">
+                                                            <div class="col-md-4 col-sm-12">
+                                                              <div class="col-md-12 col-sm-12 text-danger">
+                                                                *Accession Type {{ appConstant.requiredFieldErrorMsg }}
+                                                              </div>
+                                                            </div>
+                                                          </div>
+                                                        }
+                                                        @if (requiredComparison) {
+                                                          <div class="row">
+                                                            <div class="col-md-4 col-sm-12">
+                                                              <div class="col-md-12 col-sm-12 text-danger">
+                                                                *Enter the numbers
+                                                              </div>
+                                                            </div>
+                                                          </div>
+                                                        }
+                                                        @if (requiredDateRange) {
+                                                          <div class="row">
+                                                            <div class="col-md-4 col-sm-12">
+                                                              <div class="col-md-12 col-sm-12 text-danger">
+                                                                *Date Range {{ appConstant.requiredFieldErrorMsg }}
+                                                              </div>
+                                                            </div>
+                                                          </div>
+                                                        }
+                                                        @if (newRequiredDateRange) {
+                                                          <div class="row">
+                                                            <div class="col-md-4 col-sm-12">
+                                                              <div class="col-md-12 col-sm-12 text-danger">
+                                                                *Date Range {{ appConstant.requiredFieldErrorMsg }}
+                                                              </div>
+                                                            </div>
+                                                          </div>
+                                                        }
+                                                        @if (rangeValidate) {
+                                                          <div class="row">
+                                                            <div class="col-md-4 col-sm-12">
+                                                              <div class="col-md-12 col-sm-12 text-danger">
+                                                                *To Date is Smaller than From Date.
+                                                              </div>
+                                                            </div>
+                                                          </div>
+                                                        }
+
+                                                        @if (CountyValidate) {
+                                                          <div class="row">
+                                                            <div class="col-md-4 col-sm-12">
+                                                              <div class="col-md-12 col-sm-12 text-danger">
+                                                                *Please Select County First.
+                                                              </div>
+                                                            </div>
+                                                          </div>
+                                                        }
+
+                                                        <div class="row">
+                                                          <div class="col-md-12 col-sm-12 col mt-4">
+                                                            <div class="d-flex">
+                                                              <div class="col-md-12 col-sm-12">
+                                                                <!-- <div
+                                                                class="custom-control custom-radio custom-control-inline mr-1 pt-1"
+                                                                >
+                                                                <input
+                                                                  class="form-check-input"
+                                                                  type="radio"
+                                                                  value="1"
+                                                                  name="ReportForRadio"
+                                                                  [(ngModel)]="iReportDetailsModel.ReportForRadio"
+                                                                  id="ReportForRadio1"
+                                                                  class="custom-control-input"
+                                                                  />
+                                                                <label
+                                                                  class="custom-control-label pt-1"
+                                                                  for="ReportForRadio1"
+                                                                  >Screen View</label
+                                                                  >
+                                                                </div> -->
+                                                                @if (iReportDetailsModel.ReportChoose != '14') {
+                                                                  <div
+                                                                    class="custom-control custom-radio custom-control-inline mr-1 pt-1"
+                                                                    >
+                                                                    <input
+                                                                      class="form-check-input"
+                                                                      type="radio"
+                                                                      value="2"
+                                                                      name="ReportForRadio"
+                                                                      [(ngModel)]="iReportDetailsModel.ReportForRadio"
+                                                                      id="ReportForRadio2"
+                                                                      class="custom-control-input"
+                                                                      />
+                                                                    <label
+                                                                      class="custom-control-label pt-1"
+                                                                      for="ReportForRadio2"
+                                                                      >Export to Excel</label
+                                                                      >
+                                                                    </div>
+                                                                  }
+                                                                  <div
+                                                                    class="custom-control custom-radio custom-control-inline mr-1 pt-1"
+                                                                    >
+                                                                    <input
+                                                                      class="form-check-input"
+                                                                      type="radio"
+                                                                      value="3"
+                                                                      name="ReportForRadio"
+                                                                      [(ngModel)]="iReportDetailsModel.ReportForRadio"
+                                                                      id="ReportForRadio3"
+                                                                      class="custom-control-input"
+                                                                      />
+                                                                    <label
+                                                                      class="custom-control-label pt-1"
+                                                                      for="ReportForRadio3"
+                                                                      >Export to PDF</label
+                                                                      >
+                                                                    </div>
+                                                                  </div>
+                                                                </div>
+                                                              </div>
+                                                            </div>
+                                                            <div class="row">
+                                                              <div class="col-md-12 col-sm-12 col mt-4">
+                                                                <div class="col mt-3">
+                                                                  <div class="d-flex justify-content-end">
+                                                                    <button
+                                                                      class="btn btn-sm btn-primary mr-2"
+                                                                      (click)="GenerateReportDetail()"
+                                                                      >
+                                                                      Generate Report
+                                                                    </button>
+                                                                    <button class="btn btn-sm btn-primary mr-2">
+                                                                      Cancel
+                                                                    </button>
+                                                                  </div>
+                                                                </div>
+                                                              </div>
+                                                            </div>
+                                                          </div>
+                                                        </div>
+                                                      </div>
+                                                    </fieldset>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>

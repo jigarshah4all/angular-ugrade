@@ -1,0 +1,299 @@
+<div class="container-fluid">
+  <div class="clearfix pb-2 mt-3">
+    <div class="row">
+      <div class="col-sm-9">
+        <div class="row">
+          <!-- <div class="col-sm-2 pr-0">
+          <div class="form-group">
+            <label class="font-weight-bold mb-0">M Series Number:</label>
+            <input
+              type="text"
+              min="1"
+              placeholder="M Series Number"
+              class="form-control"
+              maxlength="30"
+              [(ngModel)]="srchText"
+              #wellName
+              (keyup.enter)="getNonDesignatedMSeriesDetail()"
+              />
+          </div>
+        </div> -->
+        <div class="col-sm-2 pr-0">
+          <div class="form-group">
+            <!-- <app-dropdown
+            [optionConfig]="appConstant.CountyConfig"
+            [(ngModel)]="selectedCounty"
+          ></app-dropdown> -->
+          <label class="font-weight-bold mb-0">County:</label>
+          <select class="form-control" [(ngModel)]="selectedCounty">
+            <option [value]="-1">Please Select</option>
+            @for (item of countyOptions; track item) {
+              <option [value]="item.id">{{
+                item.displayName
+              }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <div class="col-sm-2 pr-0">
+        <div class="form-group">
+          <label class="font-weight-bold mb-0">
+            Delivery Date From:
+          </label>
+          <my-date-picker
+            (dateChanged)="onStartDate($event)"
+            [options]="appConstant.globaldatePickerConfig"
+            [(ngModel)]="startDateModel"
+            style="width: 100%; height: 32px;"
+            [title]="appConstant.dateFormatTip"
+          ></my-date-picker>
+        </div>
+      </div>
+      <div class="col-sm-2 pr-0">
+        <div class="form-group">
+          <label class="font-weight-bold mb-0">
+            Delivery Date To:
+          </label>
+          <my-date-picker
+            (dateChanged)="onEndDate($event)"
+            [options]="appConstant.globaldatePickerConfig"
+            [(ngModel)]="endDateModel"
+            style="width: 100%; height: 32px;"
+            [title]="appConstant.dateFormatTip"
+          ></my-date-picker>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <div
+  class="col-sm-6"
+  style="display: flex; align-items: center; justify-content: flex-end;"
+  >
+  <div class="d-flex  justify-content-end">
+    <button
+      class="btn btn-sm btn-primary mr-2"
+      data-toggle="modal"
+      data-dismiss="modal"
+      aria-label="Close"
+      data-target="#okcancelNDOkConfirmModal"
+      data-keyboard="false"
+      >
+      Export to Excel
+    </button>
+    <button
+      class="btn btn-sm btn-primary"
+      appDebounceClick
+      (debounceClick)="getPDF()"
+      [debounceTime]="3000"
+      >
+      Export to PDF
+    </button>
+  </div>
+</div> -->
+</div>
+<div class="row">
+  <div class="col-sm-8">
+    <div style="display: flex; align-items: center;">
+      <div>
+        <button
+          class="btn btn-primary btn-sm mr-1"
+          (click)="getNonDesignatedMSeriesDetail()"
+          >
+          Filter
+        </button>
+      </div>
+      <div style="padding-left: 10px;">
+        <button class="btn btn-sm btn-primary mr-2" (click)="clearFilter()">
+          Clear
+        </button>
+      </div>
+    </div>
+  </div>
+  <div
+    class="col-sm-4"
+    style="display: flex; align-items: center; justify-content: flex-end;"
+    >
+    <div class="clearfix">
+      @if (canAdd) {
+        <button
+          class="btn btn-primary btn-sm float-right"
+          data-toggle="modal"
+          data-id="mSeries"
+          data-backdrop="static"
+          data-keyboard="false"
+          (click)="handleNewDeliveryClick()"
+          >
+          Add New Delivery
+        </button>
+      }
+    </div>
+  </div>
+</div>
+</div>
+<!-- <div class="clearfix pb-2 mt-3">
+
+<div class="control-group input-group w-auto float-right mt-3 mb-2 ">
+  <span class="text-xs-cente mt-2 mr-2 font-weight-bold"> Search: </span>
+  <input
+    type="text"
+    min="1"
+    placeholder="Search by Sample ID"
+    class="form-control mr-2"
+    maxlength="30"
+    [(ngModel)]="srchText"
+    #wellName
+    (keyup.enter)="getNonDesignatedMSeriesDetail()"
+    />
+  <div class="input-group-btn">
+    <button
+      class="btn btn-primary btn-sm mr-1"
+      (click)="getNonDesignatedMSeriesDetail()"
+      >
+      <i class="fa fa-search" tooltip="Search by Sample ID"></i>
+    </button>
+  </div>
+</div>
+</div> -->
+<div class="table-response">
+  <table class="table table-striped table-bordered">
+    <thead>
+      <tr>
+        <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'delivery' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'delivery' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'delivery';
+              getNonDesignatedMSeriesDetail()
+            "
+          >
+          Delivery
+        </th>
+        <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'locationInfo' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'locationInfo' && orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = 'locationInfo';
+              getNonDesignatedMSeriesDetail()
+            "
+          >
+          State/County
+        </th>
+        <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'comments' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'comments' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'comments';
+              getNonDesignatedMSeriesDetail()
+            "
+          >
+          Comments
+        </th>
+        <!-- <th
+            class="table-th  {{
+              'sort-' + (orderByItem == 'noOfSamples' ? orderBy : 'both')
+            }}"
+            (click)="
+              orderBy =
+                orderByItem == 'noOfSamples' && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = 'noOfSamples';
+              getNonDesignatedMSeriesDetail()
+            "
+      >No. of Samples</th>-->
+      <th class="table-th">Action(s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    @if (mseriesList && mseriesList.length) {
+      @for (item of mseriesList; track item; let i = $index) {
+        <tr>
+          <td>{{ item.delivery }}</td>
+          <!-- <td>{{ item.sampleId }}</td> -->
+          <td>{{ item.locationInfo }}</td>
+          <td>{{ item.comments }}</td>
+          <!-- <td>{{ item.noOfSamples }}</td>-->
+          <!-- <td>{{ item.stgMsIndexKey }}</td> -->
+          <td>
+            <button
+              (click)="loadInViewOrEdit(true)"
+              class="btn btn-sm btn-default bg-transparent"
+              tooltip="View - Non Designated M Series information"
+                routerLink="/TemporaryMseriesSampleInformation/stgIndex/{{
+                  item.stgMsIndexKey
+                }}"
+              >
+              <i class="fa fa-file-text-o"></i>
+            </button>
+            <button
+              (click)="loadInViewOrEdit(false)"
+              class="btn btn-sm btn-default bg-transparent"
+              tooltip="Edit - Non Designated M Series information"
+                routerLink="/TemporaryMseriesSampleInformation/stgIndex/{{
+                  item.stgMsIndexKey
+                }}"
+              >
+              <i class="fa fa-edit"></i>
+            </button>
+          </td>
+        </tr>
+      }
+    } @else {
+      <tr>
+        <td class="text-center" colspan="9">
+          {{ appConstant.NoDataFoundMsg }}
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+<div class="row mb-2">
+  <div class="col-md-12 col-sm-12 float-right pr-5 mr-5">
+    <span class="float-right font-weight-bold">
+      Total Records: {{ totalItems }}
+    </span>
+  </div>
+</div>
+@if (parseInt(totalItems) > parseInt(appConstant.recordsPerPage)) {
+  <pagination
+    [totalItems]="totalItems"
+    [itemsPerPage]="appConstant.recordsPerPage"
+    (pageChanged)="page = $event.page; getNonDesignatedMSeriesDetail(true)"
+    [maxSize]="10"
+    [boundaryLinks]="true"
+    previousText="&lsaquo;"
+    nextText="&rsaquo;"
+    firstText="&laquo;"
+    lastText="&raquo;"
+  ></pagination>
+}
+<div class="clearfix mb-2">
+  @if (canAdd) {
+    <button
+      class="btn btn-primary btn-sm float-right"
+      data-toggle="modal"
+      data-id="mSeries"
+      data-backdrop="static"
+      data-keyboard="false"
+      (click)="handleNewDeliveryClick()"
+      >
+      Add New Delivery
+    </button>
+  }
+</div>
+</div>
+</div>
+<app-confirmation-yes-no
+  [ID]="'mseriesWellNoAssign'"
+  [message]="'Do you want to assign an \'M\' number?'"
+  (onYes)="saveMseriesWell()"
+></app-confirmation-yes-no>

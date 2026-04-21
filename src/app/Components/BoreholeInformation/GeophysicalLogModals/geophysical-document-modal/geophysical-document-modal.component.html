@@ -1,0 +1,907 @@
+<div
+  class="modal bd-example-modal-lg fade geophysical"
+  id="geophysicalDocumentModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="geophysicalDocumentModalLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    @if (service.gplModalEdit != null) {
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="geophysicalDocumentModalLabel">
+            Geophysical Log Document Details
+          </h5>
+          <button
+            type="button"
+            class="close"
+            data-dismiss="modal"
+            aria-label="Close"
+            (click)="resetDefaultValues()"
+            >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <!--<div class="col-md-3 col-sm-12 p-0">
+            <div class="col md-12 col-sm-12 font-weight-bold"> </div>
+            <div class="col md-12 col-sm-12">{{gplNumber?gplNumber:service.gplNo}}</div>
+          </div>-->
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col md-12 col-sm-12 font-weight-bold">
+              GPL Number:
+            </div>
+            <div class="col md-12 col-sm-12">
+              <span class="font-weight-bold">{{
+                service.gplModalEdit.gplNbr
+              }}</span>
+            </div>
+          </div>
+          <div class="col-md-9 col-sm-12 pl-0">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Agency Name:
+              <span class="font-weight-bold">{{
+                service.gplModalEdit.companyName
+              }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-md-9 col-sm-12 p-0">
+            <div class="col md-12 col-sm-12 font-weight-bold">
+              Description:<span class="text-danger">*</span>
+            </div>
+            <div class="col md-12 col-sm-12">
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="service.gplModalEdit.shortDsc"
+                />
+            </div>
+            @if (service.gplModalEdit.shortDsc == '' && formSubmitStatus) {
+              <div
+                class="col-md-12 col-sm-12 text-danger"
+                >
+                *Description {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+            }
+          </div>
+        </div>
+        <div class="row mt-3">
+          <!--
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Drill Co./Agency:<span class="text-danger">*</span>
+            </div>
+            <div class="col-md-12 col-sm-12 input-group">
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="this.service.gplModalEdit.companyName"
+                readonly
+                />
+              <div class="input-group-btn">
+                <button
+                  class="btn btn-secondary btn-sm border"
+                  data-toggle="modal"
+                  data-target="#editdrillingCompanyDetailsModal2"
+                  data-backdrop="static"
+                  data-keyboard="false"
+                  >
+                  <i class="fa fa-table"></i>
+                </button>
+              </div>
+              <div class="input-group-btn">
+                <button
+                  class="btn btn-light btn-sm"
+                  (click)="getDrillCompanyDetail('')"
+                  >
+                  <i class="fa fa-close"></i>
+                </button>
+              </div>
+              <div
+                class="col-md-12 col-sm-12 text-danger p-0"
+                *ngIf="
+                  formSubmitStatus &&
+                  (this.service.gplModalEdit.companyName == '' ||
+                    this.service.gplModalEdit.companyName == null)
+                "
+                >
+                *Drill Co./Agency {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+            </div>
+          </div>-->
+          <div class="col-md-3 col-sm-12 ">
+            <app-dropdown
+              [optionConfig]="appConstant.MediaTypeConfig2"
+              [(ngModel)]="service.gplModalEdit.geophysicalLogMediaCodeKey"
+              [ngModelOptions]="{ standalone: true }"></app-dropdown>
+            @if (
+              service.gplModalEdit.geophysicalLogMediaCodeKey == '' &&
+              formSubmitStatus
+              ) {
+              <div
+                class="col-md-12 col-sm-12 text-danger"
+                >
+                *Media Type {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+            }
+          </div>
+          <div class="col-md-3 col-sm-12 ">
+            <app-dropdown
+              [optionConfig]="appConstant.documentConditionConfig2"
+              [(ngModel)]="service.gplModalEdit.conditionCodeKey"
+              [ngModelOptions]="{ standalone: true }"></app-dropdown>
+            @if (
+              service.gplModalEdit.conditionCodeKey == '' && formSubmitStatus
+              ) {
+              <div
+                class="col-md-12 col-sm-12 text-danger"
+                >
+                *Document Condition {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+            }
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-md-3 col-sm-12 ">
+            <app-dropdown
+              [optionConfig]="appConstant.FileLocationConfig2"
+              [(ngModel)]="service.gplModalEdit.fileStorePathCodeKey"
+              [ngModelOptions]="{ standalone: true }"></app-dropdown>
+            @if (
+              service.gplModalEdit.fileStorePathCodeKey == '' && service.gplModalEdit.scanFileName != '' && formSubmitStatus
+              ) {
+              <div
+                class="col-md-12 col-sm-12 text-danger"
+                >
+                *File Location {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+            }
+          </div>
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col md-12 col-sm-12 font-weight-bold">
+              Subfolder:
+            </div>
+            <div class="col md-12 col-sm-12">
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="service.gplModalEdit.subfolderPathText"
+                />
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col md-12 col-sm-12 font-weight-bold">
+              File Name (limit 50 characters):
+            </div>
+            <div class="col md-12 col-sm-12">
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="service.gplModalEdit.scanFileName"
+                minlength="1"
+                maxlength="50"
+                />
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 p-0 pt-3">
+            <div class="col md-12 col-sm-12 font-weight-bold">
+              <div
+                class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                >
+                <input
+                  name="reverseImage"
+                  id="reverseImage"
+                  type="checkbox"
+                  class="custom-control-input"
+                  [(ngModel)]="service.gplModalEdit.documentScanInReverseInd"
+                  />
+                <label
+                  class="custom-control-label pt-1 font-weight-bold"
+                  for="reverseImage"service.gplModalEdit.geophysicalLogMediaCodeKey
+                  >Reverse Image</label
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-3 col-sm-12 p-0">
+              <div class="col md-12 col-sm-12 font-weight-bold">
+                Resolution (ppi):
+              </div>
+              <div class="col md-12 col-sm-12">
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="service.gplModalEdit.scanResolutionNbr"
+                  [NumberZeroToNineOnly]
+                  />
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+              <app-dropdown
+                [optionConfig]="appConstant.ImageQualityConfig2"
+                [(ngModel)]="service.gplModalEdit.imageQualityCodeKey"
+                [ngModelOptions]="{ standalone: true }"></app-dropdown>
+              @if (
+                service.gplModalEdit.imageQualityCodeKey == '' &&
+                formSubmitStatus
+                ) {
+                <div
+                  class="col-md-12 col-sm-12 text-danger"
+                  >
+                  *Image Quality {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+            <div class="col-md-3 col-sm-12 p-0">
+              <div class="col md-12 col-sm-12 font-weight-bold">Scan Date:</div>
+              <div class="col-md-12 col-sm-12">
+                <my-date-picker
+                  [options]="DatePickerOptions"
+                  [(ngModel)]="service.gplModalEdit.scanTs"
+                  (inputFieldChanged)="validateScanDate($event)"
+                  [title]="appConstant.dateFormatTip"
+                  [ngModelOptions]="{ standalone: true }"
+                ></my-date-picker>
+              </div>
+              <div class="col-md-12 col-sm-12 text-danger">
+                {{ scanDateInvalidDateMsg }}
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-12 p-0">
+              <div class="col md-12 col-sm-12 font-weight-bold">
+                Scanned By:
+              </div>
+              <div class="col md-12 col-sm-12">
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="service.gplModalEdit.scannedBy"
+                  />
+              </div>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-9 col-sm-12 p-0">
+              <div class="col md-12 col-sm-12 font-weight-bold">Comments:</div>
+              <div class="col md-12 col-sm-12">
+                <textarea
+                  rows="2"
+                  class="form-control"
+                  [(ngModel)]="service.gplModalEdit['commentText']"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          @if (
+            service.gplModalEdit.geophysicalDocumentKey != 0 ||
+            (service.gplModalEdit.geoPhysicalLogs.length > 0 &&
+            service.gplModalEdit.geophysicalDocumentKey == 0)
+            ) {
+            <div
+              >
+              <div class="row mt-3">
+                <div class="card border-0 w-100">
+                  <div
+                    class="card-header border-0 bg-white cursor-pointer"
+                    id="geophysicalLogHeader"
+                    data-toggle="collapse"
+                    data-target="#geophysicalLog"
+                    aria-expanded="true"
+                    aria-controls="geophysicalLog"
+                    >
+                    <h6 class="collapse-header collapse-icon">
+                      <u>Geophysical Log </u>
+                    </h6>
+                  </div>
+                  <div
+                    id="geophysicalLog"
+                    class="collapse show"
+                    aria-labelledby="geophysicalLogHeader"
+                    >
+                    <div class="card-body pt-0 pb-1">
+                      <div class="col-md-12 col-sm-12 p-0">
+                        <div class="table-resposive">
+                          <table class="table table-bordered table-striped">
+                            <thead>
+                              <tr>
+                                <th class="table-th sort-asc">Type</th>
+                                <th class="table-th">Top Depth (ft)</th>
+                                <th class="table-th">Bottom Depth (ft)</th>
+                                <th class="table-th">BHT</th>
+                                <!-- <th class="table-th">F/C</th> -->
+                                <th class="table-th sort-both">Date</th>
+                                <th class="table-th">Comments</th>
+                                <th class="table-th">Action(s)</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              @if (
+                                service.gplModalEdit.geoPhysicalLogs &&
+                                service.gplModalEdit.geoPhysicalLogs.length) {
+                                @for (
+                                  log of service.gplModalEdit.geoPhysicalLogs; track
+                                  log; let i = $index) {
+                                  <tr
+                                    >
+                                    <td>{{ log.type }}</td>
+                                    <td>{{ log.depthFrom }}</td>
+                                    <td>{{ log.depthTo }}</td>
+                                    <td>{{ log.bht + ' ' + log.fc }}</td>
+                                    <!-- <td>{{ log.fc }}</td> -->
+                                    <td>{{ log.logRunDate }}</td>
+                                    <td>{{ log.commentText }}</td>
+                                    <td>
+                                      <button
+                                        class="btn btn-sm p-0 mr-2 bg-transparent"
+                                        tooltip="View/Edit"
+                                        (click)="updateLog(i)"
+                                        >
+                                        <i class="fa fa-edit"></i>
+                                      </button>
+                                      <!-- Missing ToolTip Text in Doc -->
+                                      <button
+                                        class="btn btn-sm p-0 mr-2 bg-transparent"
+                                        tooltip="Delete"
+                                        data-toggle="modal"
+                                        data-target="#geoLogDeleteConfirmModal"
+                                        (click)="confirmDeleteModal(i)"
+                                        >
+                                        <i class="fa fa-trash"></i>
+                                      </button>
+                                    </td>
+                                  </tr>
+                                }
+                              } @else {
+                                <tr>
+                                  <td class="text-center" colspan="8">
+                                    {{ appConstant.NoDataFoundMsg }}
+                                  </td>
+                                </tr>
+                              }
+                            </tbody>
+                          </table>
+                          <!-- <pagination *ngIf="totalItems>appConstant.minRecordsPerPage" [totalItems]="totalItems" pageBtnClass="btn btn-link" [itemsPerPage]="appConstant.minRecordsPerPage"
+                        (pageChanged)="page = $event.page;fetchGeoPhysicalLogsGrid()" ></pagination> -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+        <div class="row">
+          <div class="card border-0 w-100">
+            <div
+              class="card-header border-0 bg-white cursor-pointer"
+              id="geophysicalLogDetailsHeader"
+              data-toggle="collapse"
+              data-target="#geophysicalLogDetails"
+              aria-expanded="true"
+              aria-controls="geophysicalLogDetails"
+              >
+              <h6 class="collapse-header collapse-icon">
+                <u>Geophysical Log Details</u>
+              </h6>
+            </div>
+            <div
+              id="geophysicalLogDetails"
+              class="collapse show"
+              [ngClass]="
+                service.gplModalEdit.geophysicalDocumentKey == 0
+                  ? 'collapse show'
+                  : ''
+              "
+              aria-labelledby="geophysicalLogDetailsHeader"
+              >
+              <!-- <div class="card-body pt-0 pb-1" *ngIf="service.editLogObj"> -->
+              <div class="card-body pt-0 pb-1">
+                <div class="col-md-12 col-sm-12">
+                  <div class="row mt-3">
+                    <div class="col-md-3 col-sm-12 pl-0">
+                      <!-- <span class="text-danger">*</span> -->
+                      <app-dropdown
+                        [optionConfig]="appConstant.GeoPhysicalTypeConfig"
+                        (selectedText)="getTypeName($event)"
+                        [(ngModel)]="service.editLogObj.geophysicalTypeKey"
+                        [ngModelOptions]="{ standalone: true }">
+                      </app-dropdown>
+                      @if (
+                        service.editLogObj.geophysicalTypeKey == '' &&
+                        LogsformSubmitStatus
+                        ) {
+                        <div
+                          class="col-md-12 col-sm-12 text-danger"
+                          >
+                          *Type {{ appConstant.requiredFieldErrorMsg }}
+                        </div>
+                      }
+                    </div>
+                    <div class="col-md-3 col-sm-12 p-0">
+                      <div class="col-md-12 col-sm-12 font-weight-bold">
+                        Top Depth (ft):<span class="text-danger">*</span>
+                      </div>
+                      <div class="col-md-12 col-sm-12">
+                        <input
+                          type="text"
+                          class="form-control"
+                          placeholder="Top Depth (ft)"
+                          (input)="validateDepthFrom($event)"
+                          [(ngModel)]="service.editLogObj.depthFrom"
+                          [appNumberGreterThanZeroWithDecimal]
+                          />
+                      </div>
+                      <div class="col-md-12 col-sm-12 text-danger pt-1 ">
+                        {{ depthError }}
+                        @if (
+                          service.editLogObj.depthFrom === '' &&
+                          LogsformSubmitStatus
+                          ) {
+                          <div
+                            class="col-md-12 col-sm-12 text-danger"
+                            >
+                            *Top Depth (ft)
+                            {{ appConstant.requiredFieldErrorMsg }}
+                          </div>
+                        }
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12 p-0">
+                      <div class="col-md-12 col-sm-12 font-weight-bold">
+                        Bottom Depth (ft):<span class="text-danger">*</span>
+                      </div>
+                      <div class="col-md-12 col-sm-12">
+                        <input
+                          type="text"
+                          class="form-control"
+                          placeholder="Bottom Depth"
+                          (input)="validateDepthTo($event)"
+                          [(ngModel)]="service.editLogObj.depthTo"
+                          [appNumberGreterThanZeroWithDecimal]
+                          />
+                      </div>
+                      @if (
+                        service.editLogObj.depthTo === '' &&
+                        LogsformSubmitStatus
+                        ) {
+                        <div
+                          class="col-md-12 col-sm-12 text-danger"
+                          >
+                          *Bottom Depth (ft)
+                          {{ appConstant.requiredFieldErrorMsg }}
+                        </div>
+                      }
+                    </div>
+                    <div class="col-md-3 col-sm-12 p-0">
+                      <div class="col-md-12 col-sm-12 font-weight-bold pr-0">
+                        Date:<span class="text-danger">*</span>
+                      </div>
+                      <div class="col-md-12 col-sm-12 pr-0">
+                        <my-date-picker
+                          [options]="dateOptions"
+                          (inputFieldChanged)="validateDate($event)"
+                          [(ngModel)]="service.editLogObj.date"
+                          [ngModelOptions]="{ standalone: true }"
+                        ></my-date-picker>
+                      </div>
+                      <div class="col-md-12 col-sm-12 text-danger">
+                        {{ DateInvalidDateMsg }}
+                      </div>
+                      @if (!service.editLogObj.date && LogsformSubmitStatus) {
+                        <div
+                          class="col-md-12 col-sm-12 text-danger"
+                          >
+                          *Date {{ appConstant.requiredFieldErrorMsg }}
+                        </div>
+                      }
+                    </div>
+                  </div>
+                  <div class="row mt-3">
+                    <div class="col-md-3 col-sm-12 p-0">
+                      <div class="col-md-12 col-sm-12 font-weight-bold pl-0">
+                        BHT:
+                      </div>
+                      <div class="col-md-12 col-sm-12 pl-0">
+                        <input
+                          type="text"
+                          class="form-control"
+                          [(ngModel)]="service.editLogObj.bht"
+                          [NumberZeroToNineOnly]
+                          />
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12 ">
+                      <app-dropdown
+                        [optionConfig]="appConstant.FCConfig"
+                        [(ngModel)]="service.editLogObj.fc"
+                        [ngModelOptions]="{ standalone: true }">
+                      </app-dropdown>
+                    </div>
+                  </div>
+                  <div class="row mt-3">
+                    <div class="col-md-9 col-sm-12 p-0">
+                      <div class="col-md-12 col-sm-12 font-weight-bold pl-0">
+                        Comments:
+                        <!--<span class="text-danger">*</span>-->
+                      </div>
+                      <div class="col-md-12 col-sm-12 pl-0">
+                        <textarea
+                          rows="2"
+                          class="form-control"
+                          [(ngModel)]="service.editLogObj.comments"
+                        ></textarea>
+                      </div>
+                      <!--<div
+                      class="col-md-12 col-sm-12 text-danger"
+                          *ngIf="
+                            service.editLogObj.comments == '' &&
+                            LogsformSubmitStatus
+                          "
+                      >
+                      *Comments {{ appConstant.requiredFieldErrorMsg }}
+                    </div>-->
+                  </div>
+                  <div class="col-md-3 col-sm-12 pt-4 pr-0">
+                    @if (!updateLogFlag) {
+                      <button
+                        class="btn btn-sm btn-primary"
+                        (click)="AddUpdateLog(service.editLogObj)"
+                        >
+                        Add to Log
+                      </button>
+                    }
+                    @if (updateLogFlag) {
+                      <button
+                        class="btn btn-sm btn-primary"
+                        (click)="AddUpdateLog(service.editLogObj, 'true')"
+                        >
+                        Update
+                      </button>
+                    }
+                    @if (updateLogFlag) {
+                      <button
+                        class="btn btn-sm btn-primary"
+                        (click)="onCancel()"
+                        >
+                        Cancel
+                      </button>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button
+        type="button"
+        class="btn btn-sm btn-primary"
+        data-target="#reassignConfirmModal"
+        data-toggle="modal"
+        data-backdrop="static"
+        data-keyboard="false"
+        tooltip="Reassign GPL"
+        >
+        Reassign
+      </button>
+      <!--button
+      type="button"
+      class="btn btn-sm btn-primary"
+      data-target="#reassignmentModal1"
+      data-toggle="modal"
+      data-backdrop="static"
+      data-keyboard="false"
+      >
+      Reassign
+    </button-->
+    <button
+      type="button"
+      class="btn btn-sm btn-primary"
+      appDebounceClick
+      (debounceClick)="saveGeoPhysicalLogDocumentDetails()"
+      [debounceTime]="0"
+      >
+      Save
+    </button>
+    <button
+      type="button"
+      class="btn btn-sm btn-primary"
+      (click)="resetDefaultValues()"
+      data-dismiss="modal"
+      #closeModal
+      >
+      Cancel
+    </button>
+  </div>
+</div>
+}
+</div>
+</div>
+<app-delete-confirm-modal
+  [ID]="'geoLog'"
+  (delete)="deleteLog()"
+></app-delete-confirm-modal>
+<app-drilling-company-details-modal-2
+  [ID]="'edit'"
+  (drillCompanyDetail)="getDrillCompanyDetail($event)"
+  >
+</app-drilling-company-details-modal-2>
+
+<!--div
+class="modal bd-example-modal-lg fade"
+id="reassignmentModal1"
+tabindex="-1"
+role="dialog"
+aria-labelledby="reassignmentModalLabel"
+aria-hidden="true"
+>
+<div class="modal-dialog " role="document">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="reassignmentModalLabel">Reassign GPL</h5>
+      <button
+        type="button"
+        class="close"
+        data-dismiss="modal"
+        aria-label="Close"
+        #closeReassignmentModal
+        >
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      Please enter the W or wgi number of the inventory or additional well you
+      wish to reassign this log to.
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="reassignmentDesignation"
+        />
+      <span
+        class="error text-danger"
+          *ngIf="
+            reassignmentDesignation &&
+            reassignmentModalSubmit &&
+            ((!reassignmentDesignation.toUpperCase().includes('W-') &&
+              !reassignmentDesignation.toUpperCase().includes('WGI-')) ||
+              (reassignmentDesignation.toUpperCase().includes('W-') &&
+                reassignmentDesignation.toUpperCase().includes('WGI-')))
+          "
+        >Well No Invalid</span
+        >
+      </div>
+      <div class="modal-footer justify-content-between pt-1">
+        <div>
+          <button
+            aria-label="Close"
+            class="btn btn-sm btn-primary"
+            data-dismiss="modal"
+            appDebounceClick
+            (debounceClick)="reassign()"
+            [debounceTime]="0"
+            type="button"
+            >
+            Reassign
+          </button>
+          <button
+            aria-label="Close"
+            class="btn btn-sm btn-primary"
+            type="button"
+            data-dismiss="modal"
+            #CancelReassignmentModal
+            >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div-->
+
+<div
+  class="modal bd-example-modal-lg fade"
+  id="reassignConfirmModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="reassignConfirmLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="reassignConfirmLabel">
+          Reassign Confirmation
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to set "Resign GPL" number?</p>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-sm btn-primary"
+          data-dismiss="modal"
+          data-target="#reassignWellType"
+          data-toggle="modal"
+          data-backdrop="static"
+          data-keyboard="false"
+          >
+          Yes
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm  btn-default"
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          No
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal bd-example-modal-lg fade"
+  id="reassignWellType"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="reassignWellTypeLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="reassignWellTypeLabel">
+          Reassign Confirmation
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Well Designation</p>
+        <div class="row m-1 text-center">
+          <div class="custom-control custom-radio mr-3 pt-1">
+            <input
+              id="W"
+              type="radio"
+              value="W"
+              class="custom-control-input"
+              [(ngModel)]="wellDesignation"
+              />
+            <label class="custom-control-label pt-1" for="W">W Number</label>
+          </div>
+          <div class="custom-control custom-radio mr-3 pt-1">
+            <input
+              id="wgi"
+              type="radio"
+              value="wgi"
+              class="custom-control-input"
+              [(ngModel)]="wellDesignation"
+              />
+            <label class="custom-control-label pt-1" for="wgi"
+              >wgi Number</label
+              >
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-sm btn-primary"
+            data-dismiss="modal"
+            data-target="#reassignmentModal2"
+            data-toggle="modal"
+            data-backdrop="static"
+            data-keyboard="false"
+            >
+            Next
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm  btn-default"
+            data-dismiss="modal"
+            aria-label="Close"
+            >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="modal bd-example-modal-lg fade"
+    id="reassignmentModal2"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="reassignmentModalLabel"
+    aria-hidden="true"
+    >
+    <div class="modal-dialog " role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="reassignmentModalLabel">Reassign GPL</h5>
+          <button
+            type="button"
+            class="close"
+            data-dismiss="modal"
+            aria-label="Close"
+            #closeReassignmentModal
+            >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          Please enter the {{ wellDesignation }} number of well you wish to
+          reassign this log to.
+          <div class="input-group">
+            <div class="input-group-addon pt-2 pl-1 pr-1">
+              {{ wellDesignation }}-
+            </div>
+            <input
+              type="number"
+              class="form-control"
+              [(ngModel)]="reassignmentDesignation"
+              />
+          </div>
+          @if (
+            (reassignmentDesignation == '' ||
+            reassignmentDesignation == null) &&
+            reassignmentModalSubmit
+            ) {
+            <span
+              class="pl-3 ml-2 text-danger"
+              >Well No Invalid</span
+              >
+            }
+          </div>
+          <div class="modal-footer justify-content-between pt-1">
+            <div>
+              <button
+                aria-label="Close"
+                class="btn btn-sm btn-primary"
+                data-dismiss="modal"
+                appDebounceClick
+                (debounceClick)="reassignNumber()"
+                [debounceTime]="0"
+                type="button"
+                >
+                Reassign
+              </button>
+              <button
+                aria-label="Close"
+                class="btn btn-sm btn-primary"
+                type="button"
+                data-dismiss="modal"
+                #CancelReassignmentModal
+                >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

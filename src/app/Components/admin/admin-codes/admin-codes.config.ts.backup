@@ -1,0 +1,1899 @@
+export class AdminCodesConfig {
+  public codeList = [
+    {
+      displayName: "Accessory Minerals Codes",
+      id: 0,
+      keyName: "accessoryKey",
+      keyMaxLength: 3,
+      keyIsString: true,
+      extraFields: [
+        {
+          key: "longName",
+          displayName: "Description",
+          editable: true,
+          maxLength: 50,
+          required: true
+        },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // {
+        //   key: "createTs",
+        //   displayName: "Created Date",
+        //   type: "date",
+        //   editable: false
+        // },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // {
+        //   key: "modifyTs",
+        //   displayName: "Modified Date",
+        //   type: "date",
+        //   editable: false
+        // }
+      ]
+    },
+    {
+      displayName: "BH type Codes",
+      id: 1,
+      keyName: "bhTypeKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "BH Usage Codes",
+      id: 2,
+      keyName: "bhUsageKey",
+      keyIsString: false,
+      extraFields: [
+        {
+          key: "typeCategoryText",
+          displayName: "Type Category Text",
+          editable: true
+        },
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Cement Codes",
+      id: 3,
+      keyName: "cementKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Sample Condition Codes",
+      id: 4,
+      keyName: "conditionKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "sortOrderNbr",
+          displayName: "Sort Order",
+          editable: true,
+          type: "number"
+        },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Crystallinity Codes",
+      id: 5,
+      keyName: "crystalinityKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "sortOrderNbr",
+          displayName: "Sort Order",
+          editable: true,
+          type: "number"
+        },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Drill Method Codes",
+      id: 6,
+      keyName: "drillMethodKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Feature Codes",
+      id: 7,
+      keyName: "featureKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        },
+        { key: "shortName", displayName: "Short Name", editable: true }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Fossil Codes",
+      id: 8,
+      keyName: "fossilKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        //   { key: "createUserName", displayName: "Created By", editable: false },
+        //   { key: "createTs", displayName: "Created Date", editable: false },
+        //   { key: "modifyUserName", displayName: "Modified By", editable: false },
+        //   { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Geologic Exposure Type Codes",
+      id: 9,
+      keyName: "geologicExposTypeKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        //   { key: "createUserName", displayName: "Created By", editable: false },
+        //   { key: "createTs", displayName: "Created Date", editable: false },
+        //   { key: "modifyUserName", displayName: "Modified By", editable: false },
+        //   { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Log Media Codes",
+      id: 10,
+      keyName: "geophysicalLogMediaKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "sortOrderNbr",
+          displayName: "Sort Order",
+          editable: true,
+          type: "number"
+        },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        //   { key: "createUserName", displayName: "Created By", editable: false },
+        //   { key: "createTs", displayName: "Created Date", editable: false },
+        //   { key: "modifyUserName", displayName: "Modified By", editable: false },
+        //   { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "GPL Type Codes",
+      id: 11,
+      keyName: "geophysicalTypeKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        //   { key: "createUserName", displayName: "Created By", editable: false },
+        //   { key: "createTs", displayName: "Created Date", editable: false },
+        //   { key: "modifyUserName", displayName: "Modified By", editable: false },
+        //   { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Grain Size Codes",
+      id: 12,
+      keyName: "grainSizeKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "sortOrderNbr",
+          displayName: "Sort Order",
+          editable: true,
+          type: "number"
+        },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        //   { key: "createUserName", displayName: "Created By", editable: false },
+        //   { key: "createTs", displayName: "Created Date", editable: false },
+        //   { key: "modifyUserName", displayName: "Modified By", editable: false },
+        //   { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Image Quality Codes",
+      id: 13,
+      keyName: "imageQualityKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "sortOrderNbr",
+          displayName: "Sort Order",
+          editable: true,
+          type: "number"
+        },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        //   { key: "createUserName", displayName: "Created By", editable: false },
+        //   { key: "createTs", displayName: "Created Date", editable: false },
+        //   { key: "modifyUserName", displayName: "Modified By", editable: false },
+        //   { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    // missing entity
+    {
+      displayName: "Import Type Codes",
+      id: 14,
+      keyName: "foo",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+      ]
+    },
+    {
+      displayName: "Induration Codes",
+      id: 15,
+      keyName: "indurationKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "sortOrderNbr",
+          displayName: "Sort Order",
+          editable: true,
+          type: "number"
+        },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Inventory QA Type Codes",
+      id: 16,
+      keyName: "inventoryQaTypeKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Limestone Type Codes",
+      id: 17,
+      keyName: "limestoneTypeKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Porosity Codes",
+      id: 18,
+      keyName: "porosityKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Rock Type Codes",
+      id: 19,
+      keyName: "rockTypeKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Roundness Codes",
+      id: 20,
+      keyName: "roundnessKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "sortOrderNbr",
+          displayName: "Sort Order",
+          editable: true,
+          type: "number"
+        },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Sedimentary Structure Codes",
+      id: 21,
+      keyName: "sedStructureKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Sphericity Codes",
+      id: 22,
+      keyName: "sphericityKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "sortOrderNbr",
+          displayName: "Sort Order",
+          editable: true,
+          type: "number"
+        },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Acquisition Method Codes",
+      id: 23,
+      keyName: "acqMethodKey",
+      keyMaxLength: 20,
+      keyIsString: true,
+      extraFields: [
+        {
+          key: "longName",
+          displayName: "Description",
+          editable: true,
+          maxLength: 100,
+          required: true
+        },
+        {
+          key: "sortOrderNbr",
+          displayName: "Sort Order",
+          editable: true,
+          type: "number",
+          maxLength: 2,
+          required: true
+        },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true,
+          required: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "methodTypeInd",
+          displayName: "Method Type Indicator",
+          editable: true,
+          type: "static-select",
+          options: [
+            { value: "Y", displayName: "Y" },
+            { value: "N", displayName: "N" }
+          ]
+        } // needs to be made into a dropdown select
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Alternate Coordinate System Codes",
+      id: 24,
+      keyName: "altCoordSysKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    // throwing 500
+    {
+      displayName: "BH analysis type Codes",
+      id: 25,
+      keyName: "analysisTypeKey",
+      keyMaxLength: 10,
+      keyIsString: false,
+      extraFields: [
+        {
+          key: "longName",
+          displayName: "Description",
+          editable: true,
+          maxLength: 50
+        },
+        {
+          key: "analysisCategoryKey",
+          displayName: "Analysis Category",
+          editable: true,
+          type: "select",
+          parent: {
+            id: 39,
+            keyName: "analysisCategoryKey",
+            displayKey: "categoryName"
+          },
+          options: [],
+          required: true
+        },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    // no long name
+    // need to add related objects waterMgmtDistrictCode and apiStaeCode
+    {
+      displayName: "County WMD Association Codes",
+      id: 26,
+      keyName: "apiCountyKey",
+      keyIsString: false,
+      extraFields: [
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "apiCountyCodeAbbrev",
+          displayName: "County Code Abbreviation",
+          editable: true
+        },
+        {
+          key: "apiCountyCodeText",
+          displayName: "County Code Text",
+          editable: true
+        },
+        {
+          key: "apiOffshoreCountyText",
+          displayName: "Offshore Text",
+          editable: true
+        },
+        { key: "countyName", displayName: "County Name", editable: true }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    // no long name
+    {
+      displayName: "Box Type Codes",
+      id: 27,
+      keyName: "boxTypeKey",
+      keyIsString: true,
+      extraFields: [
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        },
+
+        {
+          key: "availabilityText",
+          displayName: "Availability Text",
+          editable: true
+        },
+        {
+          key: "boxAssemblyInstructionsDsc",
+          displayName: "Box Assembly Instructions Description",
+          editable: true
+        },
+        { key: "boxHeight", displayName: "Box Height", editable: true },
+        { key: "boxLength", displayName: "Box Length", editable: true },
+        { key: "boxWidth", displayName: "Box Width", editable: true },
+        {
+          key: "boxManufacturerName",
+          displayName: "Box Manufacturer Name",
+          editable: true
+        },
+        { key: "commentText", displayName: "Comment Text", editable: true },
+        {
+          key: "constructionMaterialDsc",
+          displayName: "Construction Material Description",
+          editable: true
+        },
+        {
+          key: "contentTypeText",
+          displayName: "Content Type Text",
+          editable: true
+        },
+        {
+          key: "lidAttachmentDsc",
+          displayName: "Lid Attachment Description",
+          editable: true
+        },
+        { key: "useByText", displayName: "Used By", editable: true }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Document Type Codes",
+      id: 28,
+      keyName: "docTypeKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    // missing route/table/entity
+    {
+      displayName: "Drill Material Codes",
+      id: 29,
+      keyName: "foo",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+      ]
+    },
+    {
+      displayName: "Elevation Reference Codes",
+      id: 30,
+      keyName: "elevationRefKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "FGS Program Area Codes",
+      id: 31,
+      keyName: "fgsProgramAreaKey",
+      keyIsString: false,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        },
+        { key: "shortName", displayName: "Short Name", editable: true }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Geologic Exposure Status Codes",
+      id: 32,
+      keyName: "geologicExposTypeKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Internal Publication Type Codes",
+      id: 33,
+      keyName: "intPubTypeKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Location Verification Method Codes",
+      id: 34,
+      keyName: "locVerMethodKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Recovery Type Codes",
+      id: 35,
+      keyName: "recoveryTypeKey",
+      keyMaxLength: 5,
+      keyIsString: true,
+      extraFields: [
+        {
+          key: "longName",
+          displayName: "Sample Recovery Type",
+          editable: true,
+          maxLength: 50,
+          required: true
+        },
+        {
+          key: "sortOrderNbr",
+          displayName: "Sort Order",
+          editable: true,
+          type: "number",
+          required: true,
+          maxLength: 2
+        },
+        {
+          key: "description",
+          displayName: "Description of Sample",
+          editable: true,
+          maxLength: 4000,
+          required: true
+        },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true,
+          required: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Sample Type Codes",
+      id: 36,
+      keyName: "sampleTypeKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Specimen Type Codes",
+      id: 37,
+      keyName: "specimenTypeKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        },
+        { key: "categoryText", displayName: "Category Text", editable: true }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Vertical Reference Codes",
+      id: 38,
+      keyName: "verticalRefKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    // error
+    {
+      displayName: "BH analysis Category Codes",
+      id: 39,
+      keyName: "analysisCategoryKey",
+      keyIsString: false,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        },
+        { key: "categoryName", displayName: "Category Name", editable: true }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    // no data
+    {
+      displayName: "Formation Group Codes",
+      id: 40,
+      keyName: "id",
+      keyIsString: false,
+      extraFields: [
+        { key: "longName", displayName: "description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+      ]
+    },
+    // no long name
+    {
+      displayName: "Alteration Codes",
+      id: 41,
+      keyName: "alterationKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "description", displayName: "Description", editable: true },
+        {
+          key: "sortOrderNbr",
+          displayName: "Sort Order",
+          editable: true,
+          type: "number"
+        },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        },
+        { key: "rangeHighPct", displayName: "Range High Pct", editable: true },
+        { key: "rangeLowPct", displayName: "Range Low Pct", editable: true }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "BH Status Codes",
+      id: 42,
+      keyName: "bhStatusKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Color Codes",
+      id: 43,
+      keyName: "colorKey",
+      keyIsString: true,
+      extraFields: [
+        {
+          key: "colorAbbreviation",
+          displayName: "Color Abbreviation",
+          editable: true
+        },
+        {
+          key: "munsellColorCodeText",
+          displayName: "Munsell Code",
+          editable: true
+        },
+        { key: "rgbHexValueText", displayName: "Hex Code", editable: true },
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    // no long name
+    {
+      displayName: "Drill Company Codes",
+      id: 44,
+      keyName: "drillCompanyKey",
+      keyIsString: false,
+      extraFields: [
+        { key: "companyName", displayName: "Company", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "drillCompanyFeiEinNbr",
+          displayName: "Drill Company FEI EIN Number",
+          editable: true
+        }
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    // no long name
+    {
+      displayName: "Drill Equipment Codes",
+      id: 45,
+      keyName: "drillEquipmentKey",
+      keyIsString: true,
+      extraFields: [
+        {
+          key: "acquiredDate",
+          displayName: "Date Acquired",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "surplusDate",
+          displayName: "Surplus Date",
+          type: "date",
+          editable: true
+        },
+        { key: "commentText", displayName: "Comment", editable: true },
+        {
+          key: "equipmentTagText",
+          displayName: "Equipment Tag",
+          editable: true
+        },
+        {
+          key: "makeYearNbr",
+          displayName: "Make Year",
+          type: "number",
+          editable: true
+        },
+        { key: "description", displayName: "Description", editable: true }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "FGS Datum Codes",
+      id: 46,
+      keyName: "fgsDatumKey",
+      keyIsString: true,
+      extraFields: [
+        {
+          key: "versionYearNbr",
+          displayName: "Version Year",
+          type: "number",
+          editable: true
+        },
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        },
+        //{ key: "datumCode", displayName: "Datum Code", editable: true }, // needs to be a related object
+        {
+          key: "horizontalInd",
+          displayName: "Horizontal Indicator",
+          editable: true
+        },
+        {
+          key: "verticalInd",
+          displayName: "Vertical Indicator",
+          editable: true
+        }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "FGS Room Location Codes",
+      id: 47,
+      keyName: "fgsRoomLocKey",
+      keyIsString: false,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        },
+        { key: "altId", displayName: "Alternative ID", editable: true },
+        {
+          key: "buildingStreetAddress",
+          displayName: "Building Street Address",
+          editable: true
+        },
+        {
+          key: "designatedSampleAreaInd",
+          displayName: "Designated Sample Area Indicator",
+          editable: true
+        },
+        { key: "roomDsc", displayName: "Room Description", editable: true },
+        { key: "roomId", displayName: "Room ID", editable: true }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    // no long name
+    {
+      displayName: "File Store Path Codes",
+      id: 48,
+      keyName: "fileStorePathKey",
+      keyIsString: true,
+      extraFields: [
+        {
+          key: "localServerPathText",
+          displayName: "Server Path",
+          editable: true
+        },
+        {
+          key: "webAccessPathUrlText",
+          displayName: "Web Access Path",
+          editable: true
+        },
+        { key: "purposeText", displayName: "Purpose", editable: true },
+        { key: "description", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    // no long name
+    {
+      displayName: "Formation Codes",
+      id: 49,
+      keyName: "formationKey",
+      keyMaxLength: 10,
+      keyIsString: false,
+      extraFields: [
+        {
+          key: "formationDsc",
+          displayName: "Formation Description",
+          editable: true,
+          required: true,
+          maxLength: 100
+        },
+        {
+          key: "sortOrderNbr",
+          displayName: "Sort Order",
+          editable: true,
+          type: "number",
+          maxLength: 2,
+          required: true
+        },
+        {
+          key: "formationGroupText",
+          displayName: "Formation Group Text",
+          editable: true,
+          maxLength: 10,
+          required: true
+        },
+        {
+          key: "formationKey1",
+          displayName: "Formation Key 1",
+          eidtable: true,
+          maxLength: 10,
+          required: true
+        },
+        {
+          key: "formationNotesText",
+          displayName: "Formation Notes Text",
+          editable: true,
+          maxLength: 4000,
+          type: "text-area"
+        },
+        {
+          key: "formationUnitCode",
+          displayName: "Formation Unit Code",
+          editable: true,
+          maxLength: 10,
+          required: true
+        },
+        {
+          key: "geologicalTimeUnitText",
+          displayName: "Geological Time Unit Text",
+          editable: true,
+          maxLength: 100
+        },
+        {
+          key: "hydrostratigraphicUnitText",
+          displayName: "Hydrostratigraphic Unit",
+          editable: true,
+          maxLength: 10
+        },
+        {
+          key: "legacyAgeSubCodeText",
+          disaplayName: "Legacy Age Sub Code",
+          editable: true,
+          maxLength: 5
+        },
+        {
+          key: "legacyCodeText",
+          displayName: "Legacy Code",
+          editable: true,
+          maxLength: 10
+        },
+        {
+          key: "legacyFormationCodeText",
+          displayName: "Legacy Formation Code",
+          editable: true,
+          maxLength: 5
+        },
+        {
+          key: "referenceCoreText",
+          displayName: "Reference Core Text",
+          editable: true,
+          maxLength: 255,
+          type: "text-area"
+        },
+        {
+          key: "referenceExposureText",
+          displayName: "Reference Exposure Text",
+          editable: true,
+          maxLength: 255,
+          type: "text-area"
+        },
+        {
+          key: "replacementCodeText",
+          displayName: "Replacement Code Text",
+          editable: true,
+          maxLength: 10
+        },
+        {
+          key: "surfaceFormationInFlInd",
+          displayName: "Surface Formation Indicator",
+          editable: true,
+          type: "static-select",
+          options: [
+            { value: "Y", displayName: "Y" },
+            { value: "N", displayName: "N" }
+          ],
+          required: true
+        },
+        {
+          key: "updatedCodeText",
+          displayName: "Updated Code Text",
+          editable: true,
+          maxLength: 10
+        },
+        {
+          key: "usgsGeolexIdNbr",
+          displayName: "USGS Geolex ID",
+          editable: true,
+          maxLength: 10,
+          type: "number"
+        },
+        {
+          key: "usgsGeolexUrlText",
+          displayName: "USGS Geolex URL",
+          editable: true,
+          maxLength: 2048
+        },
+        {
+          key: "mapLabelText",
+          displayName: "Map Label",
+          editable: true,
+          maxLength: 10
+        },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    // need entity here
+    {
+      displayName: "Geologic Time Codes",
+      id: 50,
+      keyName: "foo",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    // no long name
+    {
+      displayName: "Index Fossil Codes",
+      id: 51,
+      keyName: "indexFossilKey",
+      keyIsString: false,
+      extraFields: [
+        { key: "commentText", displayName: "Comment", editable: true },
+        { key: "rockUnitText", displayName: "Rock Unit", editable: true },
+        { key: "speciesText", displayName: "Species", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        { key: "typeName", displayName: "Type Name", editable: true },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    // no long name
+    {
+      displayName: "Location Accuracy Codes",
+      id: 52,
+      keyName: "locAccuracyKey",
+      keyIsString: true,
+      extraFields: [
+        {
+          key: "maxFeet",
+          displayName: "Max Feet",
+          type: "number",
+          editable: true
+        },
+        {
+          key: "sortOrderNbr",
+          displayName: "Sort Order",
+          editable: true,
+          type: "number"
+        },
+        {
+          key: "rootMeanSquaredRadiusFeet",
+          displayName: "Root Mean Squared Radius Feet",
+          type: "number",
+          editable: true
+        },
+        { key: "description", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Quadrangle Map Codes",
+      id: 53,
+      keyName: "quadrangleMapKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "altQuadName", displayName: "Alt Quad Name", editable: true },
+        {
+          key: "depQuadNbrText",
+          displayName: "depQuadNbrText",
+          editable: true
+        },
+        {
+          key: "fgsMapIndexText",
+          displayName: "FGS Map Index",
+          editable: true
+        },
+        {
+          key: "usgs100kSheetName",
+          displayName: "USGS 100k Sheet",
+          editable: true
+        },
+        {
+          key: "usgs250kSheetName",
+          displayName: "USGS 250k Sheet",
+          editable: true
+        },
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "Quarter Codes",
+      id: 54,
+      keyName: "quarterKey",
+      keyIsString: false,
+      extraFields: [
+        {
+          key: "cardinalDirectionText",
+          displayName: "Cardinal Direction",
+          editable: true
+        },
+        { key: "fgsAlphaText", displayName: "FGS Alpha", editable: true },
+        { key: "longName", dislayName: "Description", editable: true },
+        { key: "description", displayName: "Direction Text", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        },
+        { key: "fgsNbr", displayName: "FGS Number" },
+        { key: "oilGasCodeText", displayName: "Oil Gas Code" },
+        { key: "plssNbr", displayName: "PLSS Number" },
+        { key: "plssText", displayName: "PLSS Text" }
+
+        // { key: "createUserName", displayName: "Created By", editable: false },
+        // { key: "createTs", displayName: "Created Date", editable: false },
+        // { key: "modifyUserName", displayName: "Modified By", editable: false },
+        // { key: "modifyTs", displayName: "Modified Date", editable: false }
+      ]
+    },
+    {
+      displayName: "County Codes",
+      id: 55,
+      keyName: "id",
+      keyIsString: false,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+      ]
+    },
+    {
+      displayName: "State Codes",
+      id: 56,
+      keyName: "apiStateKey",
+      keyIsString: true,
+      extraFields: [
+        { key: "longName", displayName: "Description", editable: true },
+        {
+          key: "beginDate",
+          displayName: "Begin Date",
+          type: "date",
+          editable: true
+        },
+        {
+          key: "endDate",
+          displayName: "End Date",
+          type: "date",
+          editable: true
+        }
+      ]
+    },
+    {
+      id: 57,
+      displayName: "Please Select",
+      keyName: null,
+      keyIsString: false,
+      extraFields: []
+    }
+  ];
+  constructor() {}
+}

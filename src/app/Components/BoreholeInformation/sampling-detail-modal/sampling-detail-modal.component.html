@@ -1,0 +1,1272 @@
+<div
+  class="modal fade"
+  id="samplingDetailModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="samplingDetailModalLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg bd-modal" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="samplingDetailModalLabel">
+          Borehole Sampling Detail
+        </h5>
+        <div class="clearfix">
+          <div>
+            <button
+              aria-label="Close"
+              #btnClose
+              class="close"
+              data-dismiss="modal"
+              type="button"
+              (click)="resetData()"
+              >
+              <span aria-hidden="true">×</span>
+            </button>
+            <h5 id="wellNumber" style="float: right">
+              W Number: {{ boreHoleNumber }}
+            </h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="row mt-3">
+          <div class="col-md-12 col-sm-12">
+            <h6 class="collapse-header collapse-icon">
+              <u>Delivery Information</u>
+            </h6>
+
+            <div class="table-responsive top-buffer">
+              <table class="table table-bordered table-striped">
+                <thead>
+                  <tr>
+                    <th
+                      class="table-th {{
+                        'sort-' +
+                          (orderByItemInitialSampleRecovery == 'received'
+                            ? orderByInitialSampleRecovery
+                            : 'both')
+                      }}"
+                      (click)="
+                        orderByInitialSampleRecovery =
+                          orderByItemInitialSampleRecovery == 'received' &&
+                          orderByInitialSampleRecovery == 'asc'
+                            ? 'desc'
+                            : 'asc';
+                        orderByItemInitialSampleRecovery = 'received';
+                        getItemInitialSampleRecovery()
+                      "
+                      >
+                      Received Date
+                    </th>
+                    <th
+                      class="table-th {{
+                        'sort-' +
+                          (orderByItemInitialSampleRecovery == 'depth'
+                            ? orderByInitialSampleRecovery
+                            : 'both')
+                      }}"
+                      (click)="
+                        orderByInitialSampleRecovery =
+                          orderByItemInitialSampleRecovery == 'depth' &&
+                          orderByInitialSampleRecovery == 'asc'
+                            ? 'desc'
+                            : 'asc';
+                        orderByItemInitialSampleRecovery = 'depth';
+                        getItemInitialSampleRecovery()
+                      "
+                      >
+                      Depth Interval
+                    </th>
+                    <th
+                      class="table-th {{
+                        'sort-' +
+                          (orderByItemInitialSampleRecovery == 'sampleType'
+                            ? orderByInitialSampleRecovery
+                            : 'both')
+                      }}"
+                      (click)="
+                        orderByInitialSampleRecovery =
+                          orderByItemInitialSampleRecovery == 'sampleType' &&
+                          orderByInitialSampleRecovery == 'asc'
+                            ? 'desc'
+                            : 'asc';
+                        orderByItemInitialSampleRecovery = 'sampleType';
+                        getItemInitialSampleRecovery()
+                      "
+                      >
+                      Recovery Type
+                    </th>
+                    <th class="table-th"># of Samples</th>
+
+                    <!--<th class="table-th"># of Boxes</th>-->
+                    <!-- <th class="table-th">Action(s)</th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  @if (recoveryGridList.length) {
+                    @for (sample of recoveryGridList; track sample; let i = $index) {
+                      <tr>
+                        <td>{{ sample.received }}</td>
+                        <td>{{ sample.depth }}</td>
+                        <td>{{ sample.sampleType }}</td>
+                        <td>{{ sample.samples }}</td>
+                        <!-- <td>{{ sample.boxes }}</td>-->
+                        <!-- <td>
+                        <button
+                          class="btn btn-sm p-0 mr-2 bg-transparent"
+                          tooltip="View/Edit"
+                          data-target="#samplingDetailModal"
+                              [attr.data-toggle]="
+                                showSampleRecoveryModal ? 'modal' : null
+                              "
+                          data-backdrop="static"
+                          data-keyboard="false"
+                          (click)="openSampleRecoveryModal(i)"
+                          >
+                          <i class="fa fa-edit"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm p-0 mr-2 bg-transparent"
+                          tooltip="Delete initial sample details"
+                          data-toggle="modal"
+                          data-target="#sampleRecoveryDeleteConfirmModal"
+                          (click)="confirmDeleteSampleRecoveryModal(i)"
+                          >
+                          <i class="fa fa-trash"></i>
+                        </button>
+                      </td> -->
+                    </tr>
+                  }
+                } @else {
+                  <tr>
+                    <td class="text-center" colspan="9">
+                      {{ appConstant.NoDataFoundMsg }}
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <!-- <div class="d-flex justify-content-end">
+          <button
+            class="btn btn-sm btn-primary"
+            [attr.data-toggle]="showSampleRecoveryModal ? 'modal' : null"
+            data-backdrop="static"
+            data-keyboard="false"
+            data-target="#samplingDetailModal"
+            (click)="openSampleRecoveryModal()"
+            >
+            Add New Sample Recovery
+          </button>
+        </div> -->
+      </div>
+    </div>
+
+    <div class="row top-buffer">
+      <div class="col-md-3 p-0">
+        <div class="col-md-12 col-sm-12 font-weight-bold">
+          Depth From (ft):<span class="req">*</span>
+        </div>
+        <div class="col-md-12 col-sm-12">
+          <input
+            type="text"
+            [appNumberGreterThanZeroWithDecimal]
+            class="form-control"
+            [(ngModel)]="sampleRecoveryModel.sampleTopInFeetNbr"
+            />
+        </div>
+        <div class="col-md-12 col-sm-12">
+          @if (
+            btnSaveClick &&
+            (sampleRecoveryModel.sampleTopInFeetNbr === null ||
+            sampleRecoveryModel.sampleTopInFeetNbr === '')
+            ) {
+            <div
+              class="text-danger"
+              >
+              * Depth From {{ appConstant.requiredFieldErrorMsg }}
+            </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-3 p-0">
+        <div class="col-md-12 col-sm-12 font-weight-bold">
+          Depth To (ft):<span class="req">*</span>
+        </div>
+
+        <div class="col-md-12 col-sm-12">
+          <input
+            type="text"
+            [appNumberGreterThanZeroWithDecimal]
+            class="form-control"
+            [(ngModel)]="sampleRecoveryModel.bottomFootageNbr"
+            />
+        </div>
+        <div class="col-md-12 col-sm-12">
+          @if (btnSaveClick && !sampleRecoveryModel.bottomFootageNbr) {
+            <div
+              class="text-danger"
+              >
+              * Depth To {{ appConstant.requiredFieldErrorMsg }}
+            </div>
+          }
+          @if (
+            btnSaveClick &&
+            sampleRecoveryModel.sampleTopInFeetNbr >
+            sampleRecoveryModel.bottomFootageNbr &&
+            (sampleRecoveryModel.bottomFootageNbr !== null ||
+            sampleRecoveryModel.bottomFootageNbr !== '')
+            ) {
+            <div
+              class="text-danger"
+              >
+              *Depth To should be greater than Depth From
+            </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-3 p-0">
+        <div class="col-md-12 col-sm-12">
+          <app-dropdown
+            [optionConfig]="appConstant.RecoveryTypeConfig"
+            [(ngModel)]="this.sampleRecoveryModel.recoveryTypeCodeKey"
+          ></app-dropdown>
+        </div>
+        <div class="col-md-12 col-sm-12">
+          @if (btnSaveClick && !sampleRecoveryModel.recoveryTypeCodeKey) {
+            <div
+              class="text-danger"
+              >
+              * Recovery Type {{ appConstant.requiredFieldErrorMsg }}
+            </div>
+          }
+        </div>
+      </div>
+      <!-- <div class="col-md-3 p-0">
+      <div class="col-md-12 col-sm-12 font-weight-bold">Date Received:<span class="req">*</span>
+    </div>
+
+    <div class="col-md-12 col-sm-12 ">
+      <my-date-picker [options]="DatePickerOptions" [(ngModel)]="sampleRecoveryModel.sampleReceivedDate"></my-date-picker>
+    </div>
+    <div class="col-md-12 col-sm-12">
+      <div class="text-danger" *ngIf="btnSaveClick && !sampleRecoveryModel.sampleReceivedDate">
+        * Date Received {{appConstant.requiredFieldErrorMsg}}
+      </div>
+    </div>
+  </div> -->
+</div>
+<div class="row mt-3">
+  <div class="col-md-4 col-sm-12">
+    <div
+      class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+      >
+      <button
+        data-toggle="modal"
+        data-target="#okcancelMOkConfirmModal"
+        #okcancelMOkConfirmModal
+        hidden
+      ></button>
+      <input
+        name="verifiedInRepository"
+        id="verifiedInRepository"
+        type="checkbox"
+        class="custom-control-input"
+        [(ngModel)]="this.sampleRecoveryModel.warehouseVerifiedInd"
+        (click)="confirmVerifyRepo()"
+        />
+      <label
+        class="custom-control-label pt-1"
+        for="verifiedInRepository"
+        >Verified in Repository</label
+        >
+      </div>
+    </div>
+    <div class="col-md-4 col-sm-12">
+      <div
+        class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+        >
+        <input
+          name="sampleDiscarded"
+          id="sampleDiscarded"
+          type="checkbox"
+          class="custom-control-input"
+          [(ngModel)]="this.sampleRecoveryModel.sampleDeleteInd"
+          />
+        <label class="custom-control-label pt-1" for="sampleDiscarded"
+          >Sample Discarded</label
+          >
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-12">
+        <div
+          class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+          >
+          <input
+            name="hasPhotographs"
+            id="hasPhotographs"
+            type="checkbox"
+            class="custom-control-input"
+            [(ngModel)]="this.sampleRecoveryModel.samplePhotosInd"
+            />
+          <label class="custom-control-label pt-1" for="hasPhotographs"
+            >Has Photographs (include photo location in comments)</label
+            >
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-6 col-sm-12 p-0">
+          <div class="col-md-12 col-sm-12 font-weight-bold">Verified By:</div>
+          <div class="col-md-12 col-sm-12">
+            <input
+              type="text"
+              class="form-control"
+              style="border: 1px #cccccc solid; padding-left: 10px"
+              name="processedBy"
+              [(ngModel)]="this.sampleRecoveryModel.sampleVerifiedBy"
+                (ngModelChange)="
+                  filterValues(this.sampleRecoveryModel.sampleVerifiedBy)
+                "
+              [disabled]="!sampleRecoveryModel.warehouseVerifiedInd"
+              (keydown)="handleAutosuggestKeypress($event)"
+              />
+          </div>
+          <div class="col-md-12 col-sm-12">
+            @if (
+              btnSaveClick &&
+              sampleRecoveryModel.warehouseVerifiedInd &&
+              !sampleRecoveryModel.sampleVerifiedBy
+              ) {
+              <div
+                class="text-danger"
+                >
+                * Verified By {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+            }
+          </div>
+        </div>
+        <div class="col-md-6 col-sm-12 p-0">
+          <div class="col-md-12 col-sm-12 font-weight-bold">Verified On:</div>
+          <div class="col-md-12 col-sm-12">
+            <my-date-picker
+              [disabled]="!sampleRecoveryModel.warehouseVerifiedInd"
+              [options]="DatePickerOptions"
+              [(ngModel)]="this.sampleRecoveryModel.sampleVerifiedDate"
+              [title]="appConstant.dateFormatTip"
+            ></my-date-picker>
+          </div>
+          <div class="col-md-12 col-sm-12">
+            @if (
+              btnSaveClick &&
+              sampleRecoveryModel.warehouseVerifiedInd &&
+              !sampleRecoveryModel.sampleVerifiedDate
+              ) {
+              <div
+                class="text-danger"
+                >
+                * Verified On {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="font-weight-bold mt-3">
+        For Cuttings, Core Chips, and Split Spoon Samples:
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-4 col-sm-12 p-0">
+          <div class="col-md-12 col-sm-12 font-weight-bold">
+            # of Samples:@if (
+            sampleRecoveryModel &&
+            sampleRecoveryModel.recoveryTypeCodeKey !== 'CCR' &&
+            sampleRecoveryModel.recoveryTypeCodeKey !== 'VBC' &&
+            sampleRecoveryModel.recoveryTypeCodeKey !== 'RTS'
+            ) {
+            <span
+              class="req"
+              >*</span
+              >
+            }
+          </div>
+
+          <div class="col-md-12 col-sm-12">
+            <input
+              type="text"
+              class="form-control"
+              [NumberZeroToNineOnly]
+              [(ngModel)]="sampleRecoveryModel.sampleCnt"
+              />
+          </div>
+          <div class="col-md-12 col-sm-12">
+            @if (
+              btnSaveClick &&
+              sampleRecoveryModel &&
+              sampleRecoveryModel.recoveryTypeCodeKey !== 'CCR' &&
+              sampleRecoveryModel.recoveryTypeCodeKey !== 'VBC' &&
+              sampleRecoveryModel.recoveryTypeCodeKey !== 'RTS' &&
+              !sampleRecoveryModel.sampleCnt
+              ) {
+              <div
+                class="text-danger"
+                >
+                * # of Samples {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+            }
+          </div>
+        </div>
+        <!--<div class="col-md-4 col-sm-12 p-0">
+        <div class="col-md-12 col-sm-12">
+          <app-dropdown
+            [optionConfig]="appConstant.ReceivedIn"
+            [(ngModel)]="this.sampleRecoveryModel.sampleUnitName"
+          ></app-dropdown>
+        </div>
+      </div>-->
+      <div class="col-md-4 col-sm-12 p-0">
+        <div class="col-md-12 col-sm-12 font-weight-bold">
+          Average Sampling Interval (ft):
+        </div>
+        <div class="col-md-12 col-sm-12">
+          <input
+            type="text"
+            [NumberZeroToNineOnly]
+            class="form-control"
+            [(ngModel)]="this.sampleRecoveryModel.averageIntervalNbr"
+            />
+        </div>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-md-6 col-sm-12 p-0">
+        <div class="col-md-12 col-sm-12 font-weight-bold">
+          Missing Intervals (list below):
+        </div>
+        <div class="col-md-12 col-sm-12">
+          <textarea
+            rows="2"
+            class="form-control"
+            [(ngModel)]="this.sampleRecoveryModel.missingIntervalText"
+          ></textarea>
+        </div>
+      </div>
+      <div class="col-md-6 col-sm-12 p-0">
+        <div class="col-md-12 col-sm-12 font-weight-bold">
+          Comments:@if (this.sampleRecoveryModel.samplePhotosInd) {
+          <span
+            class="text-danger"
+            >*</span
+            >
+          }
+        </div>
+        <div class="col-md-12 col-sm-12">
+          <textarea
+            rows="2"
+            class="form-control"
+            [(ngModel)]="this.sampleRecoveryModel.sampleCommentText"
+          ></textarea>
+        </div>
+        @if (
+          btnSaveClick &&
+          !sampleRecoveryModel.sampleCommentText &&
+          this.sampleRecoveryModel.samplePhotosInd
+          ) {
+          <div
+            class="text-danger"
+            >
+            * Comments are required: please list a photo location.
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="row mt-3">
+      <div class="card border-0 w-100">
+        <div
+          class="card-header border-0 bg-white cursor-pointer"
+          id="boreholeSamplingHeader"
+          data-toggle="collapse"
+          data-target="#boreholeSampling"
+          aria-expanded="true"
+          aria-controls="boreholeSampling"
+          >
+          <h6 class="collapse-header collapse-icon">
+            <u>Borehole Sampling Box Information</u>
+          </h6>
+          <div class="text-right">
+            Box (Inclusive): {{ boxRangeText }} | Box Number: {{ boxCnt }}
+          </div>
+        </div>
+        <div
+          id="boreholeSampling"
+          class="collapse show"
+          aria-labelledby="boreholeSamplingHeader"
+          >
+          <div class="card-body pt-0 pb-1">
+            <div class="col-md-12 col-sm-12 p-0">
+              <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                  <thead>
+                    <tr>
+                      <th class="table-th">Box Number</th>
+                      <th class="table-th">Depth Range (ft)</th>
+                      <th class="table-th">Samples Washed/Unwashed</th>
+                      <th class="table-th">Box Type</th>
+                      <th class="table-th">Box Serial ID</th>
+                      <th class="table-th">Box Cond.</th>
+                      <th class="table-th">Sample Cond.</th>
+                      <th class="table-th">
+                        Repository Loc. (Rm-Rw-Col-Slf)
+                      </th>
+                      <th class="table-th">Photo File Name</th>
+                      <th class="table-th">Multi-Type</th>
+                      <th class="table-th">Box Shared</th>
+                      <th class="table-th">Action(s)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (
+                      boxDetail of this.sampleRecoveryModel
+                      .bhInventory; track
+                      boxDetail; let i = $index) {
+                      <tr
+                        >
+                        <td>{{ boxDetail.boxNbr }}</td>
+                        <td>
+                          {{ boxDetail.topDepthStartNbr }}-{{
+                          boxDetail.bottomDepthEndNbr
+                          }}
+                        </td>
+                        <td>
+                          {{ boxDetail.washedSampleCnt }}/{{
+                          boxDetail.unwashedSampleCnt
+                          }}
+                        </td>
+                        <td>{{ boxDetail.boxTypeCodeKey }}</td>
+                        <td>{{ boxDetail.trackingNbr }}</td>
+                        <td>{{ boxDetail.conditionCodeBox }}</td>
+                        <td>{{ boxDetail.conditionCodeSample }}</td>
+                        <td>{{ boxDetail.fgsRoomDetails }}</td>
+                        <td>{{ boxDetail.photoFileText }}</td>
+                        <td>{{ boxDetail.multiSampleBoxInd }}</td>
+                        <td>{{ boxDetail.boxSharedInd }}</td>
+                        <td>
+                          <button
+                            class="btn btn-sm p-0 mr-2 bg-transparent"
+                            tooltip="View/Edit Activity Type Depth"
+                            (click)="editBoxDetails(boxDetail, i)"
+                            >
+                            <i class="fa fa-edit"></i>
+                          </button>
+                          <!-- Missing ToolTip Text in Doc -->
+                          <button
+                            class="btn p-0 bg-transparent"
+                            tooltip="Delete Sample Box Data?"
+                            data-toggle="modal"
+                            data-target="#sampleTabDeleteConfirmModal"
+                            (click)="confirmDeleteModal(i)"
+                            >
+                            <i class="fa fa-trash"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card border-0 w-100">
+        <div
+          class="card-header border-0 bg-white cursor-pointer"
+          id="boreholeSamplingDetailHeader"
+          data-toggle="collapse"
+          data-target="#boreholeSamplingDetail"
+          aria-expanded="true"
+          aria-controls="boreholeSamplingDetail"
+          >
+          <h6 class="collapse-header collapse-icon">
+            <u
+              >{{ isEditMode ? 'Update' : 'New' }} Sampling Box
+              Information</u
+              >
+            </h6>
+          </div>
+          <div
+            id="boreholeSamplingDetail"
+            class="collapse show"
+            aria-labelledby="boreholeSamplingDetailHeader"
+            >
+            <div class="card-body pt-0 pb-1">
+              <div class="row mt-3">
+                <div class="col-md-3 col-sm-12 p-0 pb-3">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                    Box Number:<span class="req">*</span>
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    <input
+                      type="text"
+                      [NumberZeroToNineOnly]
+                      class="form-control"
+                      [(ngModel)]="objSampleRecoveryBox.boxNbr"
+                      />
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    @if (btnaddSaveClick && !objSampleRecoveryBox.boxNbr) {
+                      <div
+                        class="text-danger"
+                        >
+                        * Box Number {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                    Depth From (ft):<span class="req">*</span>
+                  </div>
+
+                  <div class="col-md-12 col-sm-12">
+                    <input
+                      type="text"
+                      [appNumberGreterThanZeroWithDecimal]
+                      class="form-control"
+                      [(ngModel)]="objSampleRecoveryBox.topDepthStartNbr"
+                      />
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    @if (
+                      btnaddSaveClick &&
+                      (objSampleRecoveryBox.topDepthStartNbr === null ||
+                      objSampleRecoveryBox.topDepthStartNbr === '')
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        * Depth From {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    <div class="text-danger">
+                      {{ objSampleRecoveryBoxErrorMessageFrom }}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                    Depth To (ft):<span class="req">*</span>
+                  </div>
+
+                  <div class="col-md-12 col-sm-12">
+                    <input
+                      type="text"
+                      [appNumberGreterThanZeroWithDecimal]
+                      class="form-control"
+                      [(ngModel)]="objSampleRecoveryBox.bottomDepthEndNbr"
+                      />
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    @if (
+                      btnaddSaveClick &&
+                      !objSampleRecoveryBox.bottomDepthEndNbr
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        * Depth To {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                    <div class="text-danger">
+                      {{ objSampleRecoveryBoxErrorMessageTo1 }}
+                    </div>
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    <div class="text-danger">
+                      {{ objSampleRecoveryBoxErrorMessageTo2 }}
+                    </div>
+                  </div>
+                </div>
+                <!-- <div class="col-md-3 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12 font-weight-bold">Wash Status:</div>
+                <div class="col-md-12 col-sm-12">
+                  <select class="form-control pr-0" id="sampleWashStatus" name="sampleWashStatus" [(ngModel)]="objSampleRecoveryBox.samplesWashedStatus"
+                    #sampleWashStatus>
+                    <option selected="" value="0">Please Select</option>
+                    <option [ngValue]="item.id" *ngFor="let item of washStatusList">
+                      {{item.displayName}}
+                    </option>
+                  </select>
+                </div>
+              </div> -->
+
+              <div class="col-md-3 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12">
+                  <div class="font-weight-bold">Number of Washed:</div>
+                  <input
+                    type="number"
+                    class="form-control"
+                    [(ngModel)]="objSampleRecoveryBox.washedSampleCnt"
+                    />
+                </div>
+              </div>
+
+              <div class="col-md-3 col-sm-12 p-0">
+                <div class="col-md-12 col-sm-12">
+                  <div class="font-weight-bold">Number of Unwashed:</div>
+                  <input
+                    type="number"
+                    class="form-control"
+                    [(ngModel)]="objSampleRecoveryBox.unwashedSampleCnt"
+                    />
+                </div>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <!-- <div class="col-md-3 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">Box Type:</div>
+              <div class="col-md-12 col-sm-12">
+                <select class="form-control pr-0" id="boxType" name="boxType" [(ngModel)]="objSampleRecoveryBox.boxTypeCodeKey" #boxType>
+                  <option selected="" value="0">Please Select</option>
+                  <option [ngValue]="item.id" *ngFor="let item of boxtypeList">
+                    {{item.displayName}}
+                  </option>
+                </select>
+              </div>
+            </div> -->
+            <div class="col-md-3 col-sm-12">
+              <div class="col-sm-12 col-md-12 font-weight-bold p-0">
+                Box Type:
+              </div>
+              <div class="col-sm-12 col-md-12 input-group p-0">
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="objSampleRecoveryBox.boxTypeCodeKey"
+                  disabled
+                  />
+                <div class="input-group-btn">
+                  <button
+                    class="btn btn-secondary btn-sm"
+                    data-toggle="modal"
+                    data-target="#boxTypeListModal"
+                    data-backdrop="static"
+                    data-keyboard="false"
+                    >
+                    <i class="fa fa-table"></i>
+                  </button>
+                </div>
+                <div class="input-group-btn">
+                  <button
+                    class="btn btn-light btn-sm"
+                    (click)="CleareBoxType()"
+                    >
+                    <i class="fa fa-close"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Box Serial ID:
+              </div>
+              <div class="col-md-12 col-sm-12">
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="objSampleRecoveryBox.trackingNbr"
+                  />
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Box Condition:
+              </div>
+              <div class="col-md-12 col-sm-12">
+                <select
+                  class="form-control pr-0"
+                  id="boxboxConditionType"
+                  name="boxCondition"
+                  [(ngModel)]="objSampleRecoveryBox.conditionCodeBoxKey"
+                  #boxCondition
+                  >
+                  <option selected="" value="0">Please Select</option>
+                  @for (item of boxConditionList; track item) {
+                    <option
+                      [ngValue]="item.id"
+                      >
+                      {{ item.displayName }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Sample Condition:
+              </div>
+              <div class="col-md-12 col-sm-12">
+                <select
+                  class="form-control pr-0"
+                  id="SampleCondition"
+                  name="SampleCondition"
+                        [(ngModel)]="
+                          objSampleRecoveryBox.conditionCodeSampleKey
+                        "
+                  #SampleCondition
+                  >
+                  <option selected="" value="0">Please Select</option>
+                  @for (item of sampleConditionList; track item) {
+                    <option
+                      [ngValue]="item.id"
+                      >
+                      {{ item.displayName }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-3 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Room:
+              </div>
+              <div class="col md-12 col-sm-12">
+                <select
+                  class="form-control pr-0"
+                  id="room"
+                  name="room"
+                  [(ngModel)]="objSampleRecoveryBox.fgsRoomLocCodeKey"
+                  #room
+                  >
+                  <option selected="" value="0">Please Select</option>
+                  @for (item of roomList; track item) {
+                    <option
+                      [ngValue]="item.id"
+                      >
+                      {{ item.displayName }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+            <div class="col-md-6 col-sm-12 p-0">
+              <div class="row">
+                <div class="col-md-4 col-sm-12 pr-0">
+                  <div class="col md-12 col-sm-12 font-weight-bold">
+                    Row:
+                  </div>
+                  <div class="col md-12 col-sm-12">
+                    <input
+                      type="text"
+                      [NumberZeroToNineOnly]
+                      class="form-control"
+                            [(ngModel)]="
+                              objSampleRecoveryBox.warehouseShelfRowNbr
+                            "
+                      />
+                  </div>
+                </div>
+                <div class="col-md-4 col-sm-12 pr-0">
+                  <div class="col md-12 col-sm-12 font-weight-bold">
+                    Column:
+                  </div>
+                  <div class="col md-12 col-sm-12">
+                    <input
+                      type="text"
+                      [NumberZeroToNineOnly]
+                      class="form-control"
+                            [(ngModel)]="
+                              objSampleRecoveryBox.warehouseShelfColumnNbr
+                            "
+                      />
+                  </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                  <div class="col md-12 col-sm-12 font-weight-bold">
+                    Shelf:
+                  </div>
+                  <div class="col md-12 col-sm-12">
+                    <input
+                      type="text"
+                      [NumberZeroToNineOnly]
+                      class="form-control"
+                      [(ngModel)]="objSampleRecoveryBox.warehouseShelfNbr"
+                      />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-12 p-0">
+              <div class="col md-12 col-sm-12 font-weight-bold">
+                Photo File Name:
+              </div>
+              <div class="col md-12 col-sm-12">
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="objSampleRecoveryBox.photoFileText"
+                  />
+              </div>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-3 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Rebox Date:
+              </div>
+              <div class="col-md-12 col-sm-12">
+                <my-date-picker
+                  [options]="ReBoxDatePickerOptions"
+                  [(ngModel)]="objSampleRecoveryBox.reboxDate"
+                  [title]="appConstant.dateFormatTip"
+                ></my-date-picker>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-12 pt-3">
+              <div
+                class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                >
+                <input
+                  name="multiType"
+                  id="multiType"
+                  type="checkbox"
+                  class="custom-control-input"
+                  [(ngModel)]="objSampleRecoveryBox.multiSampleBoxIn"
+                  />
+                <label class="custom-control-label pt-1" for="multiType"
+                  >Multi-Type</label
+                  >
+                </div>
+              </div>
+              <div class="col-md-3 col-sm-12 pt-3">
+                <div
+                  class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                  >
+                  <input
+                    name="boxShared"
+                    id="boxShared"
+                    type="checkbox"
+                    class="custom-control-input"
+                    [(ngModel)]="objSampleRecoveryBox.boxSharedIn"
+                    (ngModelChange)="resetSharedWith($event)"
+                    />
+                  <label class="custom-control-label pt-1" for="boxShared"
+                    >Box Shared</label
+                    >
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                    Shared With:@if (objSampleRecoveryBox.boxSharedIn) {
+                    <span
+                      class="text-danger"
+                      >*</span
+                      >
+                    }
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    <input
+                      type="text"
+                      class="form-control"
+                      [(ngModel)]="objSampleRecoveryBox.sharedWith"
+                      [disabled]="!objSampleRecoveryBox.boxSharedIn"
+                      />
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    @if (
+                      btnaddSaveClick &&
+                      !objSampleRecoveryBox.sharedWith &&
+                      objSampleRecoveryBox.boxSharedIn
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        * Shared With {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+              <div class="row mt-3">
+                <div class="col-md-9 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                    Box Comments:
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    <textarea
+                      rows="2"
+                      class="form-control"
+                      [(ngModel)]="objSampleRecoveryBox.boxcomments"
+                    ></textarea>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 pt-4">
+                  <div class="col-md-12 col-sm-12 font-weight-bold"></div>
+                  <div class="col-md-12 col-sm-12">
+                    <button
+                      class="btn btn-sm btn-primary"
+                      appDebounceClick
+                      (debounceClick)="addBoxDetails(objSampleRecoveryBox)"
+                      [debounceTime]="0"
+                      >
+                      {{ isEditMode ? 'Update' : 'Add' }} Sample Info
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button
+        type="button"
+        class="btn btn-sm btn-primary"
+        appDebounceClick
+        (debounceClick)="saveSampleDetail()"
+        [debounceTime]="0"
+        >
+        Save
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm btn-primary"
+        data-dismiss="modal"
+        (click)="resetData()"
+        >
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+<app-delete-confirm-modal
+  [ID]="'sampleTab'"
+  (delete)="deleteBoxDetails()"
+></app-delete-confirm-modal>
+<app-ok-confirm-modal
+  [ID]="'okcancelM'"
+  [message]="'Are you sure you would like to remove the Verification?'"
+  [okName]="'YES'"
+  [closeName]="'NO'"
+  (onOkEvent)="changedVerifiedRepo()"
+></app-ok-confirm-modal>
+<div
+  class="modal bd-example-modal-lg fade"
+  id="boxTypeListModal"
+  role="dialog"
+  aria-labelledby="boxTypeModalLabel"
+  aria-hidden="true"
+  >
+  <!--  [ngClass]="{'show' : showModalStatus == true,'backdrop': showModalStatus}" [style.display]="showModalStatus ? 'block' : 'none'" [style.padding-right.px]="showModalStatus ? 17 : 0" -->
+  <div class="modal-dialog modal-xl" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="projectsListModalLabel">Box Type List</h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          #closeBoxTypeModal
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="clearfix">
+          <div class="control-group input-group w-auto float-right mt-3 mb-2">
+            <!-- <span class="text-xs-cente mt-2 mr-2 font-weight-bold">
+            Search:
+          </span> -->
+          <input
+            type="text"
+            placeholder="Box Type or Box Name"
+            [(ngModel)]="srchText"
+            (keyup.enter)="fetchBoxTypeList()"
+            class="form-control mr-2"
+            />
+          <div class="input-group-btn">
+            <button
+              class="btn btn-primary btn-sm mr-1"
+              (click)="fetchBoxTypeList()"
+              >
+              <!-- <i class="fa fa-search"></i> -->
+              Filter
+            </button>
+          </div>
+          <div class="input-group-btn">
+            <button
+              class="btn btn-primary btn-sm mr-1"
+              (click)="clearSearch()"
+              >
+              <!-- <i class="fa fa-search"></i> -->
+              Clear
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-response tbl-bodyscroll">
+        <table class="table table-striped table-bordered">
+          <thead>
+            <tr>
+              <th
+                  class="table-th {{
+                    'sort-' + (orderByItem == 'boxTypeKey' ? orderBy : 'both')
+                  }}"
+                  (click)="
+                    orderBy =
+                      orderByItem == 'boxTypeKey' && orderBy == 'asc'
+                        ? 'desc'
+                        : 'asc';
+                    orderByItem = 'boxTypeKey';
+                    fetchBoxTypeList()
+                  "
+                >
+                Box Code
+              </th>
+              <th class="table-th">Dimensions</th>
+              <th
+                  class="table-th {{
+                    'sort-' +
+                      (orderByItem == 'constructionMaterialDsc'
+                        ? orderBy
+                        : 'both')
+                  }}"
+                  (click)="
+                    orderBy =
+                      orderByItem == 'constructionMaterialDsc' &&
+                      orderBy == 'asc'
+                        ? 'desc'
+                        : 'asc';
+                    orderByItem = 'constructionMaterialDsc';
+                    fetchBoxTypeList()
+                  "
+                >
+                Material
+              </th>
+              <th
+                  class="table-th {{
+                    'sort-' +
+                      (orderByItem == 'lidAttachmentDsc' ? orderBy : 'both')
+                  }}"
+                  (click)="
+                    orderBy =
+                      orderByItem == 'lidAttachmentDsc' && orderBy == 'asc'
+                        ? 'desc'
+                        : 'asc';
+                    orderByItem = 'lidAttachmentDsc';
+                    fetchBoxTypeList()
+                  "
+                >
+                Lid Attachment
+              </th>
+              <th
+                  class="table-th {{
+                    'sort-' +
+                      (orderByItem == 'contentTypeText' ? orderBy : 'both')
+                  }}"
+                  (click)="
+                    orderBy =
+                      orderByItem == 'contentTypeText' && orderBy == 'asc'
+                        ? 'desc'
+                        : 'asc';
+                    orderByItem = 'contentTypeText';
+                    fetchBoxTypeList()
+                  "
+                >
+                Content Type
+              </th>
+
+              <th class="table-th">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (boxType of boxTypeList; track boxType; let i = $index) {
+              <tr>
+                <td>{{ boxType.boxTypeKey }}</td>
+                <td>{{ boxType.dimensionsDisplayText }}</td>
+                <td>{{ boxType.constructionMaterialDsc }}</td>
+                <td>{{ boxType.lidAttachmentDsc }}</td>
+                <td>{{ boxType.contentTypeText }}</td>
+                <td>
+                  <button
+                    class="btn btn-sm btn-default bg-transparent"
+                    tooltip="Select Record"
+                    (click)="selectBoxType(i)"
+                    >
+                    <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+            <!-- <ng-container *ngIf="boxTypeList.length == 0">
+            <tr>
+              <td class="text-center" colspan="8">
+                {{ appConstant.NoDataFoundMsg }}
+              </td>
+            </tr>
+          </ng-container> -->
+        </tbody>
+      </table>
+
+      <pagination
+        class="parent-class"
+        [totalItems]="boxTypeTotalItems"
+        pageBtnClass="btn btn-link"
+        [itemsPerPage]="appConstant.recordsPerPage"
+        [(ngModel)]="currentPage"
+        (pageChanged)="boxTypePageChanged($event)"
+        style="display: inline-block; vertical-align: top; width: 100%"
+        [maxSize]="10"
+        [boundaryLinks]="true"
+        previousText="&lsaquo;"
+        nextText="&rsaquo;"
+        firstText="&laquo;"
+        lastText="&raquo;"
+      ></pagination>
+      <!--<pagination *ngIf="totalItems>appConstant.recordsPerPage" [totalItems]="totalItems" pageBtnClass="btn btn-link" [itemsPerPage]="appConstant.recordsPerPage"
+    (pageChanged)="page = $event.page;fetchInternalProjectsList()" [(ngModel)]="page" [maxSize]="10"></pagination>-->
+  </div>
+</div>
+<div class="modal-footer">
+  <div class="row">
+    <div>
+      <button
+        type="button"
+        class="btn btn-primary"
+        data-dismiss="modal"
+        (click)="CleareBoxType()"
+        >
+        Clear
+      </button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-sm-2">
+      <button
+        type="button"
+        class="btn btn-primary"
+        data-dismiss="modal"
+        (click)="ResetBoxTypeList()"
+        >
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>

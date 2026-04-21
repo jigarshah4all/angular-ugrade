@@ -1,0 +1,48 @@
+<div
+  class="modal bd-example-modal-lg fade"
+  id="{{ ID }}OkConfirmModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="okConfirmLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="okConfirmLabel">{{ header }}</h5>
+        <button
+          type="button"
+          class="close"
+          (click)="cancelDeleteRow()"
+          data-dismiss="modal"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- <p>Are you sure you want to delete?</p> -->
+        <p>{{ message }}</p>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-dismiss="modal"
+          (click)="OkClick()"
+          aria-label="Close"
+        >
+          {{ okName }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-dismiss="modal"
+          aria-label="Close"
+        >
+          {{ closeName }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

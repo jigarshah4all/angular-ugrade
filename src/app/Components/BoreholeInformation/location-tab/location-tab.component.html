@@ -1,0 +1,1023 @@
+@if (inventoryWellData) {
+  <div class="container-fluid mb-3">
+    <h4 class="mt-3">
+      Location Information
+    </h4>
+    <div class="row mt-3">
+      <div class="col-md-12 col-sm-12">
+        <div class="row mt-3">
+          <div class="col-md-2 col-sm-12 pt-3">
+            <div
+              class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+              >
+              <input
+                name="offShore"
+                id="offShore"
+                type="checkbox"
+                class="custom-control-input"
+                [(ngModel)]="inventoryWellData.locationTab.offshoreInd"
+                (ngModelChange)="validatelocation($event)"
+                disabled="true"
+                />
+              <label class="custom-control-label pt-1" for="offShore"
+                ><b>Offshore</b></label
+                >
+              </div>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-3 col-sm-12">
+              <!-- TODO:Missing -->
+              <app-dropdown
+                [optionConfig]="CountryConfig"
+                [(ngModel)]="inventoryWellData.locationTab.countryCodeKey"
+                (ngModelChange)="changeCountry($event)"
+              ></app-dropdown>
+              @if (
+                formSubmitStatus &&
+                inventoryWellData.locationTab.countryCodeKey == ''
+                ) {
+                <div
+                  class="text-danger"
+                  >
+                  *Country {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+            <div class="col-md-3 col-sm-12">
+              <app-dropdown
+                [optionConfig]="StateConfig"
+                [(ngModel)]="inventoryWellData.locationTab.apiStateCodeKey"
+                (ngModelChange)="fetchCounty($event)"
+                [disabled]="inventoryWellData.locationTab.countryCodeKey != 'USA'"
+              ></app-dropdown>
+              @if (
+                formSubmitStatus &&
+                inventoryWellData.locationTab.apiStateCodeKey == '' &&
+                this.inventoryWellData.locationTab.offshoreInd != true &&
+                this.inventoryWellData.locationTab.countryCodeKey == 'USA'
+                ) {
+                <div
+                  class="text-danger"
+                  >
+                  *State/Territory {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+            <div class="col-md-3 col-sm-12">
+              <span><b>County:</b></span>
+              <select
+                class="form-control"
+                [disabled]="true"
+                [(ngModel)]="inventoryWellData.locationTab.apiCountyCodeKey"
+                (ngModelChange)="handleCountySelect()"
+                >
+                <option selected="" value="">Please Select</option>
+                @for (option of countyList; track option) {
+                  <option [value]="option.id">
+                    {{ option.displayName }}
+                  </option>
+                }
+              </select>
+              <!-- <app-dropdown [optionConfig]="County250Config" [(ngModel)]="inventoryWellData.locationTab.apiCountyCodeKey" (ngModelChange)="fetchQuad24k($event)" [disabled]="inventoryWellData.locationTab.countryCodeKey != 'USA'"></app-dropdown> -->
+              @if (
+                formSubmitStatus &&
+                inventoryWellData.locationTab.apiCountyCodeKey == '' &&
+                this.inventoryWellData.locationTab.offshoreInd != true &&
+                this.inventoryWellData.locationTab.countryCodeKey == 'USA' &&
+                this.inventoryWellData.locationTab.apiStateCodeKey == 'FL'
+                ) {
+                <div
+                  class="text-danger"
+                  >
+                  *County/250K Quad {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+            <div class="col-md-3 col-sm-12">
+              <app-dropdown
+                [optionConfig]="Quad24KConfig"
+                [(ngModel)]="inventoryWellData.locationTab.quadrangleMapCodeKey"
+                [disabled]="inventoryWellData.locationTab.countryCodeKey != 'USA'"
+              ></app-dropdown>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-6 col-sm-12">
+              <div class="font-weight-bold">
+                Location Source:<span class="req">*</span>
+              </div>
+              <!-- <input type="text" class="form-control" #locationSourceText="ngModel"
+              [(ngModel)]="inventoryWellData.locationTab.locationSourceText"
+              name="locationSourceText" id="locationSourceText"> -->
+              <textarea
+                class="form-control"
+                #locationSourceText="ngModel"
+                cols="30"
+                rows="2"
+                [(ngModel)]="inventoryWellData.locationTab.locationSourceText"
+                name="locationSourceText"
+                id="locationSourceText"
+              ></textarea>
+              @if (
+                formSubmitStatus &&
+                inventoryWellData.locationTab.locationSourceText == ''
+                ) {
+                <div
+                  class="text-danger"
+                  >
+                  *Location Source {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+            <div class="col-md-6 col-sm-12">
+              <div class=" font-weight-bold">
+                Parcel Address / Location Description:
+              </div>
+              <textarea
+                type="text"
+                class="form-control"
+                maxlength="255"
+                [(ngModel)]="inventoryWellData.locationTab.parcelAddressLocationDsc"
+                rows="2"
+              ></textarea>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="card border-0 w-100">
+              <div
+                class="card-header border-0 bg-white cursor-pointer"
+                id="geographicLocationHeader"
+                data-toggle="collapse"
+                data-target="#geographicLocation"
+                aria-expanded="true"
+                aria-controls="geographicLocation"
+                >
+                <h6 class="collapse-header collapse-icon">
+                  <u>Geographic Location</u>
+                </h6>
+              </div>
+              <div
+                id="geographicLocation"
+                class="collapse show"
+                aria-labelledby="geographicLocationHeader"
+                >
+                <div class="card-body pt-0 pb-1">
+                  <div class="row mt-3">
+                    <div class="col-md-4 col-sm-12 p-0">
+                      <div class="col-md-12 col-sm-12 font-weight-bold">
+                        Latitude:
+                        <!--<span class="req">*</span>-->
+                      </div>
+                      <div class="col-md-12 col-sm-12">
+                        <div class="row">
+                          <div class="col-md-3 col-sm-12 pr-1 input-group">
+                            <input
+                              type="text"
+                              pattern="^[+-]?[0-9]{0,2}?$"
+                              #latitudeDegreesNbr="ngModel"
+                              class="form-control"
+                          [(ngModel)]="
+                            inventoryWellData.locationTab.latitudeDegreesNbr
+                          "
+                              disabled
+                              />
+                            <div class="input-group-btn">&deg;</div>
+                          </div>
+                          <div class="col-md-3 col-sm-12 pl-1 pr-1 input-group">
+                            <input
+                              type="text"
+                              class="form-control"
+                              pattern="^[+-]?[0-9]{0,2}(\.[0-9]{0,6})?$"
+                              #latitudeMinutesNbr="ngModel"
+                          [(ngModel)]="
+                            inventoryWellData.locationTab.latitudeMinutesNbr
+                          "
+                              disabled
+                              />
+                            <div class="input-group-btn">'</div>
+                          </div>
+                          <div class="col-md-3 col-sm-12 pl-1 pr-1 input-group">
+                            <input
+                              type="text"
+                              class="form-control"
+                              pattern="^[+-]?[0-9]{0,2}(\.[0-9]{0,6})?$"
+                              #latitudeSecondsNbr="ngModel"
+                          [(ngModel)]="
+                            inventoryWellData.locationTab.latitudeSecondsNbr
+                          "
+                              disabled
+                              />
+                            <div class="input-group-btn">"</div>
+                          </div>
+                          <div
+                            class="col-md-3 col-sm-12 pl-1 pr-1"
+                            style="margin-top: -18px;"
+                            >
+                            <!--<input type="text" class="form-control" *ngIf="wellInfo.key!=0;else latDirectiondrp" [(ngModel)]="inventoryWellData.locationTab.latitudeDirectionText"
+                            disabled />
+                          <ng-template #latDirectiondrp>-->
+                            <!-- <app-dropdown [disabled]="wellInfo.key!=0 || 1" [optionConfig]="appConstant.LatitudeConfig" [(ngModel)]="inventoryWellData.locationTab.latitudeDirectionText" disabled></app-dropdown> -->
+                          <!--</ng-template>-->
+                          <app-dropdown
+                            [disabled]="wellInfo.key != 0 || 1"
+                            [optionConfig]="appConstant.LatitudeConfigDisabled"
+                          [(ngModel)]="
+                            inventoryWellData.locationTab.latitudeDirectionText
+                          "
+                            disabled
+                          ></app-dropdown>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                          @if (
+                            formSubmitStatus &&
+                            (inventoryWellData.locationTab.latitudeDegreesNbr ==
+                            '' ||
+                            inventoryWellData.locationTab
+                            .latitudeMinutesNbr == '' ||
+                            inventoryWellData.locationTab
+                            .latitudeSecondsNbr == '' ||
+                            inventoryWellData.locationTab
+                            .latitudeDirectionText == '') &&
+                            (inventoryWellData.locationTab.townshipNbr == '' ||
+                            inventoryWellData.locationTab
+                            .townshipNorthSouthInd == '' ||
+                            inventoryWellData.locationTab.rangeNbr == '' ||
+                            inventoryWellData.locationTab.rangeEastWestInd ==
+                            '') &&
+                            !inventoryWellData.locationTab.offshoreInd
+                            ) {
+                            <div
+                              class="text-danger"
+                              >
+                              *Latitude or TRS Location
+                              {{ appConstant.requiredFieldErrorMsg }}
+                            </div>
+                          }
+                          @if (latitudeDegreesNbr.errors) {
+                            <div>
+                              <div [hidden]="!latitudeDegreesNbr.errors.pattern">
+                                <span class="text-danger p-0">
+                                  In Latitude Degree Number,
+                                  {{ appConstant.validation2_0Msg }}
+                                </span>
+                              </div>
+                            </div>
+                          }
+                          @if (latitudeMinutesNbr.errors) {
+                            <div class="pt-0">
+                              <div [hidden]="!latitudeMinutesNbr.errors.pattern">
+                                <span class="text-danger p-0">
+                                  In Latitude Minute Number,
+                                  {{ appConstant.validation2_0Msg }}
+                                </span>
+                              </div>
+                            </div>
+                          }
+                          @if (latitudeSecondsNbr.errors) {
+                            <div>
+                              <div [hidden]="!latitudeSecondsNbr.errors.pattern">
+                                <span class="text-danger">
+                                  In Latitude Seconds Number,
+                                  {{ appConstant.validation6_4Msg }}
+                                </span>
+                              </div>
+                            </div>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-sm-12 p-0">
+                    <div class="col-md-12 col-sm-12 font-weight-bold">
+                      Longitude:
+                      <!--<span class="req">*</span>-->
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="row">
+                        <div class="col-md-3 col-sm-12 pr-1 input-group">
+                          <input
+                            type="text"
+                            class="form-control"
+                            pattern="^[+-]?[0-9]{0,3}?$"
+                            #longitudeDegreesNbr="ngModel"
+                          [(ngModel)]="
+                            inventoryWellData.locationTab.longitudeDegreesNbr
+                          "
+                            disabled
+                            />
+                          <div class="input-group-btn">&deg;</div>
+                        </div>
+                        <div class="col-md-3 col-sm-12 pl-1 pr-1 input-group">
+                          <input
+                            type="text"
+                            class="form-control"
+                            pattern="^[+-]?[0-9]{0,2}(\.[0-9]{0,6})?$"
+                            #longitudeMinutesNbr="ngModel"
+                          [(ngModel)]="
+                            inventoryWellData.locationTab.longitudeMinutesNbr
+                          "
+                            disabled
+                            />
+                          <div class="input-group-btn">'</div>
+                        </div>
+                        <div class="col-md-3 col-sm-12 pl-1 pr-1 input-group">
+                          <input
+                            type="text"
+                            class="form-control"
+                            pattern="^[+-]?[0-9]{0,2}(\.[0-9]{0,6})?$"
+                            #longitudeSecondsNbr="ngModel"
+                          [(ngModel)]="
+                            inventoryWellData.locationTab.longitudeSecondsNbr
+                          "
+                            disabled
+                            />
+                          <div class="input-group-btn">"</div>
+                        </div>
+                        <div
+                          class="col-md-3 col-sm-12 pl-1 pr-1"
+                          style="margin-top: -18px;"
+                          >
+                          <!--<input type="text" class="form-control" *ngIf="wellInfo.key!=0;else longDirectiondrp" [(ngModel)]="inventoryWellData.locationTab.longitudeDirectionText"
+                          disabled />
+                        <ng-template #longDirectiondrp>-->
+                          <!-- <app-dropdown [disabled]="1" [optionConfig]="appConstant.LongitudeConfig" [(ngModel)]="inventoryWellData.locationTab.longitudeDirectionText" disabled></app-dropdown> -->
+                        <!--</ng-template>-->
+                        <app-dropdown
+                          [disabled]="1"
+                          [optionConfig]="appConstant.LongitudeConfigDisabled"
+                          [(ngModel)]="
+                            inventoryWellData.locationTab.longitudeDirectionText
+                          "
+                          disabled
+                        ></app-dropdown>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-12 col-sm-12">
+                        @if (
+                          formSubmitStatus &&
+                          (inventoryWellData.locationTab
+                          .longitudeDegreesNbr === '' ||
+                          inventoryWellData.locationTab
+                          .longitudeMinutesNbr === '' ||
+                          inventoryWellData.locationTab
+                          .longitudeSecondsNbr === '' ||
+                          inventoryWellData.locationTab
+                          .longitudeDirectionText === '') &&
+                          (inventoryWellData.locationTab.townshipNbr === '' ||
+                          inventoryWellData.locationTab
+                          .townshipNorthSouthInd === '' ||
+                          inventoryWellData.locationTab.rangeNbr === '' ||
+                          inventoryWellData.locationTab.rangeEastWestInd ===
+                          '') &&
+                          !inventoryWellData.locationTab.offshoreInd
+                          ) {
+                          <div
+                            class="text-danger"
+                            >
+                            *Longitude or TRS Location
+                            {{ appConstant.requiredFieldErrorMsg }}
+                          </div>
+                        }
+                        @if (longitudeDegreesNbr.errors) {
+                          <div>
+                            <div [hidden]="!longitudeDegreesNbr.errors.pattern">
+                              <span class="text-danger">
+                                In Longitude Degree Number,
+                                {{ appConstant.validation3_0Msg }}
+                              </span>
+                            </div>
+                          </div>
+                        }
+                        @if (longitudeMinutesNbr.errors) {
+                          <div>
+                            <div [hidden]="!longitudeMinutesNbr.errors.pattern">
+                              <span class="text-danger">
+                                In Longitude Minute Number,
+                                {{ appConstant.validation2_0Msg }}
+                              </span>
+                            </div>
+                          </div>
+                        }
+                        @if (longitudeSecondsNbr.errors) {
+                          <div>
+                            <div [hidden]="!longitudeSecondsNbr.errors.pattern">
+                              <span class="text-danger">
+                                In Longitude Seconds Number,
+                                {{ appConstant.validation6_4Msg }}
+                              </span>
+                            </div>
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                @if (!isFromSampOrDocPage) {
+                  <div class="col-md-4 col-sm-12 ">
+                    <div class="row">
+                      <div class="col-md-12 col-sm-12 font-weight-bold">
+                        Horizontal Datum:<span class="req">*</span>
+                      </div>
+                      <div class="col-md-12 col-sm-12">
+                        @if (wellInfo.key != 0) {
+                          <input
+                            type="text"
+                            class="form-control"
+                        [(ngModel)]="
+                          inventoryWellData.locationTab.fgsDatumCodeHorKey
+                        "
+                            disabled
+                            />
+                        } @else {
+                          <app-dropdown
+                            [optionConfig]="appConstant.HorDatumConfig"
+                          [(ngModel)]="
+                            inventoryWellData.locationTab.fgsDatumCodeHorKey
+                          "
+                            >
+                          </app-dropdown>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                }
+                @if (isFromSampOrDocPage) {
+                  <div class="col-md-4 col-sm-12 ">
+                    <app-dropdown
+                      [optionConfig]="appConstant.HorDatumConfigReqired"
+                    [(ngModel)]="
+                      inventoryWellData.locationTab.fgsDatumCodeHorKey
+                    "
+                    ></app-dropdown>
+                  </div>
+                }
+              </div>
+              <div class="row mt-3">
+                <div class="col-md-12 col-sm-12">
+                  <button
+                    class="btn btn-sm btn-primary"
+                    (click)="calculateDecimalDegrees()"
+                    >
+                    Recalculate Decimal Degrees
+                  </button>
+                  <span class="text-muted font-weight-bold">
+                    Latitude:
+                    {{
+                    inventoryWellData.locationTab.latitudeDecimalDegreesNbr
+                    }}
+                    &deg; Longitude:{{
+                    inventoryWellData.locationTab.longitudeDecimalDegreesNbr
+                    }}
+                    &deg;
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="card border-0 w-100">
+          <div
+            class="card-header border-0 bg-white cursor-pointer"
+            id="trsLocationHeader"
+            data-toggle="collapse"
+            data-target="#trsLocation"
+            aria-expanded="true"
+            aria-controls="trsLocation"
+            >
+            <h6 class="collapse-header collapse-icon">
+              <u>TRS Location</u>
+            </h6>
+          </div>
+          <div
+            id="trsLocation"
+            class="collapse show"
+            aria-labelledby="trsLocationHeader"
+            >
+            <div class="card-body pt-0 pb-1">
+              <!--div class="row mt-3"-->
+              <!-- <div class="col-md-2 col-sm-12 pt-3">
+              <div class="custom-control custom-checkbox custom-control-inline mr-1 pt-1">
+                <input name="offShore" id="offShore" type="checkbox" class="custom-control-input" [(ngModel)]="inventoryWellData.locationTab.offshoreInd">
+                <label class="custom-control-label pt-1" for="offShore">Offshore</label>
+              </div>
+            </div> -->
+            <!--/div-->
+            <div class="row mt-3">
+              <div class="col-md-4 col-sm-12">
+                <div>
+                  <div class="row">
+                    <div class="col-md-6 col-sm-12 pr-1">
+                      <div class="font-weight-bold">Township:</div>
+                      <input
+                        type="text"
+                        class="form-control"
+                        pattern="^[+-]?[0-9]{0,5}?$"
+                        #townshipNbr="ngModel"
+                          [(ngModel)]="
+                            inventoryWellData.locationTab.townshipNbr
+                          "
+                        />
+                    </div>
+                    <div class="col-md-6 col-sm-12 pl-1">
+                      <app-dropdown
+                        [optionConfig]="appConstant.LatitudeConfig"
+                          [(ngModel)]="
+                            inventoryWellData.locationTab.townshipNorthSouthInd
+                          "
+                        >
+                      </app-dropdown>
+                    </div>
+                    <!--<div class="col-md-12 col-sm-12 pr-1" class="text-danger" *ngIf="formSubmitStatus && (inventoryWellData.locationTab.townshipNbr==='' || inventoryWellData.locationTab.townshipNorthSouthInd==='' )&& !checkLatitudeAndLongitude() && !inventoryWellData.locationTab.offshoreInd ">-->
+                    @if (
+                      formSubmitStatus &&
+                      (inventoryWellData.locationTab.townshipNbr === '' ||
+                      inventoryWellData.locationTab
+                      .townshipNorthSouthInd === '') &&
+                      (inventoryWellData.locationTab.longitudeDegreesNbr ===
+                      '' ||
+                      inventoryWellData.locationTab.longitudeMinutesNbr ===
+                      '' ||
+                      inventoryWellData.locationTab.longitudeSecondsNbr ===
+                      '' ||
+                      inventoryWellData.locationTab
+                      .longitudeDirectionText === '') &&
+                      (inventoryWellData.locationTab.latitudeDegreesNbr ===
+                      '' ||
+                      inventoryWellData.locationTab.latitudeMinutesNbr ===
+                      '' ||
+                      inventoryWellData.locationTab.latitudeSecondsNbr ===
+                      '' ||
+                      inventoryWellData.locationTab
+                      .latitudeDirectionText === '') &&
+                      !inventoryWellData.locationTab.offshoreInd
+                      ) {
+                      <div
+                        class="col-md-12 col-sm-12 pr-1"
+                        class="text-danger"
+                        >
+                        *Latitude/Longitude or Township
+                        {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                  </div>
+                  <div class="row">
+                    @if (townshipNbr.errors) {
+                      <div
+                        class="col-md-6 col-sm-12"
+                        >
+                        <div [hidden]="!townshipNbr.errors.pattern">
+                          <span class="text-danger">
+                            {{ appConstant.validation5_0Msg }}
+                          </span>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 col-sm-12">
+                <div class="col-md-12 col-sm-12">
+                  <div class="row">
+                    <div class="col-md-6 col-sm-12 pr-1">
+                      <div class="font-weight-bold">Range:</div>
+                      <input
+                        type="text"
+                        class="form-control"
+                        pattern="^[+-]?[0-9]{0,5}?$"
+                        #rangeNbr="ngModel"
+                        [(ngModel)]="inventoryWellData.locationTab.rangeNbr"
+                        />
+                    </div>
+                    <div class="col-md-6 col-sm-12 pl-1">
+                      <app-dropdown
+                        [optionConfig]="appConstant.LongitudeConfig"
+                          [(ngModel)]="
+                            inventoryWellData.locationTab.rangeEastWestInd
+                          "
+                        >
+                      </app-dropdown>
+                    </div>
+                    @if (
+                      formSubmitStatus &&
+                      (inventoryWellData.locationTab.rangeNbr === '' ||
+                      inventoryWellData.locationTab.rangeEastWestInd ===
+                      '') &&
+                      (inventoryWellData.locationTab.longitudeDegreesNbr ===
+                      '' ||
+                      inventoryWellData.locationTab.longitudeMinutesNbr ===
+                      '' ||
+                      inventoryWellData.locationTab.longitudeSecondsNbr ===
+                      '' ||
+                      inventoryWellData.locationTab
+                      .longitudeDirectionText === '') &&
+                      (inventoryWellData.locationTab.latitudeDegreesNbr ===
+                      '' ||
+                      inventoryWellData.locationTab.latitudeMinutesNbr ===
+                      '' ||
+                      inventoryWellData.locationTab.latitudeSecondsNbr ===
+                      '' ||
+                      inventoryWellData.locationTab
+                      .latitudeDirectionText === '') &&
+                      !inventoryWellData.locationTab.offshoreInd
+                      ) {
+                      <div
+                        class="col-md-12 col-sm-12 pr-1"
+                        class="text-danger"
+                        >
+                        *Latitude/Longitude or Range
+                        {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                  </div>
+                  <div class="row">
+                    @if (rangeNbr.errors) {
+                      <div class="col-md-6 col-sm-12">
+                        <div [hidden]="!rangeNbr.errors.pattern">
+                          <span class="text-danger">
+                            {{ appConstant.validation5_0Msg }}
+                          </span>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-2 col-sm-12 pl-1">
+                <div class="col-md-12 col-sm-12">
+                  <div class="font-weight-bold">Section:</div>
+                </div>
+                <div class="col-md-12 col-sm-12">
+                  <input
+                    type="text"
+                    class="form-control"
+                    pattern="^[+-]?[0-9]{0,5}?$"
+                    #sectionNbr="ngModel"
+                    [(ngModel)]="inventoryWellData.locationTab.sectionNbr"
+                    />
+                </div>
+                @if (
+                  formSubmitStatus &&
+                  inventoryWellData.locationTab.sectionNbr === '' &&
+                  (inventoryWellData.locationTab.longitudeDegreesNbr ===
+                  '' ||
+                  inventoryWellData.locationTab.longitudeMinutesNbr ===
+                  '' ||
+                  inventoryWellData.locationTab.longitudeSecondsNbr ===
+                  '' ||
+                  inventoryWellData.locationTab.longitudeDirectionText ===
+                  '') &&
+                  (inventoryWellData.locationTab.latitudeDegreesNbr === '' ||
+                  inventoryWellData.locationTab.latitudeMinutesNbr ===
+                  '' ||
+                  inventoryWellData.locationTab.latitudeSecondsNbr ===
+                  '' ||
+                  inventoryWellData.locationTab.latitudeDirectionText ===
+                  '') &&
+                  !inventoryWellData.locationTab.offshoreInd &&
+                  inventoryWellData.locationTab.sectionNbr === ''
+                  ) {
+                  <div
+                    class="col-md-12 col-sm-12 pr-1"
+                    class="text-danger"
+                    >
+                    *Latitude/Longitude or Section
+                    {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+                @if (sectionNbr.errors) {
+                  <div class="col-md-12 col-sm-12">
+                    <div [hidden]="!sectionNbr.errors.pattern">
+                      <span class="text-danger">
+                        {{ appConstant.validation5_0Msg }}
+                      </span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+            <div class="row mt-3">
+              <div class="col-md-3 col-sm-12">
+                <span class="font-weight-bold">Quarter 1:</span>
+                <select
+                  class="form-control"
+                  [(ngModel)]="inventoryWellData.locationTab.quart1"
+                    (ngModelChange)="
+                      validateQuarters();
+                      setCardinalDirectionAndOilGasCodeText($event, 'quart1')
+                    "
+                  >
+                  <option value="">Please Select</option>
+                  @for (option of quarterDropdownOptions; track option) {
+                    <option
+                      [value]="option.id"
+                      >{{ option.displayName }}</option
+                      >
+                    }
+                  </select>
+                </div>
+                <div class="col-md-3 col-sm-12">
+                  <span class="font-weight-bold">Quarter 2:</span>
+                  <select
+                    class="form-control"
+                    [(ngModel)]="inventoryWellData.locationTab.quart2"
+                    (ngModelChange)="
+                      validateQuarters();
+                      setCardinalDirectionAndOilGasCodeText($event, 'quart2')
+                    "
+                    [disabled]="isQuart2Disabled"
+                    >
+                    <option value="">Please Select</option>
+                    @for (option of quarterDropdownOptions; track option) {
+                      <option
+                        [value]="option.id"
+                        >{{ option.displayName }}</option
+                        >
+                      }
+                    </select>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="font-weight-bold">Quarter 3:</span>
+                    <select
+                      class="form-control"
+                      [(ngModel)]="inventoryWellData.locationTab.quart3"
+                    (ngModelChange)="
+                      validateQuarters();
+                      setCardinalDirectionAndOilGasCodeText($event, 'quart3')
+                    "
+                      [disabled]="isQuart3Disabled"
+                      >
+                      <option value="">Please Select</option>
+                      @for (option of quarterDropdownOptions; track option) {
+                        <option
+                          [value]="option.id"
+                          >{{ option.displayName }}</option
+                          >
+                        }
+                      </select>
+                    </div>
+                    <div class="col-md-3 col-sm-12">
+                      <span class="font-weight-bold">Quarter 4:</span>
+                      <select
+                        class="form-control"
+                        [(ngModel)]="inventoryWellData.locationTab.quart4"
+                    (ngModelChange)="
+                      validateQuarters();
+                      setCardinalDirectionAndOilGasCodeText($event, 'quart4')
+                    "
+                        [disabled]="isQuart4Disabled"
+                        >
+                        <option value="">Please Select</option>
+                        @for (option of quarterDropdownOptions; track option) {
+                          <option
+                            [value]="option.id"
+                            >{{ option.displayName }}</option
+                            >
+                          }
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row mt-3">
+                      <div class="col-md-12 col-sm-12">
+                        <div class="row">
+                          <div class="col-md-2 col-sm-2 pr-0">
+                            <button
+                              class="btn btn-primary btn-sm mr-3"
+                              data-toggle="modal"
+                              data-target="#ExplanationModal"
+                              >
+                              Explanation
+                            </button>
+                          </div>
+                          <div class="col-md-10 col-sm-10 pl-0">
+                            <div class="row">
+                              <div class="col-md-9 col-sm-9 p-0">
+                                <span class="text-muted font-weight-bold">
+                                  FGS Qtrs (small to large): {{ quart4OilGasCodeText
+                                  }}{{ quart3OilGasCodeText }}{{ quart2OilGasCodeText
+                                  }}{{ quart1OilGasCodeText }}
+                                </span>
+                              </div>
+                              <div class="col-md-12 col-sm-12 p-0">
+                                <span class="text-muted font-weight-bold">
+                                  Legal Description:
+                                  {{ quart4CardinalDirectionText
+                                  }}{{ quart4CardinalDirectionText ? '¼' : '' }}
+                                  {{ quart3CardinalDirectionText
+                                  }}{{ quart3CardinalDirectionText ? '¼' : '' }}
+                                  {{ quart2CardinalDirectionText
+                                  }}{{ quart2CardinalDirectionText ? '¼' : '' }}
+                                  {{ quart1CardinalDirectionText
+                                  }}{{ quart1CardinalDirectionText ? '¼' : '' }}, sec
+                                  {{ inventoryWellData.locationTab.sectionNbr }}, T.
+                                  {{ inventoryWellData.locationTab.townshipNbr
+                                  }}{{
+                                  inventoryWellData.locationTab
+                                  .townshipNorthSouthInd
+                                  }}., R. {{ inventoryWellData.locationTab.rangeNbr
+                                  }}{{
+                                  inventoryWellData.locationTab.rangeEastWestInd
+                                  }}.
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <div class="card border-0 w-100">
+                <div
+                  class="card-header border-0 bg-white cursor-pointer"
+                  id="elevationHeader"
+                  data-toggle="collapse"
+                  data-target="#elevation"
+                  aria-expanded="true"
+                  aria-controls="elevation"
+                  >
+                  <h6 class="collapse-header collapse-icon">
+                    <u>Elevation</u>
+                  </h6>
+                </div>
+                <div
+                  id="elevation"
+                  class="collapse show"
+                  aria-labelledby="elevationHeader"
+                  >
+                  <div class="card-body pt-0 pb-1">
+                    <div class="row mt-3">
+                      <div class="col-md-3 col-sm-12">
+                        <div class="font-weight-bold">Documented (ft):</div>
+                        <div class="input-group">
+                          <input
+                            type="text"
+                      [(ngModel)]="
+                        inventoryWellData.locationTab.documentElevationInFtNbr
+                      "
+                            pattern="^[+-]?[0-9]{0,5}(\.[0-9]{0,2})?$"
+                            #documentElevationInFtNbr="ngModel"
+                            class="form-control"
+                            />
+                        </div>
+                        <div class="col-md-12 col-sm-12">
+                          @if (documentElevationInFtNbr.errors) {
+                            <div>
+                              <div [hidden]="!documentElevationInFtNbr.errors.pattern">
+                                <span class="text-danger">
+                                  {{ appConstant.validation7_2Msg }}
+                                </span>
+                              </div>
+                            </div>
+                          }
+                        </div>
+                      </div>
+                      <div class="col-md-3 col-sm-12 ">
+                        <app-dropdown
+                          [optionConfig]="appConstant.DatumConfig"
+                    [(ngModel)]="
+                      inventoryWellData.locationTab.fgsDatumCodeVerKey
+                    "
+                        ></app-dropdown>
+                      </div>
+                      <div class="col-md-3 col-sm-12 ">
+                        <app-dropdown
+                          [optionConfig]="appConstant.RefPointConfig"
+                    [(ngModel)]="
+                      inventoryWellData.locationTab.elevationRefCodeKey
+                    "
+                        ></app-dropdown>
+                      </div>
+                    </div>
+                    <div class="row mt-3">
+                      <div class="col-md-3 col-sm-12 ">
+                        <div class="font-weight-bold">DEM (ft):</div>
+                        <div class="input-group">
+                          <input
+                            type="text"
+                            class="form-control"
+                            pattern="^[+-]?[0-9]{0,5}(\.[0-9]{0,2})?$"
+                            #digitalElevationInFtNbr="ngModel"
+                      [(ngModel)]="
+                        inventoryWellData.locationTab.digitalElevationInFtNbr
+                      "
+                            />
+                        </div>
+                        <div class="col-md-12 col-sm-12">
+                          @if (digitalElevationInFtNbr.errors) {
+                            <div>
+                              <div [hidden]="!digitalElevationInFtNbr.errors.pattern">
+                                <span class="text-danger">
+                                  {{ appConstant.validation7_2Msg }}
+                                </span>
+                              </div>
+                            </div>
+                          }
+                        </div>
+                      </div>
+                      <div class="col-md-6 col-sm-12 p-0">
+                        <div class="col-md-12 col-sm-12 font-weight-bold">
+                          DEM Source:
+                        </div>
+                        <div class="col-md-12 col-sm-12">
+                          <input
+                            type="text"
+                            class="form-control"
+                            maxlength="255"
+                      [(ngModel)]="
+                        inventoryWellData.locationTab.demReferenceSourceText
+                      "
+                            />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <div class="card border-0 w-100">
+                <div
+                  class="card-header border-0 bg-white cursor-pointer"
+                  id="initialDataAcquisitionHeader"
+                  data-toggle="collapse"
+                  data-target="#initialDataAcquisition"
+                  aria-expanded="true"
+                  aria-controls="initialDataAcquisition"
+                  >
+                  <h6 class="collapse-header collapse-icon">
+                    <u>Initial Data Acquisition </u>
+                  </h6>
+                </div>
+                <div
+                  id="initialDataAcquisition"
+                  class="collapse show"
+                  aria-labelledby="initialDataAcquisitionHeader"
+                  >
+                  <div class="card-body pt-0 pb-1">
+                    <div class="row">
+                      <div class="col-md-3 col-sm-12">
+                        <app-dropdown
+                          [optionConfig]="appConstant.HorizontalMethodConfig"
+                    [(ngModel)]="
+                      inventoryWellData.locationTab.acqMethodCodeHorizKey
+                    "
+                          >
+                        </app-dropdown>
+                        @if (
+                          formSubmitStatus &&
+                          inventoryWellData.locationTab.acqMethodCodeHorizKey == ''
+                          ) {
+                          <div
+                            class="col-md-12 col-sm-12 ml-3"
+                            class="text-danger"
+                            >
+                            *Horizontal Method {{ appConstant.requiredFieldErrorMsg }}
+                          </div>
+                        }
+                      </div>
+                      <div class="col-md-3 col-sm-12 ">
+                        <app-dropdown
+                          [optionConfig]="appConstant.VerticalMethodConfig"
+                    [(ngModel)]="
+                      inventoryWellData.locationTab.acqMethodCodeVertKey
+                    "
+                        ></app-dropdown>
+                      </div>
+                      <div class="col-md-6 col-sm-12 pt-3 d-flex justify-content-end">
+                        <!-- <button class="btn btn-sm btn-primary" appDebounceClick (debounceClick)="copyToArchiveData()" [debounceTime]="3000">Copy to Archive
+                      </button> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clearfix mt-3">
+        <span class="float-right">
+          <button
+            class="btn btn-primary btn-sm"
+            appDebounceClick
+            (debounceClick)="updateLocationTab()"
+            [debounceTime]="0"
+            >
+            Update
+          </button>
+          <button class="btn btn-primary btn-sm" (click)="location.back()">
+            Cancel
+          </button>
+        </span>
+      </div>
+    </div>
+  }
+  <app-explanation-modal></app-explanation-modal>

@@ -1,0 +1,107 @@
+<div
+  class="modal fade"
+  id="gplNumberModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="gplNumberModalLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="gplNumberModalLabel">
+          GPL Number Modal
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          #closeModal
+          (click)="closeGPLModal()"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>What is the GPL Number (e.g. AA-004)?</p>
+        <input type="text" class="form-control" [(ngModel)]="gplNumber" />
+        @if (showgplmsgerror) {
+          <div class="text-danger">* {{ message }}</div>
+        }
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-sm btn-primary"
+          data-backdrop="static"
+          data-keyboard="false"
+          data-toggle="modal"
+          (click)="getGPLNumberDetail()"
+          >
+          Add New GPL
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm btn-primary"
+          (click)="chkGplNumber()"
+          >
+          Continue
+        </button>
+        <!--<button class="d-none" data-backdrop="static" data-keyboard="false" data-toggle="modal" [attr.data-target]="'#'+modalTarget+''" #openModal>Open Modal</button>-->
+        <button
+          class="d-none"
+          data-backdrop="static"
+          data-keyboard="false"
+          data-toggle="modal"
+          data-target="#reassignmentModal"
+          #openModal
+          >
+          Open Modal
+        </button>
+        <button
+          class="d-none"
+          data-backdrop="static"
+          data-keyboard="false"
+          data-toggle="modal"
+          data-target="#GeodocumentBoreholeProcessingModal"
+          #openDocModal
+          >
+          Open Modal
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm btn-primary"
+          data-dismiss="modal"
+          #closeModal
+          (click)="closeGPLModal()"
+          >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+  {{ gplNo }}
+</div>
+<!-- <app-reassignment-modal
+[designation]="designation"
+[gplInfo]="gplInfo"
+[logsDetailData]="logsDetailData"
+(closeModalFlag)="closeGPLModal()"
+[message]="message"
+[isShowHideYesOrNo]="isShowHideYesOrNo"
+></app-reassignment-modal> -->
+<!-- <app-geophysical-document-modal-popup
+[logsDetailData]="logsDetailData"
+[wellInfo]="wellInfo"
+></app-geophysical-document-modal-popup> -->
+<app-GeoPhysical-document-modal
+  (messageEvent)="receiveMessage($event)"
+  [ID]="'Geodocument'"
+  [geophysicalLogIndexKey]="addoperation"
+  [GpId]="GpId"
+  [documentkey]="docAccessionKeyData"
+  [agencyName]="agencyName"
+  [wellInfo]="wellInfo2"
+  (valueChange)="displayCounter($event)"
+></app-GeoPhysical-document-modal>

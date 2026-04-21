@@ -1,0 +1,208 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12 col-sm-12 p-0">
+      <div class="card">
+        <div class="card-body">
+          <fieldset class="scheduler-border mb-0">
+            <legend class="scheduler-border font-weight-bold">Home</legend>
+            <div class="control-group">
+              <!-- <div class="row">
+      <div class="col-md-12 col-sm-12">
+          <div class="row">
+              <div class="col-md-2 col-sm-12">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                      County:
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                      <app-dropdown [(ngModel)]="selectedCounty"></app-dropdown>
+                  </div>
+              </div>
+              <div class="col-md-2 col-sm-12">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                      USGS Quadrangle:
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                      <app-dropdown [(ngModel)]="selectedQuadrangle"></app-dropdown>
+                  </div>
+              </div>
+              <div class="col-md-5 col-sm-12">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Drill/Collection Date:
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                      <div class="row">
+                          <div class="col-md-5 col-sm-12 input-group">
+                              <!-- <input type="text" class="form-control" bsDatepicker [bsConfig]="bsConfig"> ->
+                              <input type="text" class="form-control" #dpFrom="bsDatepicker" [bsConfig]="bsConfig" [maxDate]="todayDate"
+                                  bsDatepicker [(ngModel)]="fromDate" />
+                              <div class="input-group-btn">
+                                  <button class="btn btn-light btn-sm" (click)="dpFrom.show()" [attr.aria-expanded]="dpFrom.isOpen">
+                                      <i class="fa fa-calendar"></i>
+                                  </button>
+                              </div>
+                          </div>
+                          <span class="p-2">to</span>
+                          <div class="col-md-5 col-sm-12 input-group">
+                              <!-- <input type="text" class="form-control" bsDatepicker [bsConfig]="bsConfig"> ->
+                              <input type="text" class="form-control" #dpTo="bsDatepicker" [bsConfig]="bsConfig" [minDate]="fromDate" [maxDate]="todayDate"
+                                  bsDatepicker [(ngModel)]="toDate" />
+                              <div class="input-group-btn">
+                                  <button class="btn btn-light btn-sm" (click)="dpTo.show()" [attr.aria-expanded]="dpTo.isOpen">
+                                      <i class="fa fa-calendar"></i>
+                                  </button>
+                              </div>
+                          </div>
+                          <div class="col-md-12 col-sm-12">
+                              <span *ngIf="toDate && ((this.toDate - this.fromDate)/86400000) < 0" class="text-danger">
+                                  <b>To</b> Date should be greater than or equals to
+                                  <b>From</b> Date
+                              </span>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-md-2 col-sm-12">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Formation:
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                      <app-dropdown [(ngModel)]="selectedFormation"></app-dropdown>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <div class="row mt-1">
+      <div class="col-md-12 col-sm-12">
+          <div class="row">
+              <div class="col-md-2">
+                  <div class="col-md-12 col-sm-12">
+                      <button class="btn btn-sm btn-primary">Clear Filters</button>
+                  </div>
+              </div>
+              <div class="col-md-2">
+                  <div class="col-md-12 col-sm-12">
+                      <button class="btn btn-sm btn-primary">Apply Filters</button>
+                  </div>
+              </div>
+              <div class="col-md-2">
+                  <div class="col-md-12 col-sm-12">
+                      <button class="btn btn-sm btn-primary">Export to Excel</button>
+                  </div>
+              </div>
+              <div class="col-md-2">
+                  <div class="col-md-12 col-sm-12">
+                      <button class="btn btn-sm btn-primary">View Summary Report</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div> -->
+
+              <app-filters
+                (filterObject)="applyFilter($event)"
+                (isExport)="exportType($event)"
+              ></app-filters>
+              <div class="col mt-3">
+                <!--<div class="d-flex  justify-content-end">
+                              <button class="btn btn-sm btn-primary mr-2" [routerLink]="['/AdvanceWellQuery']">Advance Well Query</button>
+                              </div>-->
+              </div>
+              <div class="row mt-3">
+                <div class="col-md-12 col-sm-12">
+                  <ul class="nav nav-tabs" id="wellTab" role="tablist">
+                    <li class="nav-item">
+                      <a
+                        class="nav-link font-weight-bold"
+                        [ngClass]="{ active: activetab == 'inventory' }"
+                        id="inventory-wells-tab"
+                        data-toggle="tab"
+                        href="#inventory-wells"
+                        role="tab"
+                        aria-controls="inventory-wells"
+                        aria-selected="true"
+                        (click)="getTabName('InventoryWell')"
+                        >Inventory Wells</a
+                      >
+                    </li>
+                    <li class="nav-item">
+                      <a
+                        class="nav-link font-weight-bold"
+                        [ngClass]="{ active: activetab == 'addtional' }"
+                        id="additional-wells-tab"
+                        data-toggle="tab"
+                        href="#additional-wells"
+                        role="tab"
+                        aria-controls="additional-wells"
+                        aria-selected="false"
+                        (click)="getTabName('AdditionalWell')"
+                        >Additional Wells</a
+                      >
+                    </li>
+                    <li class="nav-item">
+                      <a
+                        class="nav-link font-weight-bold"
+                        [ngClass]="{ active: activetab == 'mseries' }"
+                        id="m-series-sample-tab"
+                        data-toggle="tab"
+                        href="#m-series-sample"
+                        role="tab"
+                        aria-controls="m-series-sample"
+                        aria-selected="false"
+                        (click)="getTabName('MSeriesSample')"
+                        >M Series Sample</a
+                      >
+                    </li>
+                  </ul>
+
+                  <div
+                    class="tab-content border border-primary"
+                    id="wellTabContent"
+                  >
+                    <div
+                      class="tab-pane fade show"
+                      [ngClass]="{ 'active show': activetab == 'inventory' }"
+                      id="inventory-wells"
+                      role="tabpanel"
+                      aria-labelledby="inventory-wells-tab"
+                    >
+                      <app-inventory-wells
+                        [appliedFilter]="filters"
+                        (TabData1)="getDataofInventorywell($event, true)"
+                      ></app-inventory-wells>
+                    </div>
+                    <div
+                      class="tab-pane fade"
+                      [ngClass]="{ 'active show': activetab == 'addtional' }"
+                      id="additional-wells"
+                      role="tabpanel"
+                      aria-labelledby="additional-wells-tab"
+                    >
+                      <app-additional-wells
+                        [appliedFilter]="filters"
+                        (TabData2)="getDataOfAdditionalWell($event, true)"
+                      ></app-additional-wells>
+                    </div>
+                    <div
+                      class="tab-pane fade"
+                      [ngClass]="{ 'active show': activetab == 'mseries' }"
+                      id="m-series-sample"
+                      role="tabpanel"
+                      aria-labelledby="m-series-sample-tab"
+                    >
+                      <app-mseries-sample
+                        [appliedFilter]="filters"
+                        (TabData3)="getDataOfMSeries($event, true)"
+                      ></app-mseries-sample>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,1197 @@
+<label style="color: black; font-weight: bold">Code Maintenance</label>
+<select
+  class="form-control"
+  [(ngModel)]="selectedCode"
+  (ngModelChange)="clearFilter()"
+  style="max-width: 300px"
+  >
+  @for (code of adminCodesConfig.codeList; track code) {
+    <option
+      value="{{ code.id }}"
+      >{{ code.displayName }}</option
+      >
+    }
+  </select>
+
+  @if (selectedCode != 0) {
+    <div>
+      <!-- UI for code entities with string IDs -->
+      @if (selectedCode >= 0) {
+        <div style="max-height: 300; overflow: auto;">
+          <br/>
+          <div
+            class="control-group form-group "
+            style="display: flex; flex-direction: column"
+            >
+            <div class="row">
+              <div class="col-sm-12">
+                <div class="row">
+                  <div
+                    class="col-sm-6"
+                    style="display: flex; flex-direction: row; justify-content: flex-start"
+                    >
+                    <div>
+                      <div
+                        class="control-group form-group"
+                        style="display: flex; flex-direction: column"
+                        >
+                        <span>
+                          <b>
+                            Search:
+                          </b>
+                        </span>
+                        <div class="input-group">
+                          <input
+                            type="text"
+                            min="1"
+                            placeholder="Search"
+                            class="form-control mr-2"
+                            maxlength="30"
+                            [(ngModel)]="searchTxt"
+                            #srchTxt
+                            (keyup.enter)="searchRecord(srchTxt.value)"
+                            />
+                        </div>
+                      </div>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                      <div style="padding-left: 10px;">
+                        <button
+                          class="btn btn-primary btn-sm"
+                          (click)="searchRecord(srchTxt.value)"
+                          >
+                          Filter
+                        </button>
+                      </div>
+                      <div style="padding-left: 10px;">
+                        <button
+                          class="btn btn-sm btn-primary mr-2"
+                          (click)="clearFilter()"
+                          >
+                          Clear
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="col-sm-6"
+                    style="display: flex; align-items: center; justify-content: flex-end;"
+                    >
+                    <div class="d-flex  justify-content-end">
+                      @if (selectedCode == 45) {
+                        <div style="max-height: 300; overflow: auto;">
+                          <button class="btn btn-primary float-right mr-4" (click)="updateCountyRecord()">
+                            Manage County
+                          </button>
+                        </div>
+                      }
+                      <div>
+                        <button class="btn btn-primary float-right mr-4" (click)="beginNewRecord()">
+                          New Code
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <table class="table" style="margin-top: 15px;">
+            <thead>
+              <tr>
+                @if (!adminCodesConfig.getCodeConfigById(selectedCode).hideKey) {
+                  <th
+          class="table-th text-nowrap {{
+              'sort-' +
+                (orderByItem ==
+                [adminCodesConfig.getCodeConfigById(selectedCode).keyName]
+                  ? orderBy
+                  : 'both')
+            }}"
+          (click)="
+              orderBy =
+                orderByItem ==
+                  adminCodesConfig.getCodeConfigById(selectedCode).keyName &&
+                orderBy == 'asc'
+                  ? 'desc'
+                  : 'asc';
+              orderByItem = adminCodesConfig.getCodeConfigById(selectedCode)
+                .keyName;
+              sortGridItems(
+                adminCodesConfig.getCodeConfigById(selectedCode).keyName
+              )
+            "
+                    >
+                    {{
+                    adminCodesConfig.getCodeConfigById(selectedCode)['keyDisplayName']
+                    }}
+                  </th>
+                }
+                @for (
+                  field of adminCodesConfig.getCodeConfigById(selectedCode)
+                  .extraFields
+                  ; track
+                  field) {
+                  <th
+          class="table-th text-nowrap {{
+              'sort-' + (orderByItem == [field.key] ? orderBy : 'both')
+            }}"
+          (click)="
+              orderBy =
+                orderByItem == field.key && orderBy == 'asc' ? 'desc' : 'asc';
+              orderByItem = field.key;
+              sortGridItems(field.key)
+            "
+                    >
+                    {{ field.displayName }}
+                  </th>
+                }
+                @if (!recordToEdit.editing || 1) {
+                  <th>Action(s)</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (record of records; track record) {
+                <tr>
+                  @if (!adminCodesConfig.getCodeConfigById(selectedCode).hideKey) {
+                    <td>
+                      <!-- the || 1 is to disable inline editing. remove them to enable inline editing and uncomment other code. modal will need to be hidden for inlineediting -->
+                      {{
+                      record[adminCodesConfig.getCodeConfigById(selectedCode).keyName]
+                      }}
+                    </td>
+                  }
+                  @if (!recordToEdit.editing || 1) {
+                    @for (
+                      field of adminCodesConfig.getCodeConfigById(selectedCode)
+                      .extraFields
+                      ; track
+                      field) {
+                      @if (
+                        field.type != 'select' &&
+                        field['displayName'] != 'Orientation Indicator' &&
+                        field.type != 'county'
+                        ) {
+                        @if (
+                          !record[field.key] && field.key == 'geologicalTimeUnitText'
+                          ) {
+                          <td
+                            style="max-width: 200px; word-wrap: break-word;"
+                            >
+                            @for (georecord of record['geologicTimeFormAssoc']; track georecord) {
+                              {{ georecord['geologicTimeUnitCode']['geologicUnitName'] }}
+                            }
+                          </td>
+                        }
+                        @if (
+                          !record[field.key] && field.key != 'geologicalTimeUnitText'
+                          ) {
+                          <td
+                            style="max-width: 200px; word-wrap: break-word;"
+                            >
+                            {{ record[field.key] }}
+                          </td>
+                        }
+                        @if (record[field.key] && !record[field.key].length) {
+                          <td
+                            style="max-width: 200px; word-wrap: break-word;"
+                            >
+                            {{ record[field.key] }}
+                          </td>
+                        }
+                        @if (
+                          record[field.key] &&
+                          record[field.key].length &&
+                          record[field.key].length <= 200
+                          ) {
+                          <td
+                            style="max-width: 200px; word-wrap: break-word;"
+                            >
+                            {{ record[field.key] }}
+                          </td>
+                        }
+                        @if (
+                          record[field.key] &&
+                          record[field.key].length &&
+                          record[field.key].length > 200
+                          ) {
+                          <td
+                            style="max-width: 200px; word-wrap: break-word;"
+                            >
+                            <span
+                              style="cursor: pointer;"
+                              (click)="showViewFieldModal(record, field)"
+                              >
+                              {{ record[field.key].slice(0, 200) + '...' }}
+                            </span>
+                          </td>
+                        }
+                      }
+                      @if (field['key'] == 'methodTypeInd') {
+                        <td>
+                          @if (record['methodTypeInd'] == 'B') {
+                            <div>
+                              Both
+                            </div>
+                          }
+                          @if (record['methodTypeInd'] == 'V') {
+                            <div>
+                              Vertical
+                            </div>
+                          }
+                          @if (record['methodTypeInd'] == 'Y') {
+                            <div>
+                              Horizontal
+                            </div>
+                          }
+                        </td>
+                      }
+                      @if (field['key'] == 'methodTypeOritentation') {
+                        <td>
+                          @if (
+                            record['horizontalInd'] == 'Y' &&
+                            record['verticalInd'] == 'Y'
+                            ) {
+                            <div
+                              >
+                              Both
+                            </div>
+                          }
+                          @if (
+                            record['horizontalInd'] == 'Y' &&
+                            record['verticalInd'] == 'N'
+                            ) {
+                            <div
+                              >
+                              Horizontal
+                            </div>
+                          }
+                          @if (
+                            record['horizontalInd'] == 'N' &&
+                            record['verticalInd'] == 'Y'
+                            ) {
+                            <div
+                              >
+                              Vertical
+                            </div>
+                          }
+                        </td>
+                      }
+                      @if (field.type == 'select') {
+                        <td>
+                          {{ getOptionToDisplay(record[field.key], field) }}
+                        </td>
+                      }
+                      @if (field.type == 'county') {
+                        <td>
+                          {{ record['countyDisplay'] }}
+                        </td>
+                      }
+                    }
+                  }
+                  @if (!recordToEdit.editing || 1) {
+                    <td>
+                      <button
+                        class="btn btn-sm btn-default bg-transparent"
+                        (click)="beginEditingRecord(record)"
+                        >
+                        <i class="fa fa-edit"></i>
+                      </button>
+                      <button
+                        class="btn btn-sm btn-default bg-transparent"
+                        (click)="beginDeleteRecord(record)"
+                        >
+                        <i class="fa fa-trash"></i>
+                      </button>
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+          <div class="row">
+            <div class="col-md-12 col-sm-12 float-right pr-5 mr-5">
+              @if (
+                adminCodesConfig.getCodeConfigById(selectedCode).id != 17 &&
+                adminCodesConfig.getCodeConfigById(selectedCode).id != 45
+                ) {
+                <span
+                  class="float-right font-weight-bold"
+                  >
+                  Total Records: {{ clientTotal }}
+                </span>
+              }
+              @if (
+                adminCodesConfig.getCodeConfigById(selectedCode).id == 17 ||
+                adminCodesConfig.getCodeConfigById(selectedCode).id == 45
+                ) {
+                <span
+                  class="float-right font-weight-bold"
+                  >
+                  Total Records: {{ totalItems }}
+                </span>
+              }
+            </div>
+          </div>
+          @if (
+            enablePagingation && adminCodesConfig.getCodeConfigById(selectedCode).id != 17 &&
+            adminCodesConfig.getCodeConfigById(selectedCode).id != 45 &&
+            clientTotal > clientItemsPerPage
+            ) {
+            <pagination
+              [totalItems]="clientTotal"
+              pageBtnClass="btn btn-link"
+              [itemsPerPage]="clientItemsPerPage"
+              (pageChanged)="clientPageChanged($event)"
+              previousText="&lsaquo;"
+              nextText="&rsaquo;"
+              firstText="&laquo;"
+              lastText="&raquo;"
+            ></pagination>
+          }
+          @if (
+            enablePagingation && (adminCodesConfig.getCodeConfigById(selectedCode).id == 17 ||
+            adminCodesConfig.getCodeConfigById(selectedCode).id == 45) &&
+            totalItems > appConstant.recordsPerPage
+            ) {
+            <pagination
+              [totalItems]="totalItems"
+              pageBtnClass="btn btn-link"
+              [itemsPerPage]="appConstant.recordsPerPage"
+              [(ngModel)]="currentPage"
+              (pageChanged)="pageChanged($event)"
+              [maxSize]="10"
+              [boundaryLinks]="true"
+              previousText="&lsaquo;"
+              nextText="&rsaquo;"
+              firstText="&laquo;"
+              lastText="&raquo;"
+            ></pagination>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Edit Modal -->
+  <div
+    class="modal fade"
+    id="editModal"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="editModal"
+    aria-hidden="true"
+    >
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="editModalLabel">
+            Edit
+            {{
+            adminCodesConfig
+            .getCodeConfigById(selectedCode)
+            ['displayName'].slice(0, -1)
+            }}
+          </h5>
+          <button
+            type="button"
+            class="close"
+            (click)="stopEditingRecord(recordToEdit)"
+            aria-label="Close"
+            >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p style="color: red; white-space: pre-wrap">{{ errorMessage }}</p>
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-sm-12">
+                @if (
+                  !adminCodesConfig.getCodeConfigById(selectedCode)[
+                  'hideKey'
+                  ] &&
+                  !adminCodesConfig.getCodeConfigById(selectedCode)[
+                  'hideKeyModal'
+                  ]
+                  ) {
+                  <div
+                    class="form-group"
+                    >
+                    <label
+                      ><b
+                      >{{
+                      adminCodesConfig.getCodeConfigById(selectedCode)[
+                      'keyDisplayName'
+                      ]
+                      }}<span class="text-danger">*</span></b
+                      ></label
+                      >
+                      <input
+                        class="form-control"
+                  [(ngModel)]="
+                    recordToEdit[
+                      adminCodesConfig.getCodeConfigById(selectedCode)[
+                        'keyName'
+                      ]
+                    ]
+                  "
+                  [maxlength]="
+                    adminCodesConfig.getCodeConfigById(selectedCode)[
+                      'keyMaxLength'
+                    ]
+                      ? adminCodesConfig.getCodeConfigById(selectedCode)[
+                          'keyMaxLength'
+                        ]
+                      : 999
+                  "
+                        type="text"
+                        disabled
+                        />
+                    </div>
+                  }
+                </div>
+
+                <div class="col-sm-12">
+                  @for (
+                    field of adminCodesConfig.getCodeConfigById(selectedCode)[
+                    'extraFields'
+                    ]
+                    ; track
+                    field) {
+                    @if (field.editable != false) {
+                      <div class="form-group">
+                        <label
+                          ><b
+                          >{{ field.displayName
+                          }}<span class="text-danger">{{
+                          field.required ? '*' : ''
+                        }}</span></b
+                        ></label
+                        >
+                        @if (
+                          field.type != 'date' &&
+                          field.type != 'number' &&
+                          field.type != 'select' &&
+                          field.type != 'static-select' &&
+                          field.type != 'textarea' &&
+                          field.type != 'county' &&
+                          field.type != 'state' &&
+                          field.type != 'geologicalTimeUnitText'
+                          ) {
+                          <input
+                      [maxlength]="
+                        field['maxLength'] ? field['maxLength'] : 999
+                      "
+                            type="text"
+                            class="form-control"
+                            [(ngModel)]="recordToEdit[field.key]"
+                            />
+                        }
+                        @if (field.type == 'number') {
+                          <input
+                            type="number"
+                            class="form-control"
+                      [maxlength]="
+                        field['maxLength'] ? field['maxLength'] : 999
+                      "
+                            [(ngModel)]="recordToEdit[field.key]"
+                            />
+                        }
+                        @if (field.type == 'select') {
+                          <select
+                            class="form-control"
+                            [(ngModel)]="recordToEdit[field.key]"
+                            >
+                            @for (option of field.options; track option) {
+                              <option
+                                value="{{ option.value }}"
+                                >{{ option.displayName }}</option
+                                >
+                              }
+                            </select>
+                          }
+                          <!-- <select
+                          *ngIf="field.type == 'geologicalTimeUnitText'"
+                          class="form-control"
+                          [(ngModel)]="recordToEdit[field.key]"
+                          >
+                          <option
+                            *ngFor="let option of field.options"
+                            value="{{ option.value }}"
+                            >{{ option.displayName }}</option
+                            >
+                          </select> -->
+                          @if (field.type == 'geologicalTimeUnitText') {
+                            <ng-multiselect-dropdown
+                              [placeholder]="'Please Selects'"
+                              [settings]="field.dropdownsettings"
+                              [data]="field.options"
+                              [(ngModel)]="recordToEdit['geoEditAssoc']"
+                              (onSelect)="onItemSelect($event)"
+                              (onSelectAll)="onSelectAll($event)"
+                              >
+                            </ng-multiselect-dropdown>
+                          }
+                          @if (field.type == 'state') {
+                            <select
+                              class="form-control"
+                              [(ngModel)]="recordToEdit[field.key]"
+                      (change)="
+                        handleSelectState(recordToEdit[field.key], recordToEdit)
+                      "
+                              >
+                              @for (option of field.options; track option) {
+                                <option
+                                  value="{{ option.value }}"
+                                  >{{ option.displayName }}</option
+                                  >
+                                }
+                              </select>
+                            }
+                            @if (field.type == 'county') {
+                              <select
+                                class="form-control"
+                                [(ngModel)]="recordToEdit[field.key]"
+                      (change)="
+                        handleSelectCounty(
+                          recordToEdit[field.key],
+                          recordToEdit
+                        )
+                      "
+                                >
+                                @for (option of field.options; track option) {
+                                  <option
+                                    value="{{ option.value }}"
+                                    >{{ option.displayName }}</option
+                                    >
+                                  }
+                                </select>
+                              }
+                              @if (field.type == 'static-select') {
+                                <select
+                                  class="form-control"
+                                  [(ngModel)]="recordToEdit[field.key]"
+                      (change)="
+                        handleSelectChange(
+                          $event.target.value,
+                          field,
+                          recordToEdit
+                        )
+                      "
+                                  >
+                                  @for (option of field.options; track option) {
+                                    <option
+                                      [value]="option.value"
+                                      >{{ option.displayName }}</option
+                                      >
+                                    }
+                                  </select>
+                                }
+                                @if (field.type == 'date') {
+                                  <!-- <my-date-picker
+                                    [options]="appConstant.globaldatePickerConfig"
+                                    [(ngModel)]="recordToEdit[field.key]"
+                                    [disabled]="field.key === 'beginDate'"
+                                    [title]="appConstant.dateFormatTip"
+                                  ></my-date-picker> -->
+                                  <input
+                                    type="date"
+                                    class="form-control"
+                                    [(ngModel)]="recordToEdit[field.key]"
+                                    [disabled]="field.key === 'beginDate'"
+                                    title="{{ appConstant.dateFormatTip }}"
+                                  />
+                                }
+                                @if (field.type == 'textarea') {
+                                  <textarea
+                      [maxlength]="
+                        field['maxLength'] ? field['maxLength'] : 999
+                      "
+                                    type="textarea"
+                                    class="form-control"
+                                    [(ngModel)]="recordToEdit[field.key]"
+                                    rows="4"
+                                  ></textarea>
+                                }
+                              </div>
+                            }
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button
+                      class="btn btn-xs btn-default"
+                      (click)="stopEditingRecord(recordToEdit)"
+                      >
+                      Cancel
+                    </button>
+                    <button
+                      class="btn btn-xs btn-primary"
+                      (click)="updateCodeRecord(recordToEdit)"
+                      >
+                      Save
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Update County Modal -->
+            <div
+              class="modal fade"
+              id="updateCountyModal"
+              tabindex="-1"
+              role="dialog"
+              aria-labelledby="updateCountyModal"
+              aria-hidden="true"
+              >
+              <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="updateCountyModalLabel">
+                      Manage
+                      {{
+                      adminCodesConfig
+                      .getCodeConfigById(selectedCode)
+                      ['displayName'].slice(0, -1)
+                      }} County
+                    </h5>
+                    <button
+                      type="button"
+                      class="close"
+                      (click)="stopCountyRecord(countyRecToUpdate)"
+                      aria-label="Close"
+                      >
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <div class="modal-body">
+                    <p style="color: red; white-space: pre-wrap">{{ errorMessage }}</p>
+                    <div class="container-fluid">
+                      <div class="row">
+                        <div class="col-sm-12">
+                          <fieldset class="scheduler-border">
+                            <legend class="scheduler-border font-weight-bold">
+                              Counties
+                            </legend>
+                            <div class="form-group">
+                              <div class="table-response mt-1">
+                                <table class="table table-striped table-bordered">
+                                  <thead>
+                                    <tr>
+                                      <th class="table-th">USGS Quad Number</th>
+                                      <th class="table-th">State</th>
+                                      <th class="table-th">County</th>
+                                      <th class="table-th">Action(s)</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    @for (
+                                      county of countyRecords
+                                      ; track
+                                      county) {
+                                      <tr
+                                        >
+                                        <td>{{ county.quadrangleMapCode.quadrangleMapKey }}</td>
+                                        <td>{{ county.apiCountyCode.apiStateCode.apiStateKey }}</td>
+                                        <td>{{ county.apiCountyCode.countyName }}</td>
+                                        <td>
+                                          <button
+                                            data-target="#DeleteConfirmModal"
+                                            data-toggle="modal"
+                                            data-backdrop="static"
+                                            data-keyboard="false"
+                            (click)="
+                              deleteCounty(county)
+                            "
+                                            class="btn btn-sm btn-default bg-transparent"
+                                            tooltip="Delete County"
+                                            >
+                                            <i class="fa fa-trash"></i>
+                                          </button>
+                                        </td>
+                                      </tr>
+                                    }
+                                  </tbody>
+                                </table>
+                              </div>
+                              @if (totalCounty == 0) {
+                                <div>
+                                  Please Select USGS Quad Number
+                                </div>
+                              }
+                            </div>
+                          </fieldset>
+                          <div class="form-group">
+                            <div class="col-sm-12">
+                              <div class="form-group">
+                                <label>
+                                  <b>USGS Quad Number</b><span class="text-danger">*</span>
+                                </label>
+                                <select
+                                  class="form-control"
+                                  [(ngModel)]="countyRecToUpdate['quadrangleMapKey']"
+                                  style="width: 100%;"
+                                  (change)=handleSelectQuadMap()
+                                  >
+                                  <option selected="" value="">Please Select</option>
+                                  @for (item of quadMapList; track item) {
+                                    <option
+                                      [value]="item.id"
+                                      >
+                                      {{ item.displayName }}
+                                    </option>
+                                  }
+                                </select>
+                              </div>
+
+                              <div class="form-group">
+                                <label>
+                                  <b>State</b><span class="text-danger">*</span>
+                                </label>
+                                <select
+                                  class="form-control"
+                                  [(ngModel)]="countyRecToUpdate['state']"
+                                  style="width: 100%;"
+                                  (ngModelChange)=handleSelectStateNew()
+                                  >
+                                  <option selected="" value="">Please Select</option>
+                                  @for (item of stateList; track item) {
+                                    <option
+                                      [value]="item.id"
+                                      >
+                                      {{ item.displayName }}
+                                    </option>
+                                  }
+                                </select>
+                              </div>
+                              <div class="form-group">
+                                <label>
+                                  <b>County</b><span class="text-danger">*</span>
+                                </label>
+                                <ng-multiselect-dropdown
+                                  [placeholder]="'Please Select'"
+                                  [data]="CountyList"
+                                  [(ngModel)]="countyRecToUpdate['selectedItems']"
+                                  [settings]="dropdownSettings"
+                                  (onSelect)="onItemSelect1($event)"
+                                  (onSelectAll)="onSelectAll1($event)"
+                                  >
+                                </ng-multiselect-dropdown>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button class="btn btn-xs btn-default" (click)="stopCountyRecord(countyRecToUpdate)">
+                      Cancel
+                    </button>
+                    <button class="btn btn-xs btn-primary" (click)="createCountyRecord(countyRecToUpdate)">
+                      Save
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Create Modal -->
+            <div
+              class="modal fade"
+              id="createModal"
+              tabindex="-1"
+              role="dialog"
+              aria-labelledby="createModal"
+              aria-hidden="true"
+              >
+              <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="editModalLabel">
+                      New
+                      {{
+                      adminCodesConfig
+                      .getCodeConfigById(selectedCode)
+                      ['displayName'].slice(0, -1)
+                      }}
+                    </h5>
+                    <button
+                      type="button"
+                      class="close"
+                      (click)="stopNewRecord()"
+                      aria-label="Close"
+                      >
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <div class="modal-body">
+                    <p style="color: red; white-space: pre-wrap">{{ errorMessage }}</p>
+                    <div class="container-fluid">
+                      <div class="row">
+                        <div class="col-sm-12">
+                          <div class="form-group">
+                            @if (
+                              adminCodesConfig.getCodeConfigById(selectedCode)[
+                              'keyIsString'
+                              ] &&
+                              !adminCodesConfig.getCodeConfigById(selectedCode)[
+                              'hideKeyModal'
+                              ]
+                              ) {
+                              <label
+                                ><b>{{
+                                adminCodesConfig.getCodeConfigById(selectedCode)[
+                                'keyDisplayName'
+                                ]
+                                }}</b
+                                ><span class="text-danger">*</span></label
+                                >
+                              }
+                              @if (
+                                adminCodesConfig.getCodeConfigById(selectedCode)[
+                                'keyIsString'
+                                ] &&
+                                !adminCodesConfig.getCodeConfigById(selectedCode)[
+                                'hideKeyModal'
+                                ]
+                                ) {
+                                <input
+                                  type="text"
+                                  class="form-control"
+                                  size="3"
+                  [maxlength]="
+                    adminCodesConfig.getCodeConfigById(selectedCode)[
+                      'keyMaxLength'
+                    ]
+                      ? adminCodesConfig.getCodeConfigById(selectedCode)[
+                          'keyMaxLength'
+                        ]
+                      : 999
+                  "
+                  [(ngModel)]="
+                    newRecord[
+                      adminCodesConfig.getCodeConfigById(selectedCode)[
+                        'keyName'
+                      ]
+                    ]
+                  "
+                                  (ngModelChange)="handleNewNameChange()"
+                                  />
+                              }
+                              <!-- <input
+                              *ngIf="!adminCodesConfig.getCodeConfigById(selectedCode).keyIsString"
+                              type="number"
+                              class="form-control"
+                  [(ngModel)]="
+                    newRecord[adminCodesConfig.getCodeConfigById(selectedCode).keyName]
+                  "
+                              disabled
+                              /> -->
+                            </div>
+                          </div>
+
+                          @for (
+                            field of adminCodesConfig.getCodeConfigById(selectedCode)[
+                            'extraFields'
+                            ]
+                            ; track
+                            field) {
+                            <div
+                              class="col-sm-12"
+                              >
+                              @if (
+                                field.type != 'quadMaps'
+                                ) {
+                                <div class="form-group"
+                                  >
+                                  <label
+                                    ><b>{{ field.displayName }}</b
+                                    ><span class="text-danger">{{
+                                    field.required ? '*' : ''
+                                  }}</span></label
+                                  >
+                                  @if (field.editable != false) {
+                                    @if (
+                                      field.type != 'date' &&
+                                      field.type != 'number' &&
+                                      field.type != 'select' &&
+                                      field.type != 'static-select' &&
+                                      field.type != 'textarea' &&
+                                      field.type != 'county' &&
+                                      field.type != 'state' &&
+                                      field.type != 'quadMaps' &&
+                                      field.type != 'geologicalTimeUnitText' &&
+                                      !field.uniqueKey
+                                      ) {
+                                      <input
+                                        [maxlength]="field['maxLength'] ? field['maxLength'] : 999"
+                                        type="text"
+                                        class="form-control"
+                                        [(ngModel)]="newRecord[field.key]"
+                                        />
+                                    }
+                                    @if (field['errors']) {
+                                      <div class="col-md-12 col-sm-12 p-0">
+                                        <div [hidden]="!field['errors']">
+                                          <span class="text-danger">
+                                            Must be no more than 5 digits.
+                                          </span>
+                                        </div>
+                                      </div>
+                                    }
+                                    @if (
+                                      field.type != 'date' &&
+                                      field.type != 'number' &&
+                                      field.type != 'select' &&
+                                      field.type != 'static-select' &&
+                                      field.type != 'textarea' &&
+                                      field.type != 'county' &&
+                                      field.type != 'state' &&
+                                      field.type != 'quadMaps' &&
+                                      field.type != 'geologicalTimeUnitText' &&
+                                      field.uniqueKey
+                                      ) {
+                                      <input
+                                        [maxlength]="field['maxLength'] ? field['maxLength'] : 999"
+                                        type="text"
+                                        class="form-control"
+                                        [(ngModel)]="newRecord[field.key]"
+                                        (ngModelChange)="handleNewExtraChange()"
+                                        />
+                                    }
+                                    @if (field.type == 'number') {
+                                      <input
+                                        type="number"
+                                        class="form-control"
+                                        [maxlength]="field['maxLength'] ? field['maxLength'] : 999"
+                                        [(ngModel)]="newRecord[field.key]"
+                                        />
+                                    }
+                                    @if (field.type == 'select') {
+                                      <select
+                                        class="form-control"
+                                        [(ngModel)]="newRecord[field.key]"
+                                        >
+                                        @for (option of field.options; track option) {
+                                          <option
+                                            value="{{ option.value }}"
+                                            >{{ option.displayName }}</option
+                                            >
+                                          }
+                                        </select>
+                                      }
+                                      <!-- <select
+                                      *ngIf="field.type == 'geologicalTimeUnitText'"
+                                      class="form-control"
+                                      [(ngModel)]="newRecord[field.key]"
+                                      >
+                                      <option
+                                        *ngFor="let option of field.options"
+                                        value="{{ option.value }}"
+                                        >{{ option.displayName }}</option
+                                        >
+                                      </select> -->
+                                      @if (field.type == 'geologicalTimeUnitText') {
+                                        <ng-multiselect-dropdown
+                                          [placeholder]="'Please Select'"
+                                          [settings]="field.dropdownsettings"
+                                          [data]="field.options"
+                                          [(ngModel)]="newRecord['geologicalTimeUnitText']"
+                                          (onSelect)="onItemSelect($event)"
+                                          (onSelectAll)="onSelectAll($event)"
+                                          >
+                                        </ng-multiselect-dropdown>
+                                      }
+                                      @if (field.type == 'state') {
+                                        <select
+                                          class="form-control"
+                                          [(ngModel)]="newRecord[field.key]"
+                    (change)="
+                      handleSelectState(newRecord[field.key], newRecord)
+                    "
+                                          >
+                                          @for (option of field.options; track option) {
+                                            <option
+                                              value="{{ option.value }}"
+                                              >{{ option.displayName }}</option
+                                              >
+                                            }
+                                          </select>
+                                        }
+                                        @if (field.type == 'county') {
+                                          <select
+                                            class="form-control"
+                                            [(ngModel)]="newRecord[field.key]"
+                    (change)="
+                      handleSelectCounty(newRecord[field.key], newRecord)
+                    "
+                                            >
+                                            @for (option of field.options; track option) {
+                                              <option
+                                                value="{{ option.value }}"
+                                                >{{ option.displayName }}</option
+                                                >
+                                              }
+                                            </select>
+                                          }
+                                          @if (field.type == 'static-select') {
+                                            <select
+                                              class="form-control"
+                                              [(ngModel)]="newRecord[field.key]"
+                    (change)="
+                      handleSelectChange($event.target.value, field, newRecord)
+                    "
+                                              >
+                                              @for (option of field.options; track option) {
+                                                <option
+                                                  value="{{ option.value }}"
+                                                  >{{ option.displayName }}</option
+                                                  >
+                                                }
+                                              </select>
+                                            }
+                                            @if (field.type == 'date') {
+                                              <!-- <my-date-picker
+                                                [options]="appConstant.globaldatePickerConfig"
+                                                [(ngModel)]="newRecord[field.key]"
+                                                [title]="appConstant.dateFormatTip"
+                                              ></my-date-picker> -->
+                                              <input
+                                                type="date"
+                                                class="form-control"
+                                                [(ngModel)]="newRecord[field.key]"
+                                                itle="{{ appConstant.dateFormatTip }}"
+                                              />
+                                            }
+                                            @if (field.type == 'textarea') {
+                                              <textarea
+                                                [maxlength]="field['maxLength'] ? field['maxLength'] : 999"
+                                                type="textarea"
+                                                class="form-control"
+                                                [(ngModel)]="newRecord[field.key]"
+                                                rows="4"
+                                              ></textarea>
+                                            }
+                                          }
+                                        </div>
+                                      }
+                                    </div>
+                                  }
+                                </div>
+                              </div>
+                            </div>
+                            <div class="modal-footer">
+                              <button class="btn btn-xs btn-default" (click)="stopNewRecord()">
+                                Cancel
+                              </button>
+                              <button class="btn btn-xs btn-primary" (click)="createCodeRecord()">
+                                Save
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- View Field Modal -->
+                      <div
+                        class="modal fade"
+                        id="viewFieldModal"
+                        tabindex="-1"
+                        role="dialog"
+                        aria-labelledby="viewFieldModal"
+                        aria-hidden="true"
+                        >
+                        <div class="modal-dialog" role="document">
+                          <div class="modal-content">
+                            <div class="modal-header">
+                              <h5 class="modal-title" id="editModalLabel">
+                                View {{ detailFieldTitle }}
+                              </h5>
+                            </div>
+                            <div class="modal-body" style="word-wrap: break-word;">
+                              {{ detailFieldText }}
+                            </div>
+                            <div class="modal-footer">
+                              <button class="btn btn-xs btn-primary" (click)="closeViewFieldModal()">
+                                OK
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Delete Modal -->
+                      <div
+                        class="modal fade"
+                        id="deleteModal"
+                        tabindex="-1"
+                        role="dialog"
+                        aria-labelledby="createModal"
+                        aria-hidden="true"
+                        >
+                        <div class="modal-dialog" role="document">
+                          <div class="modal-content">
+                            <div class="modal-body text-secondary">
+                              Are you sure you want to delete the record?
+                            </div>
+                            <div class="modal-footer pt-0" style="border-top: 0px;">
+                              <button
+                                class="btn btn-xs btn-primary"
+                                style="background-color:rgba(58, 121, 224, 1); border: 0px;width: 80px;"
+                                (click)="deleteCodeRecord()"
+                                >
+                                <span style="font-size:12px;">OK</span>
+                              </button>
+                              <button
+                                class="btn btn-xs btn-default"
+                                style="width:80px; height: 36px; border-color:#D5DBDB;"
+                                (click)="stopDelRecord()"
+                                >
+                                <span style="font-size:12px; color: rgba(58, 121, 224, 1)"
+                                  >Cancel</span
+                                  >
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div
+                          class="modal fade"
+                          id="deleteCountyModal"
+                          tabindex="-1"
+                          role="dialog"
+                          aria-labelledby="createModal"
+                          aria-hidden="true"
+                          >
+                          <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                              <div class="modal-body text-secondary">
+                                Are you sure you want to delete the record?
+                              </div>
+                              <div class="modal-footer pt-0" style="border-top: 0px;">
+                                <button
+                                  class="btn btn-xs btn-primary"
+                                  style="background-color:rgba(58, 121, 224, 1); border: 0px;width: 80px;"
+                                  (click)="deleteCountyRecord()"
+                                  >
+                                  <span style="font-size:12px;">OK</span>
+                                </button>
+                                <button
+                                  class="btn btn-xs btn-default"
+                                  style="width:80px; height: 36px; border-color:#D5DBDB;"
+                                  (click)="stopDelCountyRecord()"
+                                  >
+                                  <span style="font-size:12px; color: rgba(58, 121, 224, 1)"
+                                    >Cancel</span
+                                    >
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>

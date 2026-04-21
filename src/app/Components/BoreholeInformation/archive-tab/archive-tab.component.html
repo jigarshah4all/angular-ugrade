@@ -1,0 +1,158 @@
+<div class="container-fluid mb-3">
+  <h4 class="mt-3">Archive Borehole Information</h4>
+
+  <div class="row mt-3">
+    <div class="col-md-12 col-sm-12">
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th
+                class="table-th {{
+                  'sort-' + (orderByItem == 'source' ? orderBy : 'both')
+                }}"
+                (click)="
+                  orderBy =
+                    orderByItem == 'source' && orderBy == 'asc'
+                      ? 'desc'
+                      : 'asc';
+                  orderByItem = 'source';
+                  fetchArchiveDetailsList()
+                "
+                >
+                Source
+              </th>
+              <th class="table-th">TRS Location</th>
+              <th class="table-th">Latitude</th>
+              <th class="table-th ">Longitude</th>
+              <!--<th class="table-th {{'sort-'+((orderByItem=='totalDepth')? orderBy :'both')}}" (click)="orderBy = orderByItem=='totalDepth' && orderBy ==  'asc' ? 'desc' : 'asc'; orderByItem='totalDepth'; fetchArchiveDetailsList()">Total Depth(ft)</th>-->
+              <th class="table-th">Elevation</th>
+              <th class="table-th">Alt. Coords</th>
+              <th class="table-th">Easting (X)</th>
+              <th class="table-th">Northing (Y)</th>
+              <!--<th
+                class="table-th {{
+                  'sort-' + (orderByItem == 'drillDate' ? orderBy : 'both')
+                }}"
+                (click)="
+                  orderBy =
+                    orderByItem == 'drillDate' && orderBy == 'asc'
+                      ? 'desc'
+                      : 'asc';
+                  orderByItem = 'drillDate';
+                  fetchArchiveDetailsList()
+                "
+              >
+              Drill Date
+            </th>-->
+            <th class="table-th">Comments</th>
+            <th class="table-th">Action(s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (archiveBoreholeDetailsList.length) {
+            @for (
+              archive of archiveBoreholeDetailsList; track
+              archive; let i = $index) {
+              <tr
+                >
+                <td>{{ archive.source }}</td>
+                <td>{{ archive.trsLocation }}</td>
+                <td>{{ archive.latitude }}</td>
+                <td>{{ archive.longitude }}</td>
+                <!--<td>{{archive.totalDepth}}</td>-->
+                <td>{{ archive.elev }}</td>
+                <td>{{ archive.altCoordSysCode }}</td>
+                <td>{{ archive.easting }}</td>
+                <td>{{ archive.northing }}</td>
+                <!--<td>
+                {{
+                archive.drillDate | date: appConstant.globalDateFormatText
+                }}
+              </td>-->
+              <td>{{ archive.commentText }}</td>
+              <td>
+                <!-- Missing ToolTip Text in Doc -->
+                <button
+                  class="btn btn-sm p-0 mr-2 bg-transparent"
+                  tooltip="View/Edit"
+                  data-backdrop="static"
+                  data-keyboard="false"
+                  data-toggle="modal"
+                  data-target="#AddANewArchiveDataSourceModal"
+                  (click)="checkStatus(i)"
+                  >
+                  <i class="fa fa-edit"></i>
+                </button>
+                <button
+                  class="btn btn-sm p-0 mr-2 bg-transparent"
+                  tooltip="Delete"
+                  data-toggle="modal"
+                  data-target="#archiveTabDeleteConfirmModal"
+                  (click)="confirmDeleteModal(i)"
+                  >
+                  <i class="fa fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        } @else {
+          <tr>
+            <td class="text-center" colspan="12">
+              {{ appConstant.NoDataFoundMsg }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (parseInt(totalItems) > parseInt(appConstant.minRecordsPerPage)) {
+      <pagination
+        [totalItems]="totalItems"
+        pageBtnClass="btn btn-link"
+        [itemsPerPage]="appConstant.minRecordsPerPage"
+        (pageChanged)="page = $event.page; fetchArchiveDetailsList()"
+        [(ngModel)]="page"
+        [maxSize]="10"
+        [boundaryLinks]="true"
+        previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+      ></pagination>
+    }
+  </div>
+  <div class="d-flex justify-content-end">
+    <button
+      class="btn btn-sm btn-primary"
+      data-toggle="modal"
+      (click)="checkStatus()"
+      data-target="#AddANewArchiveDataSourceModal"
+      data-keyboard="false"
+      data-backdrop="static"
+      >
+      Add a New Archive Data Source
+    </button>
+  </div>
+</div>
+</div>
+<div class="clearfix mt-3">
+  <span class="float-right">
+    <button
+      class="btn btn-primary btn-sm"
+      appDebounceClick
+      (debounceClick)="update()"
+      [debounceTime]="0"
+      >
+      Update
+    </button>
+    <button class="btn btn-primary btn-sm">Cancel</button>
+  </span>
+</div>
+</div>
+<app-archive-detail-modal
+  [bhAltLocationData]="bhAltLocationData"
+  (refreshSignal)="fetchArchiveDetailsList()"
+  [done]="showModal"
+></app-archive-detail-modal>
+<app-delete-confirm-modal
+  [ID]="'archiveTab'"
+  (delete)="deleteArchiveDetail()"
+  [message]="deleteConfirmMessage"
+></app-delete-confirm-modal>

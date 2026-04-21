@@ -1,0 +1,591 @@
+<div
+  class="modal bd-example-modal-lg fade "
+  id="PublicationProcessing"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="okConfirmLabel"
+  aria-hidden="true"
+  (click)="closeModel()"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="okConfirmLabel">
+          Publication Details
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          (click)="cancel()"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body" [scrollTop]="scrollTop">
+        <fieldset
+          [class]="loadInViewOrEdit ? 'hide-all-button' : ''"
+          [disabled]="loadInViewOrEdit ? 'disabled' : null"
+          >
+          <div class="row mt-4">
+            <!-- <div class="form-group col-sm-3">
+            <label class="font-weight-bold mb-0"
+              >Publication:<span class="req">*</span></label
+              >
+              <input
+                type="text"
+                min="1"
+                placeholder="Publication"
+                id="Publication"
+                class="form-control mr-2"
+                maxlength="30"
+                [(ngModel)]="objproductdetail.publicationId"
+                />
+              <div
+                class="text-danger"
+              *ngIf="
+                formSubmitStatus && objproductdetail.publicationId.trim() == ''
+              "
+                >
+                *Publication Id {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+              <div class="text-danger" *ngIf="showUniqueError">
+                *Publication Id must be unique
+              </div>
+            </div> -->
+
+            <div class="col-sm-3">
+              <app-dropdown
+                [optionConfig]="appConstant.PublicationTypeConfig"
+                [(ngModel)]="objproductdetail.intPubTypeKey"
+                (ngModelChange)="setPublicationId()"
+              ></app-dropdown>
+              @if (formSubmitStatus && objproductdetail.intPubTypeKey == '') {
+                <div
+                  class="text-danger"
+                  >
+                  *Publication Type {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+
+            <div class="col-sm-3">
+              <label class="font-weight-bold mb-0"
+                >Assigned Number:<span class="text-danger">*</span></label
+                >
+                <input
+                  type="text"
+                  id="AssignedNumbers"
+                  min="1"
+                  placeholder="Assigned Numbers"
+                  class="form-control mr-2"
+                  [NumberZeroToNineOnly]
+                  maxlength="4"
+                  #AssignedNumbers
+                  [(ngModel)]="objproductdetail.pubAssignNbr"
+                  (ngModelChange)="setPublicationId()"
+                  />
+                @if (formSubmitStatus && objproductdetail.pubAssignNbr == '') {
+                  <div
+                    class="text-danger"
+                    >
+                    *Assigned Number {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                }
+              </div>
+
+              <div class="col-sm-3">
+                <label class="font-weight-bold mb-0"
+                  >Publication Code:<span class="req">*</span></label
+                  >
+                  <input
+                    type="text"
+                    min="1"
+                    placeholder="Publication Code"
+                    id="PublicationCode"
+                    class="form-control mr-2"
+                    maxlength="20"
+                    #PublicationCode
+                    [(ngModel)]="objproductdetail.publicationId"
+                    />
+                  @if (
+                    formSubmitStatus &&
+                    objproductdetail.publicationId.trim() == ''
+                    ) {
+                    <div
+                      class="text-danger"
+                      >
+                      *Publication Code {{ appConstant.requiredFieldErrorMsg }}
+                    </div>
+                  }
+                </div>
+
+                <div class="col-sm-3">
+                  <label class="font-weight-bold mb-0"
+                    >Date Assigned:<span class="req">*</span></label
+                    >
+                    <my-date-picker
+                      [options]="DatePickerOptionsStartedOn"
+                      [(ngModel)]="objproductdetail.pubDesignationAssignDate"
+                      [title]="appConstant.dateFormatTip"
+                    ></my-date-picker>
+
+                    @if (
+                      formSubmitStatus &&
+                      objproductdetail.pubDesignationAssignDate == null
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        *The Date Assigned is required and should be less than or equal
+                        to the current date
+                      </div>
+                    }
+                  </div>
+
+                  <div class=" col-sm-3 pb-3">
+                    <label class="font-weight-bold mb-0"
+                      >Publication Year:@if (!objproductdetail.publishedInd) {
+                      <span
+                        class="req"
+                        >*</span
+                        >
+                        }</label
+                        >
+                        <input
+                          type="number"
+                          id="PublicationYear"
+                          min="1"
+                          placeholder="Publication Year"
+                          class="form-control mr-2"
+                          onkeydown="return event.keyCode !== 69"
+                          max="4"
+                          maxlength="4"
+                          #PublicationYear
+                          [(ngModel)]="objproductdetail.publicationYearNbr"
+                          [disabled]="objproductdetail.publishedInd"
+                          />
+                        @if (
+                          formSubmitStatus &&
+                          (objproductdetail.publicationYearNbr === null ||
+                          objproductdetail.publicationYearNbr < 1) &&
+                          !objproductdetail.publishedInd
+                          ) {
+                          <div
+                            class="text-danger"
+                            >
+                            *Publication Year {{ appConstant.requiredFieldErrorMsg }} if
+                            "Not Published" is not checked
+                          </div>
+                        }
+                        @if (
+                          formSubmitStatus &&
+                          objproductdetail.publicationYearNbr &&
+                          objproductdetail.publicationYearNbr > year
+                          ) {
+                          <div
+                            class="text-danger"
+                            >
+                            *Publication Year is invalid, enter current year or less.
+                          </div>
+                        }
+                      </div>
+
+                      <div class="col-sm-3 pt-3">
+                        <div
+                          class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                          >
+                          <input
+                            name="chknotpublished"
+                            id="chknotpublished"
+                            [(ngModel)]="objproductdetail.publishedInd"
+                            type="checkbox"
+                            class="custom-control-input"
+                            (click)="clearYear(objproductdetail.publishedInd)"
+                            />
+                          <label class="custom-control-label pt-1" for="chknotpublished"
+                            >Not Published</label
+                            >
+                          </div>
+                        </div>
+
+                        <div class="col-sm-3">
+                          <label class="font-weight-bold mb-0">ISBN:</label>
+                          <input
+                            type="text"
+                            min="1"
+                            placeholder="ISBN"
+                            id="ISBN"
+                            class="form-control mr-2"
+                            maxlength="30"
+                            #ISBN
+                            [(ngModel)]="objproductdetail.publicationIsbnNbr"
+                            />
+                        </div>
+                        <div class="col-sm-3">
+                          <label class="font-weight-bold mb-0">Publication Date:</label>
+                          <my-date-picker
+                            [options]="DatePickerOptionsStartedOn"
+                            [(ngModel)]="objproductdetail.publicationDate"
+                            #publicationDate
+                            id="publicationDate"
+                            [title]="appConstant.dateFormatTip"
+                            >
+                          </my-date-picker>
+                          @if (formSubmitStatus && showDateFormatError) {
+                            <div
+                              class="text-danger"
+                              >
+                              {{ appConstant.invalidDateMessage }}
+                            </div>
+                          }
+                        </div>
+                      </div>
+
+                      <div class="row mb-3">
+                        <div class="col-sm-12">
+                          <label class="font-weight-bold mb-0"
+                            >Title:<span class="req">*</span></label
+                            >
+                            <textarea
+                              rows="3"
+                              min="1"
+                              placeholder="Title"
+                              id="processedBy"
+                              class="form-control mr-2"
+                              maxlength="255"
+                              #ProcessBy
+                              [(ngModel)]="objproductdetail.titleText"
+                            ></textarea>
+                            @if (
+                              formSubmitStatus && objproductdetail.titleText.trim() == ''
+                              ) {
+                              <div
+                                class="text-danger"
+                                >
+                                *Title {{ appConstant.requiredFieldErrorMsg }}
+                              </div>
+                            }
+                          </div>
+                        </div>
+                        <div class="row mb-3">
+                          <div class="col-sm-12">
+                            <label class="font-weight-bold mb-0"
+                              >Author(s):<span class="req">*</span></label
+                              >
+                              <input
+                                type="text"
+                                min="1"
+                                placeholder="Authors"
+                                id="Authors"
+                                class="form-control mr-2"
+                                maxlength="200"
+                                #Authors
+                                [(ngModel)]="objproductdetail.publicationAuthor.authorName"
+                                />
+                              @if (
+                                formSubmitStatus &&
+                                objproductdetail.publicationAuthor.authorName == ''
+                                ) {
+                                <div
+                                  class="text-danger"
+                                  >
+                                  *Authors {{ appConstant.requiredFieldErrorMsg }}
+                                </div>
+                              }
+                            </div>
+                          </div>
+
+                          <div class="row mb-3">
+                            <div class="col-sm-2">
+                              <label class="font-weight-bold mb-0">Number of Pages:</label>
+                              <input
+                                type="number"
+                                id="Pages"
+                                class="form-control mr-2"
+                                [(ngModel)]="objproductdetail.pageCnt"
+                                />
+                            </div>
+                            <div class="col-sm-2">
+                              <label class="font-weight-bold mb-0">Number of Plates:</label>
+                              <input
+                                type="number"
+                                id="Plates"
+                                class="form-control mr-2"
+                                [(ngModel)]="objproductdetail.plateCnt"
+                                />
+                            </div>
+                            <div class="col-sm-2">
+                              <label class="font-weight-bold mb-0">Number of Figures:</label>
+                              <input
+                                type="number"
+                                id="Cost"
+                                class="form-control mr-2"
+                                [(ngModel)]="objproductdetail.figureCnt"
+                                />
+                            </div>
+                            <div class="col-sm-2">
+                              <label class="font-weight-bold mb-0">Number of Tables:</label>
+                              <input
+                                type="number"
+                                id="Cost"
+                                class="form-control mr-2"
+                                [(ngModel)]="objproductdetail.tableCnt"
+                                />
+                            </div>
+                            <div class="col-sm-2">
+                              <label class="font-weight-bold mb-0">Number of Maps:</label>
+                              <input
+                                type="number"
+                                id="Cost"
+                                class="form-control mr-2"
+                                [(ngModel)]="objproductdetail.mapCnt"
+                                />
+                            </div>
+                          </div>
+
+                          <div class="card w-100">
+                            <div
+                              class="card-header border-0 bg-white cursor-pointer"
+                              id="inclusionsHeader"
+                              data-toggle="collapse"
+                              data-target="#inclusions"
+                              aria-expanded="true"
+                              aria-controls="inclusions"
+                              >
+                              <h6 class="collapse-header collapse-icon">
+                                Inclusions
+                              </h6>
+                            </div>
+                            <span
+                              id="inclusions"
+                              class="collapse show"
+                              aria-labelledby="inclusionsHeader"
+                              >
+                              <div class="card-body pt-0 pb-1">
+                                <div class="row mt-2 ">
+                                  <div class="form-group col-sm-12">
+                                    <label class="font-weight-bold mb-0">Inclusion 1:</label>
+                                    <textarea
+                                      id="Inclusion1"
+                                      class="form-control mr-2"
+                                      [(ngModel)]="objproductdetail.inclusion1"
+                                    ></textarea>
+                                  </div>
+                                </div>
+                                <div class="row mt-2">
+                                  <div class="form-group col-12">
+                                    <label class="font-weight-bold mb-0">Inclusion 2:</label>
+                                    <textarea
+                                      id="Inclusion2"
+                                      class="form-control mr-2"
+                                      [(ngModel)]="objproductdetail.inclusion2"
+                                    ></textarea>
+                                  </div>
+                                </div>
+                                <div class="row mt-2">
+                                  <div class="form-group col-12">
+                                    <label class="font-weight-bold mb-0">Inclusion 3:</label>
+                                    <textarea
+                                      id="Inclusion3"
+                                      class="form-control mr-2"
+                                      [(ngModel)]="objproductdetail.inclusion3"
+                                    ></textarea>
+                                  </div>
+                                </div>
+                                <div class="row mt-2">
+                                  <div class="form-group col-12">
+                                    <label class="font-weight-bold mb-0">Inclusion 4:</label>
+                                    <textarea
+                                      id="Inclusion4"
+                                      class="form-control mr-2"
+                                      [(ngModel)]="objproductdetail.inclusion4"
+                                    ></textarea>
+                                  </div>
+                                </div>
+                                <div class="row mt-2">
+                                  <div class="form-group col-12">
+                                    <label class="font-weight-bold mb-0">Inclusion 5:</label>
+                                    <textarea
+                                      id="Inclusion5"
+                                      class="form-control mr-2"
+                                      [(ngModel)]="objproductdetail.inclusion5"
+                                    ></textarea>
+                                  </div>
+                                </div>
+                                <div class="row mt-2">
+                                  <div class="form-group col-12">
+                                    <label class="font-weight-bold mb-0">Inclusion 6:</label>
+                                    <textarea
+                                      id="Inclusion6"
+                                      class="form-control mr-2"
+                                      [(ngModel)]="objproductdetail.inclusion6"
+                                    ></textarea>
+                                  </div>
+                                </div>
+                              </div>
+                            </span>
+                          </div>
+
+                          <div class="row mt-2">
+                            <div class="form-group col-12">
+                              <label class="font-weight-bold mb-0">Size/Scale Notes:</label>
+                              <textarea
+                                id="SizeScaleNotes"
+                                class="form-control mr-2"
+                                [(ngModel)]="objproductdetail.sizeScaleText"
+                              ></textarea>
+                            </div>
+                          </div>
+                          <div class="row mt-2">
+                            <div class="col-sm-12">
+                              <label class="font-weight-bold mb-0">Additional Notes:</label>
+                              <textarea
+                                id="AdditionalNotes"
+                                class="form-control mr-2"
+                                [(ngModel)]="objproductdetail.publicationNoteText"
+                              ></textarea>
+                            </div>
+                          </div>
+                          <div class="row mt-2">
+                            <div class="form-group col-12">
+                              <label class="font-weight-bold mb-0">Errata:</label>
+                              <textarea
+                                id="ErrataCorrections"
+                                class="form-control mr-2"
+                                [(ngModel)]="objproductdetail.errataText"
+                              ></textarea>
+                            </div>
+                          </div>
+                          <div class="row mt-4">
+                            <div class="col-sm-3">
+                              <label class="font-weight-bold mb-0">Revision Year:</label>
+                              <input
+                                type="number"
+                                id="RevisionYear"
+                                class="form-control mr-2"
+                                [(ngModel)]="objproductdetail.publicationsrevisionYearNbr"
+                                />
+                            </div>
+                            <div class="col-sm-3">
+                              <label class="font-weight-bold mb-0">Cost:</label>
+                              <input
+                                type="number"
+                                id="Cost"
+                                class="form-control mr-2"
+                                [(ngModel)]="objproductdetail.publicationCostAmt"
+                                />
+                            </div>
+                            <div class="col-sm-3 pt-3">
+                              <div
+                                class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                                >
+                                <input
+                                  name="chkoutofprint"
+                                  id="chkoutofprint"
+                                  [(ngModel)]="objproductdetail.outOfPrintInd"
+                                  type="checkbox"
+                                  class="custom-control-input"
+                                  />
+                                <label class="custom-control-label pt-1" for="chkoutofprint"
+                                  >Out Of Print</label
+                                  >
+                                </div>
+                              </div>
+                              <div class="col-sm-3 pt-3">
+                                <div
+                                  class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+                                  >
+                                  <input
+                                    name="chkdigitalpublished"
+                                    id="chkdigitalpublished"
+                                    [(ngModel)]="objproductdetail.digitalPubInd"
+                                    type="checkbox"
+                                    class="custom-control-input"
+                                    />
+                                  <label
+                                    class="custom-control-label pt-1"
+                                    for="chkdigitalpublished"
+                                    >Digital Publication</label
+                                    >
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="row mt-4">
+                                <div class="col-sm-12">
+                                  <label class="font-weight-bold mb-0"
+                                    >Digital Object Identifier (DOI):</label
+                                    >
+                                    <textarea
+                                      class="form-control"
+                                      rows="3"
+                                      [(ngModel)]="objproductdetail.digitalObjectIdentifier"
+                                      >
+                                    </textarea>
+                                  </div>
+                                </div>
+
+                                <div class="row mt-4">
+                                  <div class="col-sm-12">
+                                    <label class="font-weight-bold mb-0">Download URL:</label>
+                                    <input
+                                      type="text"
+                                      class="form-control mr-2"
+                                      id="DownloadURl"
+                                      [(ngModel)]="objproductdetail.downloadUrlText"
+                                      />
+                                  </div>
+                                </div>
+                                <div class="row mt-4">
+                                  <div class="col-sm-12">
+                                    <label class="font-weight-bold mb-0">Alternate URL:</label>
+                                    <input
+                                      type="text"
+                                      id="AlternetURL"
+                                      class="form-control mr-2"
+                                      [(ngModel)]="objproductdetail.alternateUrlText"
+                                      />
+                                  </div>
+                                </div>
+                                <div class="row mt-4">
+                                  <div class="col-sm-12">
+                                    <label class="font-weight-bold mb-0">Viewer URL:</label>
+                                    <input
+                                      type="text"
+                                      id="ViewerURL"
+                                      class="form-control mr-2"
+                                      [(ngModel)]="objproductdetail.viewerUrlText"
+                                      />
+                                  </div>
+                                </div>
+                              </fieldset>
+                            </div>
+
+                            <div class="modal-footer">
+                              @if (!loadInViewOrEdit) {
+                                <button
+                                  type="button"
+                                  class="btn btn-primary"
+                                  appDebounceClick
+                                  (debounceClick)="savedetail()"
+                                  >
+                                  Save
+                                </button>
+                              }
+                              <button
+                                type="button"
+                                class="btn btn-primary"
+                                data-dismiss="modal"
+                                (click)="cancel()"
+                                #btnSampleProcessingclose
+                                aria-label="Close"
+                                >
+                                Cancel
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>

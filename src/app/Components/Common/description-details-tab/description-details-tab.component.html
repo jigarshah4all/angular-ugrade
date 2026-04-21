@@ -1,0 +1,189 @@
+<div class="control-group">
+  <div class="row mt-3">
+    <div class="col-md-12 col-sm-12">
+      <ul class="nav nav-tabs" id="descriptionTab" role="tablist">
+        <li class="nav-item">
+          <a class="nav-link font-weight-bold active" id="sand-tab" data-toggle="tab" href="#sand" role="tab" aria-controls="sand"
+            aria-selected="true">Sand</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link font-weight-bold" id="limestone-tab" data-toggle="tab" href="#limestone" role="tab" aria-controls="limestone"
+            aria-selected="false">Limestone</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link font-weight-bold" id="dolomite-tab" data-toggle="tab" href="#dolomite" role="tab" aria-controls="dolomite"
+            aria-selected="false">Dolomite</a>
+        </li>
+
+      </ul>
+      <div class="tab-content border border-primary" id="wellTabContent">
+        <div class="tab-pane fade show active" id="sand" role="tabpanel" aria-labelledby="sand-tab">
+          <div class="row p-2">
+            <div class="col-md-12 col-sm-12">
+              <div class="row">
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                    Size Mode:
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    <app-dropdown [(ngModel)]="selectedSizeMode"></app-dropdown>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Size Range From:
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <app-dropdown [(ngModel)]="selectedSizeRangeFrom"></app-dropdown>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                    Size Range To:
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    <app-dropdown [(ngModel)]="selectedSizeRangeTo"></app-dropdown>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Sphericity:
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <app-dropdown [(ngModel)]="selectedSphericity"></app-dropdown>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="row pt-2">
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                    Roundness From:
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    <app-dropdown [(ngModel)]="selectedRoundnessFrom"></app-dropdown>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Roundness To:
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <app-dropdown [(ngModel)]="selectedRoundnessTo"></app-dropdown>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="limestone" role="tabpanel" aria-labelledby="limestone-tab">
+          <div class="row p-2">
+            <div class="col-md-12 col-sm-12">
+              <div class="row pt-2 pl-2">
+                <div class="col-md-9 col-sm-12 pl-2">
+                  <app-dual-list-box [(ngModel)]="UserList" [dataList]="emailList"></app-dual-list-box>
+                </div>
+
+                <div class="col-md-3 col-sm-12">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Grains > 0.062mm (%):
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <input class="form-control form-control-sm" type="number" [(ngModel)]="selectedGrains">
+                  </div>
+                </div>
+              </div>
+
+              <div class="row pt-2">
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                    Size Mode:
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    <app-dropdown [(ngModel)]="selectedSizeMode"></app-dropdown>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Size Range From:
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <app-dropdown [(ngModel)]="selectedSizeRangeFrom"></app-dropdown>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Size Range To:
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <app-dropdown [(ngModel)]="selectedSizeRangeTo"></app-dropdown>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="dolomite" role="tabpanel" aria-labelledby="dolomite-tab">
+          <div class="row p-2">
+            <div class="col-md-12 col-sm-12">
+              <div class="row">
+
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                     Alteration:
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <app-dropdown [(ngModel)]="selectedAlteration"></app-dropdown>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                     Crystallinity:
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <app-dropdown [(ngModel)]="selectedCrystallinity"></app-dropdown>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row pt-2">
+
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                    Size Mode:
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    <app-dropdown [(ngModel)]="selectedSizeMode"></app-dropdown>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Size Range From:
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <app-dropdown [(ngModel)]="selectedSizeRangeFrom"></app-dropdown>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-md-12 col-sm-12 font-weight-bold">
+                    Size Range To:
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    <app-dropdown [(ngModel)]="selectedSizeRangeTo"></app-dropdown>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

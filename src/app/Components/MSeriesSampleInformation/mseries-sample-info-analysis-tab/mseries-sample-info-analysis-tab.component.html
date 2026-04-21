@@ -1,0 +1,334 @@
+<fieldset [disabled]="loadInViewOrEdit ? true : null">
+  @if (
+    this.service.inventoryWellData &&
+    this.service.inventoryWellData.analysisTab
+    ) {
+    <div
+      class="container-fluid mb-3"
+      >
+      <!-- *ngIf="inventoryWellData" -->
+      <h4 class="mt-3">
+        Analysis Information
+      </h4>
+      <br />
+      <div class="col-md-12 col-sm-12 p-0">
+        <h5><b>Lithology</b></h5>
+      </div>
+      <div class="row mt-3">
+        <div class="col-sm-12 col-md-12">
+          <div class="row mt-3">
+            <div class="col-md-6 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">
+                Brief Lithologic Description:
+              </div>
+              <div class="col-md-12 col-sm-12">
+                <textarea
+                  cols="30"
+                  rows="3"
+                  class="form-control"
+                [(ngModel)]="
+                  this.service.inventoryWellData.analysisTab.lithologyText
+                "
+                ></textarea>
+              </div>
+              <!-- <div
+              class="col-md-12 col-sm-12 text-danger"
+            *ngIf="
+              formSubmitStatus &&
+              this.service.inventoryWellData.analysisTab.lithologyText == ''
+            "
+              >
+              *Brief Lithologic Description
+              {{ appConstant.requiredFieldErrorMsg }}
+            </div> -->
+          </div>
+          <div class="col-md-6 col-sm-12 p-0">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Index Fossils:
+            </div>
+            <div class="col-md-12 col-sm-12 input-group">
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="
+                  this.service.inventoryWellData.analysisTab
+                    .fossilTypeDisplayString
+                "
+                disabled
+                />
+              <div class="input-group-btn">
+                <button
+                  class="btn btn-secondary btn-sm"
+                  data-toggle="modal"
+                  data-target="#indexFossilListModal"
+                  data-backdrop="static"
+                  data-keyboard="false"
+                  (click)="onFossilModalOpen()"
+                  >
+                  <i class="fa fa-table"></i>
+                </button>
+              </div>
+              <div class="input-group-btn">
+                <button
+                  class="btn btn-light btn-sm"
+                  (click)="onSelectedFossilData([])"
+                  >
+                  <i class="fa fa-close"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col-md-12 col-sm-12">
+              <app-dropdown
+                [optionConfig]="formationCodeConfig"
+                [(ngModel)]="
+                  this.service.inventoryWellData.analysisTab.formationKey
+                "
+                (ngModelChange)="handleFormationSelect()"
+              ></app-dropdown>
+            </div>
+            @if (
+              formSubmitStatus &&
+              formationRequired &&
+              (this.service.inventoryWellData.analysisTab.formationKey == 0 ||
+              this.service.inventoryWellData.analysisTab.formationKey == '')
+              ) {
+              <div
+                class="col-md-12 col-sm-12 text-danger"
+                >
+                *Formation {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+            }
+          </div>
+          <!-- <div class="col-md-3 col-sm-12 p-0">
+          <div class="col-sm-12 col-md-12 font-weight-bold">Code:</div>
+          <div class="col-sm-12 col-md-12 input-group">
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="
+                this.service.inventoryWellData.analysisTab.formationUnitCode
+              "
+              />
+            <div class="input-group-btn">
+              <button
+                class="btn btn-secondary btn-sm"
+                data-toggle="modal"
+                data-target="#formationListModal"
+                data-backdrop="static"
+                data-keyboard="false"
+                >
+                <i class="fa fa-table"></i>
+              </button>
+            </div>
+          </div>
+        </div> -->
+        <div class="col-md-3 col-sm-12 p-0">
+          <div class="col-md-12 col-sm-12 font-weight-bold">
+            Map Code:
+          </div>
+          <div class="col-md-12 col-sm-12">
+            <input
+              type="text"
+              class="form-control"
+                [(ngModel)]="
+                  this.service.inventoryWellData.analysisTab.mapLabelText
+                "
+              readonly="readonly"
+              />
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-3 col-sm-12 p-0">
+          <div class="col-md-12 col-sm-12 font-weight-bold">
+            Lithology Verified By:
+          </div>
+          <div class="col-md-12 col-sm-12">
+            <input
+              type="text"
+              class="form-control"
+                [(ngModel)]="
+                  this.service.inventoryWellData.analysisTab
+                    .lithologyVerifiedByName
+                "
+              />
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-12 p-0">
+          <div class="col-md-12 col-sm-12 font-weight-bold">
+            Lithology Verified on:
+          </div>
+          <div class="col-md-12 col-sm-12">
+            <my-date-picker
+              [options]="DatePickerOptions"
+                [(ngModel)]="
+                  this.service.inventoryWellData.analysisTab
+                    .lithologyVerifiedDate
+                "
+              [title]="appConstant.dateFormatTip"
+            ></my-date-picker>
+          </div>
+        </div>
+      </div>
+      <div class="">
+        <div class="row form-group p-3">
+          <div class="mr-1 pt-2">
+            <b>Sample Analysis:</b>
+          </div>
+          <div
+            class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+            >
+            <input
+              class="custom-control-input"
+              id="WaterQualityData"
+              name="WaterQualityData"
+              type="checkbox"
+                [(ngModel)]="
+                  this.service.inventoryWellData.analysisTab.geochemAnalysisInd
+                "
+              />
+            <input
+              class="custom-control-input"
+              id="WaterQualityData"
+              name="WaterQualityData"
+              type="checkbox"
+                [(ngModel)]="
+                  this.service.inventoryWellData.analysisTab.geochemAnalysisInd
+                "
+              />
+            <label
+              class="custom-control-label mr-1 pt-1"
+              for="WaterQualityData"
+              >Geochemistry Analysis
+            </label>
+          </div>
+          <div
+            class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+            >
+            <input
+              class="custom-control-input"
+              id="WaterLevelData"
+              name="WaterLevelData"
+              type="checkbox"
+                [(ngModel)]="
+                  this.service.inventoryWellData.analysisTab
+                    .grainSizeAnalysisInd
+                "
+              />
+            <label class="custom-control-label mr-1 pt-1" for="WaterLevelData"
+              >Grain Size Analysis</label
+              >
+            </div>
+          </div>
+          <br />
+          <div class="col-md-12 col-sm-12 p-0">
+            <h5><b>Bed Information</b></h5>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Top Depth (ft):
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <input
+                type="text"
+                class="form-control"
+                [NumberOneToNineOnly]
+                [(ngModel)]="
+                  this.service.inventoryWellData.analysisTab.bedTopDepthNbr
+                "
+                />
+            </div>
+            @if (
+              formSubmitStatus &&
+              this.service.inventoryWellData.analysisTab.bedTopDepthNbr !=
+              '' &&
+              this.service.inventoryWellData.analysisTab.bedBottomDepthNbr !=
+              '' &&
+              this.service.inventoryWellData.analysisTab.bedTopDepthNbr >=
+              this.service.inventoryWellData.analysisTab.bedBottomDepthNbr
+              ) {
+              <div
+                class="col-md-12 col-sm-12 text-danger"
+                >
+                *Top depth must be smaller number than bottom depth
+              </div>
+            }
+          </div>
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Bottom Depth (ft):
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <input
+                type="text"
+                class="form-control"
+                [NumberOneToNineOnly]
+                [(ngModel)]="
+                  this.service.inventoryWellData.analysisTab.bedBottomDepthNbr
+                "
+                />
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12">
+            <!-- <div class="col-md-12 col-sm-12 font-weight-bold">
+            Reference Point:
+          </div> -->
+          <app-dropdown
+            [optionConfig]="appConstant.RefPointConfig"
+              [(ngModel)]="
+                this.service.inventoryWellData.analysisTab
+                  .bedDepthReferencePointText
+              "
+          ></app-dropdown>
+          <!-- <input
+          type="text"
+          class="form-control"
+            [(ngModel)]="
+              this.service.inventoryWellData.analysisTab
+                .bedDepthReferencePointText
+            "
+          /> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="clearfix mt-3">
+    <span class="float-right">
+      <button
+        class="btn btn-primary btn-sm"
+        appDebounceClick
+        (debounceClick)="updateAnalysisTab()"
+        [debounceTime]="0"
+        >
+        {{ isNewWell ? 'Add' : 'Update' }}
+      </button>
+      <button
+        class="btn btn-primary btn-sm"
+        (click)="goBack(); location.back()"
+        >
+        Cancel
+      </button>
+    </span>
+  </div>
+</div>
+}
+<app-projects-list-modal
+  (projectDetail)="getProjectDetail($event)"
+></app-projects-list-modal>
+<app-publications-list-modal
+  (publicationDetail)="getPublicationDetail($event)"
+></app-publications-list-modal>
+<app-index-fossil-list-modal
+  (IndexFossilData)="onSelectedFossilData($event)"
+  [selectionData]="service.inventoryWellData.analysisTab.indexFossilKey"
+></app-index-fossil-list-modal>
+<app-formation-list-modal
+  (FormationCodeData)="onSelectedFormationData($event)"
+></app-formation-list-modal>
+</fieldset>

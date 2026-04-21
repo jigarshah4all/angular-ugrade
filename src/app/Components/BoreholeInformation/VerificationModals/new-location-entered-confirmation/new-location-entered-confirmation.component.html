@@ -1,0 +1,24 @@
+<div class="modal bd-example-modal-lg fade" id="newLocationEnteredConfirmModal" tabindex="-1" role="dialog" aria-labelledby="newLocationEnteredConfirmLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="newLocationEnteredConfirmLabel">{{header}}</h5>
+        <button type="button" class="close"  data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- <p>Are you sure you want to delete?</p> -->
+        <p>{{message}}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#verificationDetailModal" data-backdrop="static"
+          data-keyboard="false" data-dismiss="modal" aria-label="Close">Yes</button>
+        <button type="button" class="btn btn-sm  btn-default" data-toggle="modal" data-dismiss="modal" aria-label="Close" data-target="#newLocationOkConfirmModal" data-backdrop="static" data-keyboard="false">No</button>
+      </div>
+    </div>
+  </div>
+</div>
+<app-verification-detail-modal></app-verification-detail-modal>
+<app-ok-confirm-modal [ID]="'newLocation'"  [message]="'Please enter the new location before verifying'"></app-ok-confirm-modal>

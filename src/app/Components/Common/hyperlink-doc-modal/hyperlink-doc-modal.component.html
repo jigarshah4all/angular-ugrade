@@ -1,0 +1,113 @@
+<!--<div class="font-weight-bold col-md-12">Hyperlinked Document: </div>
+<div class="row m-0">
+  <div class="col-md-12 input-group">
+    <input class="form-control mr-2" type="text" [(ngModel)]="archiveDetails.sourceDocumentHyperlinkText">
+    <button class="btn btn-sm p-0 mr-2 bg-transparent" data-toggle="modal" data-target="#archiveDetailhyperlinkCDocModal">
+      <i class="fa fa-folder-open-o fa-2x mt-1" aria-hidden="true"></i>
+    </button>
+  </div>
+</div>-->
+
+<div
+  class="modal bd-example-modal-lg fade"
+  id="archiveDetailhyperlinkCDocModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="hyperlinkCDocModalLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog " role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="hyperlinkCDocModalLabel">
+          Hyperlink Document Form
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          #closeModal
+          (click)="clearField()"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="col-md-12 col-sm-12">
+          <div class="row mt-2">
+            <div class="col-md-12 col-sm-12">
+              <app-dropdown
+                [optionConfig]="FileLocationConfig"
+                [(ngModel)]="fileLocation"
+              ></app-dropdown>
+            </div>
+            @if ( btnSaveClick && !this.fileLocation) {
+              <div class="col-md-12 col-sm-12 text-danger">
+                *File Location {{ appConstant.requiredFieldErrorMsg }}
+              </div>
+            }
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-12 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">Subfolder:<span class="req">*</span></div>
+              <div class="col-md-12 col-sm-12 input-group">
+                <input
+                  class="form-control"
+                  type="text"
+                  [(ngModel)]="subFolder"
+                  />
+              </div>
+              @if ( btnSaveClick && !this.subFolder) {
+                <div class="col-md-12 col-sm-12 text-danger">
+                  *Subfolder {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-12 col-sm-12 p-0">
+              <div class="col-md-12 col-sm-12 font-weight-bold">File Name:<span class="req">*</span></div>
+              <div class="col-md-12 col-sm-12 input-group">
+                <input
+                  class="form-control"
+                  type="text"
+                  [(ngModel)]="fileName"
+                  />
+              </div>
+              @if ( btnSaveClick && !this.fileName) {
+                <div class="col-md-12 col-sm-12 text-danger">
+                  *File Name {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+              <div class="col-md-12 col-sm-12 text-danger pb-2"> {{ message }} </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-between pt-1">
+        <!-- <button class="btn btn-sm btn-primary" (click)="viewFileExist()" type="button">View File
+      </button> -->
+      <div>
+        <button
+          aria-label="Close"
+          class="btn btn-sm btn-primary"
+          (click)="saveRecord()"
+          type="button"
+          >
+          Save
+        </button>
+        <button
+          aria-label="Close"
+          class="btn btn-sm btn-primary"
+          type="button"
+          data-dismiss="modal"
+          (click)="clearField()"
+          >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

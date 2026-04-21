@@ -1,0 +1,288 @@
+<div
+  class="modal fade"
+  id="drillingActivityDetailModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="drillingActivityDetailModalLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="drillingActivityDetailModalLabel">
+          Borehole Drilling Activity Detail
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          (click)="resetData()"
+          #closeAddExpenseModal
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-3 col-sm-12 ">
+            <app-dropdown
+              [optionConfig]="appConstant.DrillActivityConfig"
+              [(ngModel)]="drillActivityDetails.drillActivityKey"
+              (ngModelChange)="drillActivityChange($event)"
+            ></app-dropdown>
+            <div class="col-md-12 mt-1 pl-0">
+              @if (
+                drillActivityDetails.drillActivityKey == '' &&
+                formSubmitStatus
+                ) {
+                <div
+                  class="text-danger"
+                  >
+                  * Activity Type {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Depth From (ft):<span class="req">*</span>
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="drillActivityDetails.startDepthNbr"
+                (ngModelChange)="depthChange()"
+                [appNumberGreterThanZeroWithDecimal]
+                #startDepthNbr="ngModel"
+                />
+            </div>
+            <div class="col-md-12 col-sm-12">
+              @if (
+                drillActivityDetails.startDepthNbr === '' && formSubmitStatus
+                ) {
+                <div
+                  class="text-danger"
+                  >
+                  * Depth From (ft) {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+              @if (startDepthNbr.errors) {
+                <div>
+                  <div [hidden]="!startDepthNbr.errors.pattern">
+                    <p class="text-danger">
+                      {{ appConstant.validation9_3Msg }}
+                    </p>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 p-0">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Depth To (ft):<span class="req">*</span>
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="drillActivityDetails.endDepthNbr"
+                (ngModelChange)="depthChange()"
+                [appNumberGreterThanZeroWithDecimal]
+                #endDepthNbr="ngModel"
+                />
+            </div>
+            <div class="col-md-12 col-sm-12">
+              @if (
+                drillActivityDetails.endDepthNbr === '' && formSubmitStatus
+                ) {
+                <div
+                  class="text-danger"
+                  >
+                  * Depth to (ft) {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+              <!-- <div *ngIf="endDepthNbr.errors">
+              <div [hidden]="!endDepthNbr.errors.pattern">
+                <p class="text-danger">
+                  {{ appConstant.validation9_3Msg }}
+                </p>
+              </div>
+            </div> -->
+            @if (depthError) {
+              <div
+                class="col-md-12 col-sm-12 text-danger p-0"
+                >
+                <span>
+                  {{ depthError }}
+                </span>
+              </div>
+            }
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-12 p-0">
+          <div class="col-md-12 col-sm-12 font-weight-bold">Diameter:</div>
+          <div class="col-md-12 col-sm-12 input-group">
+            <input
+              type="text"
+              class="form-control w-50"
+              [(ngModel)]="drillActivityDetails.drillDiameterNbr"
+              pattern="^[+-]?[0-9]{0,3}(\.[0-9]{0,3})?$"
+              #drillDiameterNbr="ngModel"
+              />
+            <div class="input-group-btn w-50 pl-1">
+              <app-dropdown
+                [optionConfig]="appConstant.DiameterConfig"
+                [(ngModel)]="drillActivityDetails.unitName"
+                >
+              </app-dropdown>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12">
+            @if (drillDiameterNbr.errors) {
+              <div>
+                <div [hidden]="!drillDiameterNbr.errors.pattern">
+                  <p class="text-danger">
+                    {{ appConstant.validation6_3Msg }}
+                  </p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-3 col-sm-12 pt-3">
+          <div
+            class="custom-control custom-checkbox custom-control-inline mr-1 pt-1"
+            >
+            <input
+              name="openHole"
+              id="openHole"
+              type="checkbox"
+              class="custom-control-input"
+              [(ngModel)]="drillActivityDetails.constructionOpenHoleInd"
+              />
+            <label
+              class="custom-control-label pt-1  font-weight-bold"
+              for="openHole"
+              >Open Hole</label
+              >
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 ">
+            <app-dropdown
+              [optionConfig]="DrillMaterialConfig"
+              [(ngModel)]="drillActivityDetails.drillMaterialKey"
+            ></app-dropdown>
+            <!-- <div class="col-md-12 mt-1 pl-0">
+            <div
+              class="text-danger"
+                  *ngIf="
+                    drillActivityDetails.drillMaterialName == '' &&
+                    formSubmitStatus
+                  "
+              >
+              * Material {{ appConstant.requiredFieldErrorMsg }}
+            </div>
+          </div> -->
+        </div>
+        <div class="col-md-3 col-sm-12 ">
+          <app-dropdown
+            [optionConfig]="appConstant.MethodConfig2"
+            [(ngModel)]="drillActivityDetails.drillMethodKey"
+            >
+          </app-dropdown>
+          <!-- <div class="col-md-12 mt-1 pl-0">
+          <div
+            class="text-danger"
+                  *ngIf="
+                    drillActivityDetails.drillMethodKey == '' &&
+                    formSubmitStatus
+                  "
+            >
+            * Method {{ appConstant.requiredFieldErrorMsg }}
+          </div>
+        </div> -->
+      </div>
+      <div class="col-md-3 col-sm-12 p-0">
+        <div class="col-md-12 col-sm-12 font-weight-bold">
+          Date Completed:
+        </div>
+        <div class="col-md-12 col-sm-12">
+          <my-date-picker
+            [options]="DatePickerOptions"
+            [(ngModel)]="drillActivityDetails.completionDate"
+            (inputFieldChanged)="validateOnCompletedDate($event)"
+            [title]="appConstant.dateFormatTip"
+          ></my-date-picker>
+          <!-- <app-my-date-picker [DatePickerOptions]="appConstant.GobalDatePickerConfig" [showInvalidDateMsg]="showInvalidDateMsg"
+          (showInvalidDateMsgChange)="getFlag($event)" (showRequiredDateChange)="getRequiredDateFlag($event)"
+        [isRequired]="formSubmitStatus" [label]="'Date Compeleted'" [selectedDate]="drillActivityDetails.completionDate"></app-my-date-picker> -->
+
+        <div class="col-md-12 col-sm-12 text-danger pl-0">
+          {{ completedDateInvalidDateMsg }}
+        </div>
+      </div>
+      <!-- <div class="col-md-12 col-sm-12">
+      <div
+        class="text-danger"
+                  *ngIf="
+                    drillActivityDetails.completionDate == null &&
+                    formSubmitStatus &&
+                    !completedDateInvalidDateFlag
+                  "
+        >
+        * Date Completed {{ appConstant.requiredFieldErrorMsg }}
+      </div>
+    </div> -->
+  </div>
+</div>
+@if (isDrilledFgsSelected) {
+  <div class="row mt-3">
+    <div class="col-md-12 col-sm-12 ">
+      <app-dropdown
+        [optionConfig]="RigConfig"
+        [(ngModel)]="drillActivityDetails.drillEquipmentKey"
+        >
+      </app-dropdown>
+    </div>
+  </div>
+}
+<div class="row mt-3">
+  <div class="col-md-12 col-sm-12 p-0">
+    <div class="col-md-12 col-sm-12 font-weight-bold">Comments:</div>
+    <div class="col-md-12 col-sm-12">
+      <textarea
+        rows="2"
+        class="form-control"
+        maxlength="4000"
+        [(ngModel)]="drillActivityDetails.commentText"
+      ></textarea>
+    </div>
+  </div>
+</div>
+</div>
+<div class="modal-footer">
+  <button
+    type="button"
+    class="btn btn-sm btn-primary"
+    appDebounceClick
+    (debounceClick)="saveActivitypeDepth()"
+    [debounceTime]="0"
+    >
+    Save
+  </button>
+  <button
+    type="button"
+    class="btn btn-sm btn-primary"
+    (click)="resetData()"
+    data-dismiss="modal"
+    >
+    Cancel
+  </button>
+</div>
+</div>
+</div>
+</div>

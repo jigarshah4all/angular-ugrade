@@ -1,0 +1,702 @@
+<div
+  class="modal bd-example-modal-lg fade"
+  id="{{ Id }}BoreholeProcessingModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="okConfirmLabel"
+  aria-hidden="true"
+  (click)="handleClick($event)"
+  (mousemove)="handleMouseMove($event)"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="okConfirmLabel">
+          Borehole Sample - Delivery Details
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          (click)="formReset()"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <form [formGroup]="bHSamSummMoalForm" novalidate>
+        <div class="modal-body">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="clearfix col-sm-12">
+                <span class="mt-3 float-left" style="font-size: 16px">
+                  <span>Well Name: {{ this.service.wellName }}</span>
+                </span>
+              </div>
+            </div>
+            <div class="row">
+              <div
+                class="col-sm-12"
+                style="
+                  display: flex;
+                  flex-direction: 'row';
+                  align-items: flex-end;
+                  justify-content: space-between;
+                  flex-wrap: wrap;
+                "
+                >
+                <div style="width: 225px">
+                  <label class="font-weight-bold mb-0">Delivered On:</label
+                    ><span style="color: red">*</span>                    
+                    <input
+                      type="date"
+                      class="form-control"
+                      formControlName="sampleReceivedDate"
+                      [max]="today | date:'yyyy-MM-dd'"
+                      (change)="onDeliveredDateChanged($event)"
+                      title="{{ appConstant.dateFormatTip }}"
+                    />
+                    @if (
+                      isSave &&
+                      (this.bHSamSummMoalForm.get('sampleReceivedDate').value ==
+                      '' ||
+                      this.bHSamSummMoalForm.get('sampleReceivedDate')
+                      .value == null)
+                      ) {
+                      <div
+                        class="col-md-12 col-sm-12 text-danger"
+                        >
+                        *Delivered On {{ appConstant.requiredFieldErrorMsg }}
+                        {{ appConstant.isInvalidDate }}
+                      </div>
+                    }
+                  </div>
+
+                  <div style="width: 225px">
+                    <label class="font-weight-bold mb-0"
+                      >Processing Started On:</label
+                      ><span style="color: red">*</span>
+                      <input
+                        type="date"
+                        class="form-control"
+                        formControlName="processBeginDate"
+                        [max]="today | date:'yyyy-MM-dd'"
+                        (change)="onStartDateChanged($event)"
+                        title="{{ appConstant.dateFormatTip }}"
+                      />
+                      @if (
+                        isSave &&
+                        (this.bHSamSummMoalForm.get('processBeginDate').value ==
+                        '' ||
+                        this.bHSamSummMoalForm.get('processBeginDate').value ==
+                        null)
+                        ) {
+                        <div
+                          class="col-md-12 col-sm-12 text-danger"
+                          >
+                          *Processing Started {{ appConstant.requiredFieldErrorMsg }}
+                          {{ appConstant.isInvalidDate }}
+                        </div>
+                      }
+                    </div>
+
+                    <div style="width: 225px">
+                      <label class="font-weight-bold mb-0"
+                        >Processing Finished On:</label>
+                        <input
+                          type="date"
+                          class="form-control"
+                          formControlName="processEndDate"
+                          [min]="minEndDate"
+                          [max]="today | date:'yyyy-MM-dd'"
+                          (change)="onFinishedDateChanged($event)"
+                          title="{{ appConstant.dateFormatTip }}"
+                        />
+                        @if (!this.validateProcessFinishOn) {
+                          <div
+                            class="col-md-12 col-sm-12 text-danger"
+                            >
+                            *Processing Finished On is Invalid
+                          </div>
+                        }
+                      </div>
+                    </div>
+                    <div
+                      class="col-sm-12"
+                style="
+                  display: flex;
+                  flex-direction: 'row';
+                  align-items: flex-end;
+                  justify-content: space-between;
+                  flex-wrap: wrap;
+                "
+                      >
+                      <div style="width: 225px">
+                        <label class="font-weight-bold mb-0"
+                          >Processed By: <span style="color: red">*</span></label
+                          >
+                          <!-- <input
+                          type="text"
+                          class="form-control"
+                          formControlName="processedBy"
+                          style="width: 100%;"
+                          /> -->
+                          <!-- <app-dropdown
+                          [optionConfig]="appConstant.GetgeologistConfig"
+                          formControlName="processedBy"
+                        ></app-dropdown> -->
+                        <input
+                          type="text"
+                          class="form-control"
+                          style="border: 1px #cccccc solid; padding-left: 10px"
+                          name="processedBy"
+                          formControlName="processedBy"
+                          (keydown)="handleAutosuggestKeypress($event, 'processedBy')"
+                          />
+
+                        <div
+                    style="
+                      position: absolute;
+                      display: inline-block;
+                      background-color: white;
+                      z-index: 999;
+                    "
+                          >
+                          @for (item of filteredValues; track item; let i = $index) {
+                            @if (i < MAX_AUTOSUGGEST_RESULTS) {
+                              @if (i == autoSuggestCursorIndex) {
+                                <div
+                          style="
+                            background-color: #007bff;
+                            color: white;
+                            padding: 10px;
+                            border: solid #cccccc 1px;
+                            cursor: pointer;
+                          "
+                                  (click)="setProcessedBy(item, 'processedBy')"
+                                  (mouseover)="handleAutosuggestMouseover($event, i)"
+                                  >
+                                  {{ item }}
+                                </div>
+                              }
+                              @if (i != autoSuggestCursorIndex) {
+                                <div
+                          style="
+                            background-color: white;
+                            color: black;
+                            padding: 10px;
+                            border: solid #cccccc 1px;
+                            cursor: pointer;
+                          "
+                                  (click)="setProcessedBy(item, 'processedBy')"
+                                  (mouseover)="handleAutosuggestMouseover($event, i)"
+                                  >
+                                  {{ item }}
+                                </div>
+                              }
+                            }
+                          }
+                        </div>
+                        @if (
+                          isSave &&
+                          (this.bHSamSummMoalForm.get('processedBy').value == '' ||
+                          this.bHSamSummMoalForm.get('processedBy').value == null)
+                          ) {
+                          <div
+                            class="col-md-12 col-sm-12 text-danger"
+                            >
+                            *Processed By {{ appConstant.requiredFieldErrorMsg }}
+                          </div>
+                        }
+                      </div>
+
+                      <div style="width: 225px">
+                        <app-dropdown
+                          [optionConfig]="appConstant.RecoveryTypeConfig"
+                          formControlName="recoveryTypeKey"
+                          style="width: 100%"
+                        ></app-dropdown>
+                        @if (
+                          isSave &&
+                          this.bHSamSummMoalForm.get('recoveryTypeKey').value == ''
+                          ) {
+                          <div
+                            class="col-md-12 col-sm-12 text-danger"
+                            >
+                            *Recovery Type {{ appConstant.requiredFieldErrorMsg }}
+                          </div>
+                        }
+                      </div>
+
+                      <div style="width: 225px">
+                        <app-dropdown
+                    [optionConfig]="
+                      appConstant.PreProcessingStorageLocationConfig
+                    "
+                          formControlName="roomId"
+                        ></app-dropdown>
+                        @if (
+                          isSave && this.bHSamSummMoalForm.get('roomId').value == ''
+                          ) {
+                          <div
+                            class="col-md-12 col-sm-12 text-danger"
+                            >
+                            *Pre-Processing Storage Location
+                            {{ appConstant.requiredFieldErrorMsg }}
+                          </div>
+                        }
+                      </div>
+                    </div>
+                    <div
+                      class="col-sm-12"
+                style="
+                  display: flex;
+                  flex-direction: 'row';
+                  align-items: flex-start;
+                  justify-content: space-between;
+                  flex-wrap: wrap;
+                  margin-top: 10px;
+                "
+                      >
+                      <div style="width: 225px">
+                        <div
+                          class="custom-control custom-checkbox custom-control-inline pt-3"
+                          >
+                          <input
+                            name="chkForDuplicate"
+                            id="chkForDuplicate"
+                            type="checkbox"
+                            class="custom-control-input"
+                            formControlName="duplicateCheckInd"
+                            style="width: 100%"
+                            (change)="activateField(true)"
+                            />
+                          <label
+                            class="custom-control-label pt-1 font-weight-bold"
+                            for="chkForDuplicate"
+                            >Checked for Duplicates</label
+                            >
+                          </div>
+                        </div>
+
+                        <div style="width: 225px">
+                          <label class="font-weight-bold mb-0">Checked By:</label
+                            >@if (enabledField) {
+                            <span style="color: red">*</span>
+                          }
+                          <input
+                            type="text"
+                            class="form-control"
+                            [disabled]="!enabledField"
+                            formControlName="sampleVerifiedBy"
+                            style="width: 100%"
+                    (keydown)="
+                      handleAutosuggestKeypress($event, 'sampleVerifiedBy')
+                    "
+                            />
+                          <div
+                    style="
+                      position: absolute;
+                      display: inline-block;
+                      background-color: white;
+                      z-index: 999;
+                    "
+                            >
+                            @for (item of filteredValues1; track item; let i = $index) {
+                              @if (i < MAX_AUTOSUGGEST_RESULTS) {
+                                @if (i == autoSuggestCursorIndex) {
+                                  <div
+                          style="
+                            background-color: #007bff;
+                            color: white;
+                            padding: 10px;
+                            border: solid #cccccc 1px;
+                            cursor: pointer;
+                          "
+                                    (click)="setProcessedBy(item, 'sampleVerifiedBy')"
+                                    (mouseover)="handleAutosuggestMouseover($event, i)"
+                                    >
+                                    {{ item }}
+                                  </div>
+                                }
+                                @if (i != autoSuggestCursorIndex) {
+                                  <div
+                          style="
+                            background-color: white;
+                            color: black;
+                            padding: 10px;
+                            border: solid #cccccc 1px;
+                            cursor: pointer;
+                          "
+                                    (click)="setProcessedBy(item, 'sampleVerifiedBy')"
+                                    (mouseover)="handleAutosuggestMouseover($event, i)"
+                                    >
+                                    {{ item }}
+                                  </div>
+                                }
+                              }
+                            }
+                          </div>
+                          @if (
+                            isSave &&
+                            enabledField &&
+                            (this.bHSamSummMoalForm.get('sampleVerifiedBy').value ==
+                            '' ||
+                            this.bHSamSummMoalForm.get('sampleVerifiedBy').value ==
+                            null)
+                            ) {
+                            <div
+                              class="text-danger"
+                              >
+                              *Checked By {{ appConstant.requiredFieldErrorMsg }}
+                            </div>
+                          }
+                        </div>
+
+                        <div style="width: 225px">
+                          <label class="font-weight-bold mb-0">Checked On:</label
+                            >@if (enabledField) {
+                            <span style="color: red">*</span>
+                          }
+                          <input
+                            type="date"
+                            class="form-control"
+                            formControlName="sampleVerifiedDate"
+                            [disabled]="!enabledField"
+                            [max]="today | date:'yyyy-MM-dd'"
+                            (change)="onCheckedDateChanged($event)"
+                            title="{{ appConstant.dateFormatTip }}"
+                          />
+                          @if (
+                            isSave &&
+                            enabledField &&
+                            (this.bHSamSummMoalForm.get('sampleVerifiedDate').value ==
+                            '' ||
+                            this.bHSamSummMoalForm.get('sampleVerifiedDate')
+                            .value == null)
+                            ) {
+                            <div
+                              class="text-danger"
+                              >
+                              *Checked On {{ appConstant.requiredFieldErrorMsg }}
+                            </div>
+                          }
+                        </div>
+                      </div>
+                      <div
+                        class="col-sm-12"
+                style="
+                  display: flex;
+                  flex-direction: 'row';
+                  align-items: flex-end;
+                  justify-content: space-between;
+                  flex-wrap: wrap;
+                  padding-top: 15px;
+                "
+                        >
+                        <div style="width: 225px">
+                          <div
+                            class="custom-control custom-checkbox custom-control-inline"
+                            >
+                            <input
+                              name="chkCompletionReport"
+                              id="chkCompletionReport"
+                              type="checkbox"
+                              class="custom-control-input"
+                              formControlName="completionReportReceiptInd"
+                              style="width: 100%"
+                              />
+                            <label
+                              class="custom-control-label pt-1 font-weight-bold"
+                              for="chkCompletionReport"
+                              >Completion Report</label
+                              >
+                            </div>
+                          </div>
+
+                          <div style="width: 225px">
+                            <div
+                              class="custom-control custom-checkbox custom-control-inline"
+                              >
+                              <input
+                                name="chkAssPackSample"
+                                id="chkAssPackSample"
+                                type="checkbox"
+                                class="custom-control-input"
+                                formControlName="packerSampleReceivedInd"
+                                style="width: 100%"
+                                />
+                              <label
+                                class="custom-control-label pt-1 font-weight-bold"
+                                for="chkAssPackSample"
+                                >Associated Packer Samples</label
+                                >
+                              </div>
+                            </div>
+
+                            <div style="width: 225px">
+                              <div
+                                class="custom-control custom-checkbox custom-control-inline"
+                                >
+                                <input
+                                  name="chkSampleDiscarded"
+                                  id="chkSampleDiscarded"
+                                  type="checkbox"
+                                  class="custom-control-input"
+                                  formControlName="sampleDiscardedInd"
+                                  />
+                                <label
+                                  class="custom-control-label pt-1 font-weight-bold"
+                                  for="chkSampleDiscarded"
+                                  >Samples Discarded</label
+                                  >
+                                </div>
+                              </div>
+                            </div>
+                            <div
+                              class="col-sm-12"
+                style="
+                  display: flex;
+                  flex-direction: 'row';
+                  align-items: flex-end;
+                  justify-content: space-between;
+                  flex-wrap: wrap;
+                  padding-top: 10px;
+                "
+                              >
+                              <div style="width: 225px">
+                                <label class="font-weight-bold mb-0">Depth From (ft):</label
+                                  ><span style="color: red">*</span>
+                                  <input
+                                    type="text"
+                                    [appNumberGreterThanZeroWithDecimal]
+                                    class="form-control"
+                                    formControlName="sampleTopInFeetNbr"
+                                    style="width: 100%"
+                                    />
+                                  @if (
+                                    isSave &&
+                                    (this.bHSamSummMoalForm.get('sampleTopInFeetNbr')
+                                    .value === '' ||
+                                    this.bHSamSummMoalForm.get('sampleTopInFeetNbr')
+                                    .value === null)
+                                    ) {
+                                    <div
+                                      class="col-md-12 col-sm-12 text-danger"
+                                      >
+                                      *Depth From {{ appConstant.requiredFieldErrorMsg }}
+                                    </div>
+                                  }
+                                </div>
+
+                                <div style="width: 225px">
+                                  <label class="font-weight-bold mb-0">Depth To (ft):</label
+                                    ><span style="color: red">*</span>
+                                    <input
+                                      type="text"
+                                      [appNumberGreterThanZeroWithDecimal]
+                                      class="form-control"
+                                      formControlName="bottomFootageNbr"
+                                      style="width: 100%"
+                                      />
+                                    @if (
+                                      bHSamSummMoalForm.errors?.invalidValue ||
+                                      (this.bHSamSummMoalForm.get('sampleTopInFeetNbr')
+                                      .value === 0 &&
+                                      this.bHSamSummMoalForm.get('bottomFootageNbr').value ===
+                                      0) ||
+                                      (isSave &&
+                                      this.bHSamSummMoalForm.get('sampleTopInFeetNbr')
+                                      .value == 0 &&
+                                      this.bHSamSummMoalForm.get('bottomFootageNbr').value ==
+                                      0)
+                                      ) {
+                                      <div
+                                        class="col-md-12 col-sm-12 text-danger"
+                                        >
+                                        Depth To should be greater than Depth From
+                                      </div>
+                                    }
+                                    @if (
+                                      isSave &&
+                                      (this.bHSamSummMoalForm.get('bottomFootageNbr').value ===
+                                      '' ||
+                                      this.bHSamSummMoalForm.get('bottomFootageNbr').value ===
+                                      null)
+                                      ) {
+                                      <div
+                                        class="col-md-12 col-sm-12 text-danger"
+                                        >
+                                        *Depth To {{ appConstant.requiredFieldErrorMsg }}
+                                      </div>
+                                    }
+                                  </div>
+
+                                  <div style="width: 225px">
+                                    <label class="font-weight-bold mb-0">Num of Samples:</label>
+                                    @if (
+                                      this.bHSamSummMoalForm.get('recoveryTypeKey').value ==
+                                      'CUT' ||
+                                      this.bHSamSummMoalForm.get('recoveryTypeKey').value ==
+                                      'CHP'
+                                      ) {
+                                      <span
+                                        style="color: red"
+                                        >*</span
+                                        >
+                                      }
+                                      <input
+                                        type="text"
+                                        class="form-control"
+                                        formControlName="sampleCnt"
+                                        [NumberZeroToNineOnly]
+                                        style="width: 100%"
+                                        />
+                                      @if (
+                                        isSave &&
+                                        (this.bHSamSummMoalForm.get('sampleCnt').value == '' ||
+                                        this.bHSamSummMoalForm.get('sampleCnt').value ==
+                                        undefined) &&
+                                        (this.bHSamSummMoalForm.get('recoveryTypeKey').value ==
+                                        'CUT' ||
+                                        this.bHSamSummMoalForm.get('recoveryTypeKey').value ==
+                                        'CHP')
+                                        ) {
+                                        <div
+                                          class="col-md-12 col-sm-12 text-danger"
+                                          >
+                                          *Num of Samples {{ appConstant.requiredFieldErrorMsg }}
+                                        </div>
+                                      }
+                                    </div>
+                                  </div>
+
+                                  <div
+                                    class="col-sm-12"
+                style="
+                  display: flex;
+                  flex-direction: 'row';
+                  align-items: flex-end;
+                  justify-content: space-between;
+                  flex-wrap: wrap;
+                  padding-top: 10px;
+                "
+                                    >
+                                    <div style="width: 225px">
+                                      <label class="font-weight-bold mb-0"
+                                        >Average Sampling Interval (ft):</label
+                                        >
+                                        <input
+                                          type="text"
+                                          [NumberOneToNineOnly]
+                                          class="form-control"
+                                          formControlName="averageIntervalNbr"
+                                          style="width: 100%"
+                                          />
+                                      </div>
+
+                                      <div style="width: 225px">
+                                        <label class="font-weight-bold mb-0"
+                                          >Missing Intervals (list below):</label
+                                          >
+                                          <input
+                                            type="text"
+                                            class="form-control"
+                                            formControlName="missingIntervalText"
+                                            />
+                                        </div>
+
+                                        <div style="width: 225px">
+                                          <div
+                                            class="custom-control custom-checkbox custom-control-inline mr-1 pt-2"
+                                            >
+                                            <input
+                                              name="chkIntervalMissed"
+                                              id="chkIntervalMissed"
+                                              formControlName="missingIntervalInd"
+                                              type="checkbox"
+                                              class="custom-control-input"
+                                              />
+                                            <label
+                                              class="custom-control-label pt-1 font-weight-bold"
+                                              for="chkIntervalMissed"
+                                              >Intervals Missing</label
+                                              >
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <div
+                                          class="col-sm-12"
+                style="
+                  display: flex;
+                  flex-direction: 'row';
+                  align-items: flex-end;
+                  justify-content: space-between;
+                  flex-wrap: wrap;
+                  padding-top: 10px;
+                "
+                                          >
+                                          <div style="width: 100%">
+                                            <label class="font-weight-bold mb-0">Sample Comments</label>
+                                            <textarea
+                                              type="text"
+                                              class="form-control"
+                                              formControlName="sampleCommentText"
+                                              rows="4"
+                                              >
+                                            </textarea>
+                                          </div>
+                                        </div>
+
+                                        <div
+                                          class="col-sm-12"
+                style="
+                  display: flex;
+                  flex-direction: 'row';
+                  align-items: flex-end;
+                  justify-content: space-between;
+                  flex-wrap: wrap;
+                  padding-top: 10px;
+                "
+                                          >
+                                          <div style="width: 100%">
+                                            <label class="font-weight-bold mb-0">Comments</label>
+                                            <textarea
+                                              type="text"
+                                              class="form-control"
+                                              formControlName="commentText"
+                                              rows="4"
+                                            ></textarea>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <div class="modal-footer">
+                                    <button
+                                      type="button"
+                                      class="btn btn-primary"
+                                      aria-label="Close"
+                                      appDebounceClick
+                                      (debounceClick)="saveBoreHoleProcessing()"
+                                      [debounceTime]="0"
+                                      >
+                                      Save
+                                    </button>
+                                    <button
+                                      type="button"
+                                      class="btn btn-primary"
+                                      data-dismiss="modal"
+                                      aria-label="Close"
+                                      (click)="formReset()"
+                                      #closeModal
+                                      >
+                                      Cancel
+                                    </button>
+                                  </div>
+                                </form>
+                              </div>
+                            </div>
+                          </div>

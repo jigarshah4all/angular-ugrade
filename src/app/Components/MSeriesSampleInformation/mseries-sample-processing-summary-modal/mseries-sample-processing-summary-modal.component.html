@@ -1,0 +1,390 @@
+<div
+  class="modal fade sample"
+  id="MseriesSampleDetailModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="GeverificationDetailModalLabel"
+  aria-hidden="true"
+  (click)="handleClick($event)"
+  (mousemove)="handleMouseMove($event)"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="GeverificationDetailModalLabel">
+          M Series Sample - Delivery Details
+        </h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+          #closeAddExpenseModal
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row ">
+          <div class="col-md-12 col-sm-12">
+            <div class="row pt-2">
+              <div class="col-md-12 col-sm-12">
+                <div class="row">
+                  <div class="col-md-12 col-sm-12 p-0 float-right">
+                    <!--<div class="col-sm-12 col-md-12 font-weight-bold">MSeries Range: M-1 to M-4 <span *ngIf="!iMseriesSampleProcessingSummaryModel.SampleIdFromText">(M-{{iMseriesSampleProcessingSummaryModel.SampleIdFromText}} to M-{{iMseriesSampleProcessingSummaryModel.SampleIdToText}} )</span> </div>-->
+                    @if (
+                      iMseriesSampleProcessingSummaryModel.SampleIdFromText !=
+                      null
+                      ) {
+                      <div
+                        class="col-sm-12 col-md-12 font-weight-bold"
+                        >
+                        M Series Range: M-{{
+                        iMseriesSampleProcessingSummaryModel.SampleIdFromText
+                        }}
+                        to M-{{
+                        iMseriesSampleProcessingSummaryModel.SampleIdToText
+                        }}
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- <div class="row pt-2">
+            <div class="col-md-12 col-sm-12">
+              <div class="row">
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Sample ID From:
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <input
+                      class="form-control form-control-sm"
+                      type="text"
+                      name="SampleIdFromText"
+                        [(ngModel)]="
+                          iMseriesSampleProcessingSummaryModel.SampleIdFromText
+                        "
+                      />
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Sample ID To:
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <input
+                      class="form-control form-control-sm"
+                      type="text"
+                      name="SampleIdToText"
+                        [(ngModel)]="
+                          iMseriesSampleProcessingSummaryModel.SampleIdToText
+                        "
+                      />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div> -->
+
+          <div class="row pt-4">
+            <div class="col-md-12 col-sm-12">
+              <div class="row">
+                <div class="col-md-3 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Delivered On:<span class="req">*</span>
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <my-date-picker
+                      [options]="appConstant.GobalDatePickerConfig"
+                      name="DeliveredOnText"
+                        [(ngModel)]="
+                          iMseriesSampleProcessingSummaryModel.DeliveredOnText
+                        "
+                      [title]="appConstant.dateFormatTip"
+                    ></my-date-picker>
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    @if (
+                      iMseriesSampleProcessingSummaryModel.DeliveredOnText ==
+                      null && formSubmitStatus
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        * Delivered On {{ appConstant.requiredFieldErrorMsg }}
+                        {{ appConstant.isInvalidDate }}
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-md-5 col-sm-12 p-0">
+                  <!--<div class="col-sm-12 col-md-12 font-weight-bold">Pre-Processing Storage Location:<span class="req">*</span></div>-->
+                  <div class="col-sm-12 col-md-12">
+                    <app-dropdown
+                        [optionConfig]="
+                          appConstant.PreProcessingStorageLocationConfig
+                        "
+                        [(ngModel)]="
+                          iMseriesSampleProcessingSummaryModel.PreProcessingStorageLocationText
+                        "
+                    ></app-dropdown>
+                    <!--<input class="form-control form-control-sm" type="text" name="PreProcessingStorageLocationText" [(ngModel)]="iMseriesSampleProcessingSummaryModel.PreProcessingStorageLocationText">-->
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    @if (
+                      !iMseriesSampleProcessingSummaryModel.PreProcessingStorageLocationText &&
+                      formSubmitStatus
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        * Pre-Processing Storage Location
+                        {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 strong-label pt-0 pb-1">
+                  <div
+                    class="custom-control custom-checkbox mt-2 mr-2 pt-1"
+                    style="position: absolute;bottom: 5px;right: 0;"
+                    >
+                    <input
+                      id="SampleDiscardedId"
+                      type="checkbox"
+                      (change)="onChangeGetValue()"
+                      name="SampleDiscardedCheck"
+                        [(ngModel)]="
+                          iMseriesSampleProcessingSummaryModel.SampleDiscardedCheck
+                        "
+                      />
+                    <label
+                      for="SampleDiscardedId"
+                      class="pt-1 font-weight-bold"
+                      >Sample Discarded</label
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row pt-4">
+              <div class="col-md-12 col-sm-12">
+                <div class="row">
+                  <div class="col-md-3 col-sm-12 p-0">
+                    <div class="col-sm-12 col-md-12 font-weight-bold">
+                      Processed By:<span class="req">*</span>
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                      <!-- <input
+                      class="form-control form-control-sm"
+                      type="text"
+                      name="ProcessedBy"
+                        [(ngModel)]="
+                          iMseriesSampleProcessingSummaryModel.ProcessedBy
+                        "
+                      /> -->
+                      <!-- <app-dropdown
+                      [optionConfig]="appConstant.GetgeologistConfig"
+                        [(ngModel)]="
+                          iMseriesSampleProcessingSummaryModel.ProcessedBy
+                        "
+                    ></app-dropdown> -->
+                    <input
+                      type="text"
+                      class="form-control"
+                      style="border: 1px #cccccc solid; padding-left: 10px;"
+                      name="processedBy"
+                        [(ngModel)]="
+                          iMseriesSampleProcessingSummaryModel.ProcessedBy
+                        "
+                        (ngModelChange)="
+                          filterValues(
+                            iMseriesSampleProcessingSummaryModel.ProcessedBy
+                          )
+                        "
+                      (keydown)="handleAutosuggestKeypress($event)"
+                      />
+
+                    <div
+                      style="position: absolute; display: inline-block; background-color: white; z-index: 999;"
+                      >
+                      @for (item of filteredValues; track item; let i = $index) {
+                        @if (i < MAX_AUTOSUGGEST_RESULTS) {
+                          @if (i == autoSuggestCursorIndex) {
+                            <div
+                              style="background-color: #007bff; color: white; padding: 10px; border: solid #cccccc 1px; cursor: pointer"
+                              (click)="setProcessedBy(item)"
+                              (mouseover)="
+                                handleAutosuggestMouseover($event, i)
+                              "
+                              >
+                              {{ item }}
+                            </div>
+                          }
+                          @if (i != autoSuggestCursorIndex) {
+                            <div
+                              style="background-color: white; color: black; padding: 10px; border: solid #cccccc 1px; cursor: pointer"
+                              (click)="setProcessedBy(item)"
+                              (mouseover)="
+                                handleAutosuggestMouseover($event, i)
+                              "
+                              >
+                              {{ item }}
+                            </div>
+                          }
+                        }
+                      }
+                    </div>
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    @if (
+                      iMseriesSampleProcessingSummaryModel.ProcessedBy ==
+                      null && formSubmitStatus
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        * Processed By {{ appConstant.requiredFieldErrorMsg }}
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-md-4 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Processing Started On:<span class="req">*</span>
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <my-date-picker
+                      [options]="appConstant.GobalDatePickerConfig"
+                        [(ngModel)]="
+                          iMseriesSampleProcessingSummaryModel.ProcessingStartedOn
+                        "
+                      [title]="appConstant.dateFormatTip"
+                    ></my-date-picker>
+                  </div>
+                  <div class="col-md-12 col-sm-12">
+                    @if (
+                      !iMseriesSampleProcessingSummaryModel.ProcessingStartedOn &&
+                      formSubmitStatus
+                      ) {
+                      <div
+                        class="text-danger"
+                        >
+                        * Processing Started On
+                        {{ appConstant.requiredFieldErrorMsg }}
+                        {{ appConstant.isInvalidDate }}
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-md-4 col-sm-12 p-0">
+                  <div class="col-sm-12 col-md-12 font-weight-bold">
+                    Processing Finished On:
+                  </div>
+                  <div class="col-sm-12 col-md-12">
+                    <my-date-picker
+                      [options]="appConstant.GobalDatePickerConfig"
+                        [(ngModel)]="
+                          iMseriesSampleProcessingSummaryModel.ProcessingFinishedOn
+                        "
+                      (inputFieldChanged)="onInputFieldChanged($event)"
+                      [title]="appConstant.dateFormatTip"
+                    ></my-date-picker>
+                  </div>
+                  @if (!this.validateProcessFinishOn) {
+                    <div
+                      class="col-md-12 col-sm-12 text-danger"
+                      >
+                      *Processing Finished On is Invalid
+                    </div>
+                  }
+                  <!-- <div class="col-md-12 col-sm-12">
+                  <div
+                    class="text-danger"
+                        *ngIf="
+                          iMseriesSampleProcessingSummaryModel.ProcessingFinishedOn ==
+                            null && formSubmitStatus
+                        "
+                    >
+                    * Processing Finished On
+                    {{ appConstant.requiredFieldErrorMsg }}
+                  </div>
+                </div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row pt-4">
+          <div class="col-md-12 col-sm-12">
+            <div class="row">
+              <div class="col-md-12 col-sm-12 p-0">
+                <div class="col-sm-12 col-md-12 font-weight-bold">
+                  Sample Comments:
+                </div>
+                <div class="col-sm-12 col-md-12">
+                  <textarea
+                    class="form-control form-control-sm"
+                    rows="2"
+                    name="SampleComments"
+                        [(ngModel)]="
+                          iMseriesSampleProcessingSummaryModel.SampleComments
+                        "
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row pt-4">
+          <div class="col-md-12 col-sm-12">
+            <div class="row">
+              <div class="col-md-12 col-sm-12 p-0">
+                <div class="col-sm-12 col-md-12 font-weight-bold">
+                  Comments:
+                </div>
+                <div class="col-sm-12 col-md-12">
+                  <textarea
+                    class="form-control form-control-sm"
+                    rows="2"
+                    name="Comments"
+                        [(ngModel)]="
+                          iMseriesSampleProcessingSummaryModel.Comments
+                        "
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button
+      type="button"
+      class="btn btn-sm btn-primary"
+      appDebounceClick
+      (debounceClick)="saveMSeriesSampleDeliveryDetail()"
+      [debounceTime]="0"
+      >
+      Save
+    </button>
+    <button
+      type="button"
+      class="btn btn-sm btn-primary"
+      data-dismiss="modal"
+      (click)="resetData()"
+      >
+      Cancel
+    </button>
+  </div>
+</div>
+</div>
+</div>

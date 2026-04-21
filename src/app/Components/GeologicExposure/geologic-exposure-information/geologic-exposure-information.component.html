@@ -1,0 +1,253 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12 col-sm-12 p-0">
+      <div class="card">
+        <div class="card-body">
+          <fieldset class="scheduler-border">
+            @if (
+              this.service.geologicExposureData != null &&
+              this.service.geologicExposureData.generalTab.exposureNbr != ''
+              ) {
+              <legend
+                class="scheduler-border font-weight-bold"
+                >
+                Geologic Exposure ID:
+                {{
+                this.service.geologicExposureData != null
+                ? this.service.geologicExposureData.generalTab.exposureNbr
+                : ''
+                }}
+              </legend>
+            }
+            @if (
+              this.service.geologicExposureData != null &&
+              this.service.geologicExposureData.generalTab.exposureNbr == ''
+              ) {
+              <legend
+                class="scheduler-border font-weight-bold"
+                >
+                Geologic Exposure ID:
+                {{
+                this.service.geologicExposureData != null
+                ? this.service.geologicExposureData.generalTab.exposureNbr
+                : ''
+                }}
+              </legend>
+            }
+            <div class="control-group">
+              @if (generalTabError?.length > 0) {
+                <div
+                  class="validation-summary text-danger"
+                  >
+                  <p>General Tab:</p>
+                  <ul>
+                    @for (error of generalTabError; track error) {
+                      <li>{{ error }}</li>
+                    }
+                  </ul>
+                </div>
+              }
+              @if (locationTabError?.length > 0) {
+                <div
+                  class="validation-summary text-danger"
+                  >
+                  <p>Location Tab:</p>
+                  <ul>
+                    @for (error of locationTabError; track error) {
+                      <li>{{ error }}</li>
+                    }
+                  </ul>
+                </div>
+              }
+              <div class="clearfix mt-3">
+                @if (
+                  parseInt(
+                  this.service.geologicExposureData.geologicExposIndexKey
+                  ) > 0
+                  ) {
+                  <span
+                    class="float-left mt-2"
+                    >
+                    <b>Initial Data Entry By: </b>
+                    <i>
+                      {{
+                      this.service.geologicExposureData != null
+                      ? this.service.geologicExposureData.createUserName
+                      : ''
+                      }}
+                    </i>
+                    <b>On: </b>
+                    <i>
+                      {{
+                      this.service.geologicExposureData != null
+                      ? this.service.geologicExposureData.createTs + ' EST'
+                      : ''
+                      }}
+                    </i>
+                    <br />
+                    <b>Last Modified By: </b>
+                    <i>
+                      {{
+                      this.service.geologicExposureData != null
+                      ? this.service.geologicExposureData.modifyUserName
+                      : ''
+                      }}
+                    </i>
+                    <b>On: </b>
+                    <i>
+                      {{
+                      geologicExposureData != null
+                      ? this.service.geologicExposureData.modifyTs + ' EST'
+                      : ''
+                      }}
+                    </i>
+                  </span>
+                }
+                <button
+                  class="btn btn-primary btn-sm float-right"
+                  (click)="location.back()"
+                  *disableControl="
+                    UserRoleEnum.GeologicExposureGeneralTabVerificationTabVerificationDetailsTab
+                  "
+                  >
+                  Back
+                </button>
+              </div>
+              <div class="row">
+                <div class="col-sm-12 col-md-12">&nbsp;</div>
+              </div>
+              <div class="row">
+                <div class="col-sm-12 col-md-12">
+                  <ul class="nav nav-tabs" id="BHInfoTab" role="tablist">
+                    <!-- <ng-container
+                      *ngIf="
+                        roles.indexOf('Repository Manager') == -1 &&
+                        roles.indexOf('Data Entry') == -1
+                      "
+                    > -->
+                    <ng-container>
+                      <li
+                        class="nav-item"
+                        *disableControl="
+                          UserRoleEnum.GeologicExposureGeneralTabVerificationTabVerificationDetailsTab
+                        "
+                        >
+                        <a
+                          class="nav-link font-weight-bold active"
+                          id="general-tab"
+                          data-toggle="tab"
+                          href="#general"
+                          role="tab"
+                          aria-controls="general"
+                          aria-selected="true"
+                          >General</a
+                          >
+                        </li>
+                      </ng-container>
+                      <li
+                        class="nav-item"
+                        *disableControl="UserRoleEnum.GeologicExposureLocationTab"
+                        >
+                        <a
+                          class="nav-link font-weight-bold"
+                          id="location-tab"
+                          data-toggle="tab"
+                          href="#location"
+                          role="tab"
+                          aria-controls="location"
+                          aria-selected="true"
+                          >Location</a
+                          >
+                        </li>
+                        <!-- <ng-container
+                      *ngIf="
+                        parseInt(geologicExposIndexKey) > 0 &&
+                        roles.indexOf('Repository Manager') == -1 &&
+                        roles.indexOf('Data Entry') == -1
+                      "
+                        > -->
+                        @if (geologicExposIndexKey) {
+                          <li
+                            class="nav-item"
+                        *disableControl="
+                          UserRoleEnum.GeologicExposureGeneralTabVerificationTabVerificationDetailsTab
+                        "
+                            >
+                            <a
+                              class="nav-link font-weight-bold"
+                              id="analysis-tab"
+                              data-toggle="tab"
+                              href="#analysis"
+                              role="tab"
+                              aria-controls="verification"
+                              aria-selected="true"
+                              >Verification</a
+                              >
+                            </li>
+                          }
+                        </ul>
+                        <!-- new branch -->
+                        @if (this.service.geologicExposureData) {
+                          <div
+                            class="tab-content border border-primary"
+                            id="wellTabContent"
+                            >
+                            <div
+                              class="tab-pane fade show active "
+                              id="general"
+                              role="tabpanel"
+                              aria-labelledby="general-tab"
+                      *disableControl="
+                        UserRoleEnum.GeologicExposureGeneralTabVerificationTabVerificationDetailsTab
+                      "
+                              >
+                              <app-geologic-exposure-general-tab
+                        [geologicExposureData]="
+                          this.service.geologicExposureData
+                        "
+                                (messageEvent)="receiveMessage($event)"
+                              ></app-geologic-exposure-general-tab>
+                            </div>
+                            <div
+                              class="tab-pane fade"
+                              id="location"
+                              role="tabpanel"
+                              aria-labelledby="location-tab"
+                              *disableControl="UserRoleEnum.GeologicExposureLocationTab"
+                              >
+                              <app-geologic-exposure-location-tab
+                        [geologicExposureData]="
+                          this.service.geologicExposureData
+                        "
+                                [data]=""
+                                (messageEvent)="receiveMessage($event)"
+                              ></app-geologic-exposure-location-tab>
+                            </div>
+                            @if (geologicExposIndexKey > 0) {
+                              <div
+                                class="tab-pane fade"
+                                id="analysis"
+                                role="tabpanel"
+                                aria-labelledby="analysis-tab"
+                        *disableControl="
+                          UserRoleEnum.GeologicExposureGeneralTabVerificationTabVerificationDetailsTab
+                        "
+                                >
+                                <app-geologic-exposure-verification-tab
+                          (verificationDataSubmittedForward)="
+                            fetchGeologicExposureDetail()
+                          "
+                                ></app-geologic-exposure-verification-tab>
+                              </div>
+                            }
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>

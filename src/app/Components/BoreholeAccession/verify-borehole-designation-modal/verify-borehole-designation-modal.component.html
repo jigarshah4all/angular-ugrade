@@ -1,0 +1,171 @@
+<div
+  class="modal bd-example-modal-lg fade"
+  id="{{ Id }}VerifyDesignationModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="VerifyDesignationLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="VerifyDesignationLabel">
+          {{ header }}
+        </h5>
+        <button
+          type="button"
+          #btnClose
+          class="close"
+          (click)="cancelModal()"
+          data-dismiss="modal"
+          aria-label="Close"
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <!-- <form [formGroup]="verifyForm" novalidate class="form" style="z-index: 999;"> -->
+      <div class="modal-body">
+        <p>{{ message }}<span class="text-danger">*</span></p>
+        {{ verifyOption }}
+        <div class="row m-1 text-center">
+          <div class="custom-control custom-radio mr-1 pt-1">
+            <!-- <input
+            id="Yes"
+            type="radio"
+            [value]="'yes'"
+            [checked]="verifyForm.get('verifyOption').value == 'yes' ? true : false"
+            class="custom-control-input"
+            formControlName="verifyOption"
+            (click)="changeValue('yes')"
+            style="z-index: 1000;"
+            /> -->
+            <input
+              id="Yes"
+              type="radio"
+              value="yes"
+              [(ngModel)]="value"
+              />
+            <label>Yes</label>
+            <!-- <label class="custom-control-label" for="Yes" style="border: 1px solid blue;">Yes</label> -->
+          </div>
+          <div class="custom-control custom-radio mr-1 pt-1">
+            <!-- <input
+            id="No"
+            type="radio"
+            [value]="'no'"
+            [checked]="verifyForm.get('verifyOption').value == 'no' ? true : false"
+            class="custom-control-input"
+            formControlName="verifyOption"
+            (click)="changeValue('no')"
+            style="z-index: 1000;"
+            /> -->
+            <input
+              id="No"
+              type="radio"
+              value="no"
+              checked
+              [(ngModel)]="value"
+              />
+            <label>No</label>
+            <!-- <label class="custom-control-label" for="No" style="border: 1px solid purple;">No</label> -->
+          </div>
+        </div>
+
+        @if (value == 'yes') {
+          <div
+            class="mt-3"
+            style="z-index: 1001;"
+            >
+            {{ txtBoxMessage }}
+            <span class="text-danger">*</span>
+            <input
+              class="form-control mb-0"
+              type="text"
+              required
+              [(ngModel)]="txtWellNo"
+              />
+            @if (wellDoesntExist) {
+              <span class="error text-danger"
+                >Well doesn't exist</span
+                >
+              }
+              @if (
+                !wellDoesntExist
+                ) {
+                <span
+                  class="error text-danger"
+                  >* Enter Well Designation</span
+                  >
+                }
+                @if (txtWellNo &&
+                  (!txtWellNo.toUpperCase()
+                  .includes('W-') &&
+                  !txtWellNo.toUpperCase()
+                  .includes('WGI-') &&
+                  !wellDoesntExist) ||
+                  invalidateNo
+                  ) {
+                  <span
+                    class="error text-danger"
+                    >Well No Invalid</span
+                    >
+                  }
+                </div>
+              }
+            </div>
+            <div class="modal-footer">
+              @if (
+                this.Id == 'GPLIndexProcessing' &&
+                value == 'no'
+                ) {
+                <span
+                  class="error text-danger font-weight-bold"
+                  >Well Designation is required.If you do not know the Well
+                  Designation,Please cancel and locate the desired well using the
+                  filters and searches.</span
+                  >
+                }
+                <button
+                  type="button"
+                  class="btn btn-default"
+                  (click)="cancelModal()"
+                  data-dismiss="modal"
+                  aria-label="Close"
+                  >
+                  Cancel
+                </button>
+                <button
+                  class="btn btn-primary"
+                  (click)="navigateToPage()"
+                  data-backdrop="static"
+                  data-keyboard="false"
+                  data-toggle="modal"
+                  >
+                  Next
+                </button>
+
+                @if (showGPLPopup) {
+                  <button
+                    class="btn btn-primary"
+                    id="btnaddGPL"
+                    data-backdrop="static"
+                    data-keyboard="false"
+                    data-target="#addGPLModalGPL"
+                    data-toggle="modal"
+                    >
+                    Add GPL
+                  </button>
+                }
+
+              </div>
+            <!-- </form> -->
+          </div>
+        </div>
+      </div>
+
+      <app-gpls-modal
+        [ID]="'addGPLModal'"
+        [wellNumber]="wellNumberData"
+        [header]="'Add GPL'"
+        [modalData]="modalData"
+      ></app-gpls-modal>

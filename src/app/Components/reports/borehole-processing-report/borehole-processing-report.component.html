@@ -1,0 +1,81 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12 col-sm-12 p-0">
+      <div class="card">
+        <div class="card-body">
+          <fieldset class="scheduler-border">
+            <legend class="scheduler-border font-weight-bold">
+              Borehole Sample Processing Report
+            </legend>
+            <div class="control-group">
+              <div class="row">
+                <div class="col-md-12 col-sm-12">
+                  <div class="row">
+                    @if (documentlist) {
+                      <div class="table-responsive">
+                        <table class="table table-striped table-bordered">
+                          <thead>
+                            <tr>
+                              <th class="table-th ">Delivery Date</th>
+                              <th class="table-th">Co</th>
+                              <th class="table-th">Well Name</th>
+                              <th class="table-th ">Recovery Type</th>
+                              <th class="table-th">Storage Location</th>
+                              <th class="table-th">Processed By</th>
+                              <th class="table-th">Start Date</th>
+                              <th class="table-th ">End Date</th>
+                              <th class="table-th ">Process Time</th>
+                              <th class="table-th ">W Num</th>
+                              <th class="table-th ">Dup Check</th>
+                              <th class="table-th ">Packer Sample</th>
+                              <th class="table-th ">
+                                <h5><i class="fa fa-trash"></i></h5>
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            @for (
+                              objdocumentlist of documentlist.contents
+                              ; track
+                              objdocumentlist) {
+                              <tr
+                                >
+                                <td>{{ objdocumentlist.delivery }}</td>
+                                <td></td>
+                                <td>{{ objdocumentlist.wellName }}</td>
+                                <td>{{ objdocumentlist.recoveryType }}</td>
+                                <td></td>
+                                <td></td>
+                                <td>{{ objdocumentlist.startDate }}</td>
+                                <td>{{ objdocumentlist.endDate }}</td>
+                                <td>{{ objdocumentlist.processTime }}</td>
+                                <td></td>
+                                <td>{{ objdocumentlist.duplicateCheck }}</td>
+                                <td>{{ objdocumentlist.packer }}</td>
+                                <td></td>
+                              </tr>
+                            }
+                          </tbody>
+                        </table>
+                        <pagination
+                          [totalItems]="totalItems"
+                          pageBtnClass="btn btn-link"
+                          [itemsPerPage]="appConstant.recordsPerPage"
+                          [(ngModel)]="currentPage"
+                          (pageChanged)="pageChanged($event)"
+                          [maxSize]="10"
+                          [boundaryLinks]="true"
+                          previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+                        ></pagination>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

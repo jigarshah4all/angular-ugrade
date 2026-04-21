@@ -1,0 +1,107 @@
+<div class="card ml-3 mr-3 mb-3">
+  <div class="card-body">
+    <fieldset class="scheduler-border">
+      <legend class="scheduler-border font-weight-bold">
+        County MIA Reports
+      </legend>
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12  ml-2">
+        <p>Florida Wells</p>
+      </div>
+      <div class="row mb-3 ml-1">
+        <div class="col-lg-4">
+          <table>
+            <tr>
+              <td>
+                Total Indexed Wells : {{ reportDetails.TotalIndexedWell }}
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Total Verified Wells : {{ reportDetails.TotalVerifiedWell }}
+              </td>
+            </tr>
+            <tr>
+              <td>Total wgi Wells : {{ reportDetails.TotWgiWell }}</td>
+            </tr>
+            <tr>
+              <td>Out of State Wells : {{ reportDetails.OutofStateWell }}</td>
+            </tr>
+          </table>
+        </div>
+        <div class="col-lg-5">
+          <table>
+            <tr>
+              <td>
+                Total Indexed Well Without Well Name :
+                {{ reportDetails.TotIndWell }}
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Total Indexed Well Without Location :
+                {{ reportDetails.TotIndLoc }}
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Total Verified wgi Wells : {{ reportDetails.TotVeriWgiWell }}
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+  <div class="row mb-3 ml-3">
+    <button class="btn btn-sm btn-primary mr-2" (click)="GenerateReportExcel()">
+      Export to Excel
+    </button>
+    <button class="btn btn-sm btn-primary mr-2" (click)="GenerateReportPdf()">
+      Download to PDF
+    </button>
+  </div>
+  <div class="container-fluid">
+    <div class="table-response">
+      <table class="table table-striped table-bordered">
+        <thead>
+          <tr>
+            <th class="table-th">Verified Additional Well</th>
+            <th class="table-th">No Location</th>
+            <th class="table-th">Total Additional Well</th>
+            <th class="table-th">County</th>
+            <th class="table-th">Total Well</th>
+            <th class="table-th">Verified Well</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (parseInt(totalItems) > 0) {
+            @for (item of apiData; track item) {
+              <tr>
+                <td>{{ item.verifiedAdditioanlWell }}</td>
+                <td>{{ item.noLocWell }}</td>
+                <td>{{ item.totalAdditionalWell }}</td>
+                <td>{{ item.county }}</td>
+                <td>{{ item.totalWell }}</td>
+                <td>{{ item.verifiedWell }}</td>
+              </tr>
+            }
+          } @else {
+            <tr>
+              <td colspan="6" class="text-center">No records available</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      @if (parseInt(totalItems) > parseInt(appConstant.recordsPerPage)) {
+        <pagination
+          [totalItems]="totalItems"
+          [itemsPerPage]="appConstant.recordsPerPage"
+          (pageChanged)="page = $event.page; getLocationVerificationReport()"
+          [maxSize]="10"
+          [boundaryLinks]="true"
+          previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+        ></pagination>
+      }
+    </div>
+  </div>
+</div>

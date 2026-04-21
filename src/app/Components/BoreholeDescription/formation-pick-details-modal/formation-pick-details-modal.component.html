@@ -1,0 +1,435 @@
+<div
+  class="modal bd-example-modal-lg fade"
+  id="formationPickDetailsModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="formationPickDetailsModalLabel"
+  aria-hidden="true"
+  >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="formationPickDetailsModalLabel">
+          Formation Pick Details
+        </h5>
+        <button
+          type="button"
+          class="close"
+          (click)="resetData()"
+          data-dismiss="modal"
+          aria-label="Close"
+          #closeFormationPickDetailModal
+          >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        @if (this.wellDetails) {
+          <div class="row ">
+            <div class="col-md-12 col-sm-12">
+              <div>
+                <span class="font-weight-bold pl-3">
+                  Well Number:
+                </span>
+                {{ this.wellDetails? this.wellDetails.boreholeNbr : '' }}
+                <span class=" pl-2 font-weight-bold">
+                  Well Name:
+                </span>
+                {{ this.wellDetails? this.wellDetails.wellName: ''}}
+              </div>
+            </div>
+          </div>
+        }
+        <!-- <div class="row">
+        <div class="col-sm-12 ml-3">
+          <span
+            class="text-danger"
+              *ngIf="
+                (this.objPickData.toDepthNbr &&
+                  this.objPickData.fromDepthNbr >=
+                    this.objPickData.toDepthNbr) ||
+                objPickData.toDepthNbr === 0
+              "
+            >Depth To (ft) must be greater than Depth From (ft)</span
+            >
+          </div>
+        </div> -->
+        <div class="row pt-2">
+          <div class="col-md-6 col-sm-12">
+            <div class="col-md-12 col-sm-12 font-weight-bold">
+              Depth From (ft):<span class="req">*</span>
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <input
+                class="form-control form-control-sm"
+                placeholder="Starting value of interval depth in feet"
+                type="number"
+                [(ngModel)]="objPickData.fromDepthNbr"
+                [appNumberGreterThanZeroWithDecimal]
+                />
+            </div>
+            <div class="col-md-12 col-sm-12">
+              @if (
+                btnSaveClick &&
+                (objPickData.fromDepthNbr === '' ||
+                objPickData.fromDepthNbr === null ||
+                objPickData.fromDepthNbr === undefined)
+                ) {
+                <div
+                  class="text-danger"
+                  >
+                  * Depth From (ft) {{ appConstant.requiredFieldErrorMsg }}
+                </div>
+              }
+            </div>
+          </div>
+          <div class="col-md-6 col-sm-12">
+            <div class="col-sm-12 col-md-12 font-weight-bold">
+              Depth To (ft):
+            </div>
+            <div class="col-sm-12 col-md-12">
+              <input
+                class="form-control form-control-sm"
+                placeholder="Ending value of interval depth in feet"
+                type="number"
+                [(ngModel)]="objPickData.toDepthNbr"
+                min="0"
+                [appNumberGreterThanZeroWithDecimal]
+                />
+            </div>
+            <div class="col-md-12 col-sm-12">
+              <!-- <div
+              class="text-danger"
+              *ngIf="btnSaveClick && !objPickData.toDepthNbr"
+              >
+              * Depth To (ft) {{ appConstant.requiredFieldErrorMsg }}
+            </div> -->
+          </div>
+          <div class="col-md-12 col-sm-12">
+            @if (
+              (btnSaveClick &&
+              (objPickData.toDepthNbr &&
+              objPickData.fromDepthNbr &&
+              objPickData.toDepthNbr <= objPickData.fromDepthNbr)) ||
+              objPickData.toDepthNbr === 0
+              ) {
+              <div
+                class="text-danger"
+                >
+                Depth To (ft) must be greater than Depth From (ft)
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div
+          class="col-sm-6"
+          style="padding-top: 15px; padding-left: 35px; padding-right: 35px;"
+          >
+          <div class="row">
+            <div class="col-sm-6">
+              <div
+                class="custom-control custom-radio custom-control-inline mr-1 pt-1"
+                >
+                <input
+                  type="radio"
+                  name="optradio"
+                  id="optradio1"
+                  class="custom-control-input"
+                  (click)="handleRadioSelect('nopick')"
+                  [checked]="objPickData.noPick"
+                  />
+                <label class="custom-control-label pt-1" for="optradio1"
+                  >No Pick</label
+                  >
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div
+                  class="custom-control custom-radio custom-control-inline mr-1 pt-1"
+                  >
+                  <input
+                    type="radio"
+                    name="optradio"
+                    id="optradio2"
+                    class="custom-control-input"
+                    (click)="handleRadioSelect('fill')"
+                    [checked]="objPickData.pickfillMaterial"
+                    />
+                  <label class="custom-control-label pt-1" for="optradio2"
+                    >Fill Material</label
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-sm-6"
+              style="padding-top: 15px; padding-left: 35px; padding-right: 35px;"
+              >
+              <div class="row">
+                <div class="col-sm-6">
+                  <div
+                    class="custom-control custom-radio custom-control-inline mr-1 pt-1"
+                    >
+                    <input
+                      type="radio"
+                      name="optradio"
+                      id="optradio3"
+                      class="custom-control-input"
+                      (click)="handleRadioSelect('nosample')"
+                      [checked]="objPickData.noSample"
+                      />
+                    <label class="custom-control-label pt-1" for="optradio3"
+                      >No Sample</label
+                      >
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div
+                      class="custom-control custom-radio custom-control-inline mr-1 pt-1"
+                      >
+                      <input
+                        type="radio"
+                        name="optradio"
+                        id="optradio4"
+                        class="custom-control-input"
+                        (click)="handleRadioSelect('na')"
+                    [checked]="
+                      !objPickData.noSample &&
+                      !objPickData.pickfillMaterial &&
+                      !objPickData.noPick
+                    "
+                        />
+                      <label class="custom-control-label pt-1" for="optradio4"
+                        >N/A</label
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- <div class="col-md-4 col-sm-8  strong-label pt-0 pb-1">
+                <div class="custom-control custom-checkbox mt-2 mr-2 ">
+                  <input
+                    id="noPick"
+                    type="checkbox"
+                    class="custom-control-input"
+                    [(ngModel)]="objPickData.noPick"
+                    />
+                  <label class="custom-control-label" for="noPick"
+                    ><b>No Pick</b></label
+                    >
+                  </div>
+                </div>
+                <div class="col-md-4 col-sm-8  strong-label pt-0 pb-1">
+                  <div class="custom-control custom-checkbox mt-2 mr-2">
+                    <input
+                      id="pickfillMaterial"
+                      type="checkbox"
+                      class="custom-control-input"
+                      [(ngModel)]="objPickData.pickfillMaterial"
+                      />
+                    <label class="custom-control-label" for="pickfillMaterial"
+                      ><b>Fill Material</b></label
+                      >
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-sm-8  strong-label pt-0 pb-1">
+                    <div class="custom-control custom-checkbox mt-2 mr-2">
+                      <input
+                        id="noSample"
+                        type="checkbox"
+                        class="custom-control-input"
+                        [(ngModel)]="objPickData.noSample"
+                        />
+                      <label class="custom-control-label" for="noSample"
+                        ><b>No Sample</b></label
+                        >
+                      </div>
+                    </div> -->
+                  </div>
+                  <div class="row pt-3">
+                    <div class="col-md-12 col-sm-12">
+                      <div class="col-md-12 col-sm-12 font-weight-bold">
+                        1. Select a formation or "group" (filterable by geologic time)
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row pt-2">
+                    <div class="col-md-6 col-sm-12">
+                      <div class="col-md-12 col-sm-12 font-weight-bold">
+                        Geologic Time Filter:
+                      </div>
+                      <div class="col-md-12 col-sm-12">
+                        @if (
+                          !objPickData.noPick &&
+                          !objPickData.pickfillMaterial &&
+                          !objPickData.noSample
+                          ) {
+                          <app-dropdown
+                            [optionConfig]="appConstant.GeologicTimeConfig"
+                            (change)="GeologicOnChanges(objPickData.geologictimeunit)"
+                            name="geologictimeunit"
+                            [(ngModel)]="objPickData.geologictimeunit"
+                          ></app-dropdown>
+                        }
+                        @if (
+                          objPickData.noPick ||
+                          objPickData.pickfillMaterial ||
+                          objPickData.noSample
+                          ) {
+                          <input
+                            class="form-control"
+                            [(ngModel)]="objPickData.geologictimeunit"
+                            disabled
+                            />
+                        }
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                      <div class="col-sm-12 col-md-12 font-weight-bold">
+                        Formation or “Group”:
+                      </div>
+                      <div class="col-sm-12 col-md-12">
+                        <select
+                          class="form-control"
+                          name="getFormationGroup"
+                          [(ngModel)]="objPickData.formationgroupunit"
+                (ngModelChange)="
+                  removeMember();
+                  formationGroupChange(objPickData.formationgroupunit)
+                "
+                [disabled]="
+                  objPickData.noPick ||
+                  objPickData.pickfillMaterial ||
+                  objPickData.noSample
+                "
+                          >
+                          <option value="">Please Select</option>
+                          @for (item of getFormationGroupList; track item) {
+                            <option
+                              value="{{ item.formationKey }}"
+                              >
+                              {{ item.formationDsc }}</option
+                              >
+                            }
+                          </select>
+                        </div>
+                        <!-- <div class="col-md-12 col-sm-12">
+                        <div
+                          class="text-danger"
+                *ngIf="
+                  btnSaveClick &&
+                  (!objPickData.formationgroupunit ||
+                    objPickData.formationgroupunit == 0)
+                "
+                          >
+                          * Formation or “Group” {{ appConstant.requiredFieldErrorMsg }}
+                        </div>
+                      </div> -->
+                    </div>
+                  </div>
+
+                  <div class="row pt-3">
+                    <div class="col-md-12 col-sm-12">
+                      <div class="col-md-12 col-sm-12 font-weight-bold">
+                        2. Select a member or Geomorphological Unit.
+                      </div>
+                      <div class="col-md-12 col-sm-12">
+                        <!-- <app-dropdown
+                *ngIf="
+                  !objPickData.noPick &&
+                  !objPickData.pickfillMaterial &&
+                  !objPickData.noSample
+                "
+                        [optionConfig]="appConstant.formationCodeConfig2"
+                        name="formationCodeConfig"
+                        [(ngModel)]="objPickData.formationCode"
+                      ></app-dropdown> -->
+                      <select
+                        class="form-control"
+                        name="getFormationGroup"
+                        [(ngModel)]="objPickData.formationCode"
+                [disabled]="
+                  objPickData.noPick ||
+                  objPickData.pickfillMaterial ||
+                  objPickData.noSample
+                "
+                        (ngModelChange)="geomorphologicalChange()"
+                        >
+                        <option value="">Please Select</option>
+                        @for (item of geomorphologicalData; track item) {
+                          <option
+                            value="{{ item.id }}"
+                            >
+                            {{ item.displayName }}</option
+                            >
+                          }
+                        </select>
+                        <!-- <input
+                *ngIf="
+                  objPickData.noPick ||
+                  objPickData.pickfillMaterial ||
+                  objPickData.noSample
+                "
+                        class="form-control"
+                        [(ngModel)]="objPickData.formationCode"
+                        disabled
+                        /> -->
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row pt-2">
+                    <div class="col-md-6 col-sm-12">
+                      <div class="col-md-12 col-sm-12 font-weight-bold">
+                        Final Frmn Code:
+                      </div>
+                      <div class="col-md-12 col-sm-12">
+                        <input
+                          class="form-control form-control-sm"
+                          type="text"
+                          [(ngModel)]="objPickData.finalFrmnCode"
+                          disabled
+                          />
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                      <div class="col-sm-12 col-md-12 font-weight-bold">
+                        Map Label:
+                      </div>
+                      <div class="col-sm-12 col-md-12">
+                        <input
+                          class="form-control form-control-sm"
+                          type="text"
+                          [(ngModel)]="objPickData.maplabel"
+                          disabled
+                          />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    appDebounceClick
+                    (debounceClick)="saveformationPick()"
+                    [debounceTime]="0"
+                    >
+                    Save
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-default"
+                    (click)="resetData()"
+                    data-dismiss="modal"
+                    >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
